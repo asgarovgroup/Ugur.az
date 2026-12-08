@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://asgarovgroup.github.io/Ugur.az/sitemap.xml

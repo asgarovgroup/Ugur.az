@@ -7,6 +7,19 @@
 <meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta name="theme-color" content="#14243A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UĞURGROUP.AZ">
+<meta property="og:title" content="UĞURGROUP.AZ — Bakıda daşınmaz əmlak">
+<meta property="og:description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
+<meta property="og:url" content="https://asgarovgroup.github.io/Ugur.az/">
+<meta property="og:image" content="https://asgarovgroup.github.io/Ugur.az/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="az_AZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asgarovgroup.github.io/Ugur.az/og.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"UĞURGROUP.AZ","url":"https://asgarovgroup.github.io/Ugur.az/","logo":"https://asgarovgroup.github.io/Ugur.az/og.png","image":"https://asgarovgroup.github.io/Ugur.az/og.png","email":"ugurgroup@gmail.com","areaServed":["Bakı","Abşeron"],"address":{"@type":"PostalAddress","addressLocality":"Bakı","addressCountry":"AZ"},"sameAs":["https://instagram.com/ugurgroup.az"]}</script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -219,7 +232,7 @@ a{color:#14243A}a:hover{color:#203752}
 <section aria-label="{{t.complexes}}" style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #292D32">{{t.complexes}}</h2>
-<a href="#elanlar" style="font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.more}}</a>
+<a href="#" onClick="{{openCxAll}}" style="font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.more}}</a>
 </div>
 <div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
 <a href="#" onClick="{{showSkyland}}" aria-pressed="{{skyOn}}" style="{{skyCard}}">
@@ -265,7 +278,7 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-for list="{{listings}}" as="l" hint-placeholder-count="8">
 <article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
 <div style="position: relative">
-<a href="elan.html" onClick="{{l.open}}" style="display: block; text-decoration: none">
+<a href="{{l.href}}" onClick="{{l.open}}" style="display: block; text-decoration: none">
 <div class="el-ph" style="height: 180px; background: #E5E3DE; position: relative; display: flex; align-items: center; justify-content: center">
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
 <span class="el-badge" style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #292D32; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{l.id}}</span>
@@ -286,7 +299,7 @@ a{color:#14243A}a:hover{color:#203752}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="{{l.starFill}}" stroke="{{l.starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
 </button>
 </div>
-<a href="elan.html" onClick="{{l.open}}" style="display: flex; flex-direction: column; text-decoration: none; color: #292D32">
+<a href="{{l.href}}" onClick="{{l.open}}" style="display: flex; flex-direction: column; text-decoration: none; color: #292D32">
 <div class="el-body" style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px">
 <span class="el-price" style="font-size: 20px; font-weight: 700; color: #14243A">{{l.price}}</span>
 <span class="el-title" style="font-size: 15px; font-weight: 500">{{l.title}}</span>
@@ -350,6 +363,32 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </nav>
 <button type="button" onClick="{{openFilter}}" aria-label="{{t.filters}}" aria-hidden="{{fabHidden}}" tabindex="{{fabTab}}" style="{{fabStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>{{t.filters}}<sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if></button>
+<sc-if value="{{cxAllOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.allCx}}" style="{{sheetStyle}}">
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8">
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.allCx}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 8px 16px 16px; -webkit-overflow-scrolling: touch">
+<sc-for list="{{cxAll}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 4px; border: 0; border-bottom: 1px solid #EFEDE8; background: transparent; text-align: left; font: inherit; cursor: pointer">
+<sc-if value="{{c.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="56" height="56" style="width: 56px; height: 56px; flex: 0 0 auto; border-radius: 50%; border: 2px solid #C7AD7F"></sc-if>
+<sc-if value="{{c.isSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="56" height="56" style="width: 56px; height: 56px; flex: 0 0 auto; border-radius: 50%; border: 2px solid #C7AD7F"></sc-if>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; font-weight: 700; color: #14243A">{{c.name}}</span>
+<span style="font-size: 13px; color: #6E747D">{{c.place}} · {{c.count}}</span>
+<span style="font-size: 13px; color: #8A9099">{{c.note}}</span>
+</span>
+<span style="{{c.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="{{c.path}}"></path></svg></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<button type="button" onClick="{{clearCxSheet}}" style="flex: 1; height: 52px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
+<a href="#elanlar" onClick="{{cxShow}}" style="flex: 1.4; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; box-shadow: inset 0 -3px 0 #C7AD7F">{{cxShowLabel}}</a>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.tabMore}}" style="{{sheetStyle}}">
 <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8">
@@ -405,6 +444,8 @@ class Component extends DCLogic {
       apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
       complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
       more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
+      allCx: { az: 'Bütün komplekslər', ru: 'Все комплексы', en: 'All complexes' },
+      listingsN: { az: 'elan', ru: 'объявл.', en: 'listings' },
       partner: { az: 'Tərəfdaş', ru: 'Партнёр', en: 'Partner' },
       skyPrice: { az: '400.000 AZN-dən', ru: 'от 400.000 AZN', en: 'from 400.000 AZN' },
       skyPlace: { az: 'Xətai r.', ru: 'Хатаинский р-н', en: 'Khatai' },
@@ -568,6 +609,7 @@ class Component extends DCLogic {
       [1025, '350.000 AZN', 'flat', 2, 95, 'new', 'nardaran', false, false, 'seabreeze', true, 1, 9],
       [1026, '1.200.000 AZN', 'villa', 5, 400, 'new', 'nardaran', true, false, 'seabreeze', true, 0, 2]
     ];
+    const EVF = 'elan.html';
     const CX = { skyland: { name: 'Skyland MTK', logo: 'skyland.png' }, seabreeze: { name: 'Sea Breeze', logo: 'seabreeze.png' } };
     const REGION = { mardakan: 'xazar', novxani: 'absheron', nardaran: 'sabunchu' };
     const num = (s) => parseInt(String(s || '').replace(/\D/g, ''), 10) || 0;
@@ -582,6 +624,7 @@ class Component extends DCLogic {
       const sub = kind === 'flat' ? (tik === 'new' ? t.newB : t.oldB) + ' · ' + distOf(dist, true) : distOf(dist, false);
       const msg = L({ az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }) + id + ' — ' + title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + id;
       return {
+        href: EVF === 'elan.html' ? EVF + '?id=' + id : EVF,
         id, price, title, sub, premium: premium && !sold, sold: !!sold, notSold: !sold, isCx: !!cx, isSky: cx === 'skyland', isSea: cx === 'seabreeze', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '', meta, fav: !!favs[id],
         favLabel: favs[id] ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et',
         starFill: favs[id] ? '#C7AD7F' : 'none', starStroke: favs[id] ? '#C7AD7F' : '#14243A',
@@ -786,6 +829,17 @@ class Component extends DCLogic {
       showResults: () => { this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cxs: cxs.slice() }) }); setTimeout(() => this.setState({ open: null, closing: false }), 210); },
       showAll: () => go('all'),
       menuOpen: open === 'menu',
+      cxAllOpen: open === 'cxall',
+      openCxAll: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'cxall', closing: false }); },
+      cxAll: ['skyland', 'seabreeze'].map((k) => {
+        const on = cxs.indexOf(k) !== -1, c = all.filter((l) => l.meta.cx === k).length;
+        return { name: CX[k].name, isSky: k === 'skyland', isSea: k === 'seabreeze', on,
+          place: k === 'skyland' ? t.skyPlace : t.seaPlace, note: k === 'skyland' ? t.skyNote : t.seaNote, count: c + ' ' + t.listingsN,
+          box: boxStyle(on, false), path: on ? CHECK : '', toggle: () => togCx(null, k) };
+      }),
+      clearCxSheet: () => this.setState({ applied: Object.assign({}, st.applied || {}, { cxs: [] }) }),
+      cxShowLabel: (() => { const n0 = all.filter((l) => pass(l)).length; return L({ az: n0 + ' elanı göstər', ru: 'Показать ' + n0, en: 'Show ' + n0 + ' listings' }); })(),
+      cxShow: () => { this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 210); },
       openMenu: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'menu', closing: false }); },
       tabMore: tabStyle(open === 'menu'), iconMore: open === 'menu' ? '#14243A' : '#6E747D',
       menuSell: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.localStorage.removeItem('ugur_view'); } catch (x) {} this.setState({ view: 'all', open: null, closing: false }); setTimeout(() => { const el = document.getElementById('evini-sat'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
