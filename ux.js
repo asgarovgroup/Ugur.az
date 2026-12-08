@@ -26,24 +26,42 @@
   // keep the listing position when coming back from an ad
   var path = location.pathname, isHome = /(\/|index\.html)$/.test(path), isAd = /elan\.html$/.test(path);
   if (isHome) {
-    try { history.scrollRestoration = 'manual'; } catch (e) {}
-    var saveY = function () { try { sessionStorage.setItem('ug_y', String(window.scrollY || 0)); } catch (e) {} };
+    var leftY = -1, curY = 0, touched = false;
+    var saveY = function (v) { try { sessionStorage.setItem('ug_y', String(v)); } catch (e) {} };
     var yRaf = 0;
-    window.addEventListener('scroll', function () { if (yRaf) return; yRaf = requestAnimationFrame(function () { yRaf = 0; saveY(); }); }, { passive: true });
-    window.addEventListener('pagehide', saveY);
-    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-    var want = false, y = 0;
-    try { want = sessionStorage.getItem('ug_restore') === '1' || nav.type === 'back_forward'; sessionStorage.removeItem('ug_restore'); y = +sessionStorage.getItem('ug_y') || 0; } catch (e) {}
-    if (want && y > 0) {
+    window.addEventListener('scroll', function () { if (yRaf) return; yRaf = requestAnimationFrame(function () { yRaf = 0; curY = window.scrollY || 0; if (leftY < 0) saveY(curY); }); }, { passive: true });
+    var markLeave = function () { if (leftY < 0) { leftY = window.scrollY || curY || 0; saveY(leftY); } };
+    window.addEventListener('pagehide', markLeave);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="elan.html"]'); if (a) markLeave(); }, true);
+    window.addEventListener('touchstart', function () { touched = true; }, { passive: true });
+    var jump = function (y) { try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } };
+    var restore = function (y) {
+      if (!(y > 0)) return;
+      touched = false;
       var tries = 0;
       var go = function () {
+        if (touched) return;
         tries++;
         var max = document.documentElement.scrollHeight - window.innerHeight;
-        try { window.scrollTo({ top: Math.min(y, Math.max(0, max)), behavior: 'instant' }); } catch (e) { window.scrollTo(0, Math.min(y, Math.max(0, max))); }
-        if (max < y && tries < 40) setTimeout(go, 50);
+        var t = Math.min(y, Math.max(0, max));
+        if (Math.abs((window.scrollY || 0) - t) > 2) jump(t);
+        if (tries < 40 && (max < y || tries < 4)) setTimeout(go, 60);
       };
       go(); requestAnimationFrame(go);
-    }
+      setTimeout(go, 350); setTimeout(go, 800);
+    };
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var want = false, y0 = 0;
+    try { want = sessionStorage.getItem('ug_restore') === '1' || nav.type === 'back_forward'; sessionStorage.removeItem('ug_restore'); y0 = +sessionStorage.getItem('ug_y') || 0; } catch (e) {}
+    if (want) restore(y0);
+    // page came back from the browser's memory (iOS back): put the list back where it was
+    window.addEventListener('pageshow', function (ev) {
+      if (!ev.persisted) return;
+      var y = leftY >= 0 ? leftY : (+sessionStorage.getItem('ug_y') || 0);
+      try { sessionStorage.removeItem('ug_restore'); } catch (e) {}
+      leftY = -1;
+      restore(y);
+    });
   }
   if (isAd) {
     document.addEventListener('click', function (e) {
