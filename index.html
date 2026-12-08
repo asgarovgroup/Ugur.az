@@ -103,9 +103,6 @@ a{color:#14243A}a:hover{color:#203752}
 </button>
 </form>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E3DE">
-<span style="font-size: 15px; font-weight: 600; color: #8A9099">№</span>
-<input type="text" inputmode="numeric" aria-label="{{t.byNumber}}" placeholder="{{t.byNumber}}" value="{{idQuery}}" onChange="{{setIdQuery}}" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15px; color: #292D32; background: transparent"></label>
 <div role="group" aria-label="{{t.sortBy}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="font-size: 13px; color: #A7ADB6; margin-right: 2px">{{t.sortBy}}</span>
 <sc-for list="{{sorts}}" as="so" hint-placeholder-count="3">
@@ -169,6 +166,39 @@ a{color:#14243A}a:hover{color:#203752}
 <input type="text" inputmode="numeric" placeholder="{{t.noLimit}}" value="{{max}}" onChange="{{setMax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{priceChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.renTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{renChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.areaM2}}</span>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{amin}}" onChange="{{setAmin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.maks}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{amax}}" onChange="{{setAmax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.floorTitle}}</span>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{fmin}}" onChange="{{setFmin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.maks}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{fmax}}" onChange="{{setFmax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{floorChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.seller}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{sellerChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.byNumber}}</span>
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 10px; background: #F5F4F0; border: 1px solid #E5E3DE">
+<span style="font-size: 15px; font-weight: 600; color: #8A9099">№</span>
+<input type="text" inputmode="numeric" aria-label="{{t.byNumber}}" placeholder="{{t.byNumber}}" value="{{idQuery}}" onChange="{{setIdQuery}}" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15px; color: #292D32; background: transparent"></label>
 </div>
 </div>
 <div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
@@ -340,10 +370,10 @@ class Component extends DCLogic {
       newB: { az: 'Yeni tikili', ru: 'Новостройка', en: 'New build' },
       oldB: { az: 'Köhnə tikili', ru: 'Вторичка', en: 'Resale' },
       min: { az: 'Min', ru: 'От', en: 'Min' },
-      max: { az: 'Max', ru: 'До', en: 'Max' },
+      max: { az: 'Maks', ru: 'До', en: 'Max' },
       noLimit: { az: 'Limitsiz', ru: 'Без лимита', en: 'No limit' },
       apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
-      complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
+      complexes: { az: 'Tikinti şirkətləri', ru: 'Строительные компании', en: 'Developers' },
       more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
       partner: { az: 'Tərəfdaş', ru: 'Партнёр', en: 'Partner' },
       skyPrice: { az: '400.000 AZN-dən', ru: 'от 400.000 AZN', en: 'from 400.000 AZN' },
@@ -354,6 +384,19 @@ class Component extends DCLogic {
       soonTitle: { az: 'Yeni komplekslər', ru: 'Новые комплексы', en: 'New complexes' },
       soonText: { az: 'Tezliklə burada daha çox yaşayış kompleksi olacaq', ru: 'Скоро здесь появятся новые жилые комплексы', en: 'More residential complexes coming soon' },
       filters: { az: 'Filtrlər', ru: 'Фильтры', en: 'Filters' },
+      renTitle: { az: 'Təmir', ru: 'Ремонт', en: 'Renovation' },
+      noMatter: { az: 'Fərqi yoxdur', ru: 'Не важно', en: 'Any' },
+      renYes: { az: 'Təmirli', ru: 'С ремонтом', en: 'Renovated' },
+      renNo: { az: 'Təmirsiz', ru: 'Без ремонта', en: 'Not renovated' },
+      areaM2: { az: 'Sahə, m²', ru: 'Площадь, м²', en: 'Area, m²' },
+      floorTitle: { az: 'Mərtəbə', ru: 'Этаж', en: 'Floor' },
+      notFirst: { az: '1-ci olmasın', ru: 'Не первый', en: 'Not first' },
+      notTop: { az: 'Ən üst olmasın', ru: 'Не последний', en: 'Not top' },
+      onlyTop: { az: 'Yalnız ən üst', ru: 'Только последний', en: 'Top floor only' },
+      seller: { az: 'Satıcı', ru: 'Продавец', en: 'Seller' },
+      onlyDev: { az: 'Yalnız tikinti şirkətləri', ru: 'Только строительные компании', en: 'Developers only' },
+      noDev: { az: 'Tikinti şirkətləri olmasın', ru: 'Без строительных компаний', en: 'No developers' },
+      maks: { az: 'Maks', ru: 'До', en: 'Max' },
       areaTitle: { az: 'Rayon və qəsəbə', ru: 'Район и посёлок', en: 'District and area' },
       areaSearch: { az: 'Rayon və ya qəsəbə axtar', ru: 'Найти район или посёлок', en: 'Search district or area' },
       noArea: { az: 'Heç nə tapılmadı', ru: 'Ничего не найдено', en: 'Nothing found' },
@@ -449,6 +492,11 @@ class Component extends DCLogic {
     const mkChips = (key, opts) => opts.map((o, i) => ({ label: o, on: (st[key] || 0) === i, style: chipStyle((st[key] || 0) === i), pick: () => this.setState({ [key]: i }) }));
     const tikiliChips = mkChips('tikili', [t.all, t.newB, t.oldB]);
     const otaqChips = mkChips('otaq', [t.any, '1', '2', '3', '4', '5+']);
+    const renChips = mkChips('ren', [t.noMatter, t.renYes, t.renNo]);
+    const sellerChips = mkChips('seller', [t.noMatter, t.onlyDev, t.noDev]);
+    const flSt = st.fl || {};
+    const floorChips = [['notFirst', t.notFirst], ['notTop', t.notTop], ['onlyTop', t.onlyTop]].map(([k, label]) => ({ label, on: !!flSt[k], style: chipStyle(!!flSt[k]),
+      pick: () => { const n = Object.assign({}, flSt); n[k] = !n[k]; if (k === 'onlyTop' && n[k]) n.notTop = false; if (k === 'notTop' && n[k]) n.onlyTop = false; this.setState({ fl: n }); } }));
 
     const min = st.min || '', max = st.max || '';
     const upTo = (n) => (lang === 'az' ? n + '-dək' : lang === 'ru' ? 'до ' + n : 'up to ' + n);
@@ -472,11 +520,11 @@ class Component extends DCLogic {
     };
     const distOf = (d, isRayon) => L(DIST[d]) + (isRayon && distList.indexOf(d) !== -1 ? L({ az: ' r.', ru: ' р-н', en: '' }) : '');
     const raw = [
-      [1018, '250.000 AZN', 'flat', 2, 85, 'new', 'xatai', false, false, 'skyland'],
-      [1020, '400.000 AZN', 'flat', 3, 120, 'new', 'xatai', false, false, 'skyland'],
-      [1023, '700.000 AZN', 'flat', 4, 200, 'new', 'xatai', true, false, 'skyland'],
-      [1025, '350.000 AZN', 'flat', 2, 95, 'new', 'nardaran', false, false, 'seabreeze'],
-      [1026, '1.200.000 AZN', 'villa', 5, 400, 'new', 'nardaran', true, false, 'seabreeze']
+      [1018, '250.000 AZN', 'flat', 2, 85, 'new', 'xatai', false, false, 'skyland', false, 6, 18],
+      [1020, '400.000 AZN', 'flat', 3, 120, 'new', 'xatai', false, false, 'skyland', true, 11, 18],
+      [1023, '700.000 AZN', 'flat', 4, 200, 'new', 'xatai', true, false, 'skyland', true, 18, 18],
+      [1025, '350.000 AZN', 'flat', 2, 95, 'new', 'nardaran', false, false, 'seabreeze', true, 1, 9],
+      [1026, '1.200.000 AZN', 'villa', 5, 400, 'new', 'nardaran', true, false, 'seabreeze', true, 0, 2]
     ];
     const CX = { skyland: { name: 'Skyland MTK', logo: 'skyland.png' }, seabreeze: { name: 'Sea Breeze', logo: 'seabreeze.png' } };
     const REGION = { mardakan: 'xazar', novxani: 'absheron', nardaran: 'sabunchu' };
@@ -486,8 +534,8 @@ class Component extends DCLogic {
     let navView = null;
     if (!st.view) { try { navView = window.localStorage.getItem('ugur_view'); } catch (e) {} }
     const view = st.view || navView || 'all';
-    const all = raw.map(([id, price, kind, r, a, tik, dist, premium, sold, cx]) => {
-      const meta = { r, tik, cx: cx || '', region: REGION[dist] || dist, amount: num(price) };
+    const all = raw.map(([id, price, kind, r, a, tik, dist, premium, sold, cx, ren, floor, floors]) => {
+      const meta = { id, r, a, tik, ren: !!ren, floor: floor || 0, floors: floors || 0, cx: cx || '', region: REGION[dist] || dist, amount: num(price) };
       const title = titleOf(kind, r, a);
       const sub = kind === 'flat' ? (tik === 'new' ? t.newB : t.oldB) + ' · ' + distOf(dist, true) : distOf(dist, false);
       const msg = L({ az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }) + id + ' — ' + title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + id;
@@ -501,19 +549,19 @@ class Component extends DCLogic {
       };
     });
     const AREAS = [
-      ['binaqadi', ['2-ci Alatava', '28 May', '6-cı mikrorayon', '7-ci mikrorayon', '8-ci mikrorayon', '9-cu mikrorayon', 'Biləcəri', 'Binəqədi qəs.', 'Xocəsən', 'Xutor', 'M.Ə.Rəsulzadə', 'Sulutəpə']],
-      ['narimanov', ['Gənclik', 'Nərimanov', 'Böyükşor', 'Montin']],
+      ['sabail', ['Bayıl', 'Badamdar', 'Bibiheybət', 'Şıxov', '20-ci sahə']],
       ['nasimi', ['1-ci mikrorayon', '2-ci mikrorayon', '3-cü mikrorayon', '4-cü mikrorayon', '5-ci mikrorayon', 'Kubinka']],
+      ['yasamal', ['Yeni Yasamal', 'Yasamal']],
+      ['narimanov', ['Böyükşor']],
+      ['xatai', ['Ağ şəhər', 'Köhnə Günəşli', 'Əhmədli', 'Həzi Aslanov', 'NZS']],
+      ['xazar', ['Mərdəkan', 'Şüvəlan', 'Buzovna', 'Türkan', 'Zirə', 'Qala', 'Binə', 'Şağan', 'Dübəndi', 'Gürgən', 'Şimal DRES']],
       ['nizami', ['8-ci kilometr', 'Keşlə']],
-      ['sabail', ['Badamdar', 'Bayıl', 'Bibiheybət', 'İçərişəhər']],
-      ['sabunchu', ['Bakıxanov', 'Balaxanı', 'Bilgəh', 'Kürdəxanı', 'Maştağa', 'Nardaran', 'Pirşağı', 'Ramana', 'Sabunçu qəs.', 'Zabrat']],
-      ['surakhani', ['Bülbülə', 'Hövsan', 'Qaraçuxur', 'Əmircan', 'Yeni Suraxanı', 'Zığ']],
-      ['xatai', ['Əhmədli', 'Həzi Aslanov', 'Köhnə Günəşli', 'Ağ şəhər']],
-      ['xazar', ['Binə', 'Buzovna', 'Mərdəkan', 'Şağan', 'Şüvəlan', 'Türkan', 'Qala', 'Zirə']],
-      ['yasamal', ['Yasamal', 'Yeni Yasamal']],
-      ['qaradag', ['Lökbatan', 'Sahil', 'Ələt', 'Səngəçal']],
-      ['pirallahi', ['Pirallahı']],
-      ['absheron', ['Masazır', 'Novxanı', 'Xırdalan', 'Mehdiabad', 'Saray', 'Pirəkəşkül']]
+      ['binaqadi', ['M.Ə.Rəsulzadə', '9-cu mikrorayon', '8-ci mikrorayon', '7-ci mikrorayon', '6-cı mikrorayon', 'Binəqədi', '2-ci Alatava', '28 May', 'Biləcəri', 'Sulutəpə', 'Xocəsən', 'Xutor']],
+      ['sabunchu', ['Sea Breeze', 'Bakıxanov', 'Nardaran', 'Bilgəh', 'Pirşağı', 'Albalılıq', 'Yeni Ramana', 'Ramana', 'Sabunçu', 'Maştağa', 'Savalan', 'Zabrat', 'Balaxanı', 'Yeni Balaxanı', 'Kürdəxanı']],
+      ['surakhani', ['Yeni Günəşli', 'Günəşli', 'Əmircan', 'Qaraçuxur', 'Bahar', 'Dədə Qorqud', 'Massiv A', 'Massiv B', 'Massiv D', 'Massiv G', 'Massiv V', 'Suraxanı', 'Yeni Suraxanı', 'Bülbülə', 'Şərq', 'Hövsan', 'Zığ']],
+      ['absheron', ['Masazır', 'Novxanı', 'Mehdiabad', 'Saray', 'Pirəkəşkül', 'Ceyranbatan', 'Digah', 'Fatmayı', 'Görədil', 'Məmmədli', 'Köhnə Corat', 'Yeni Corat', 'Hökməli', 'Zuğulba', 'Atyalı', 'Çiçək', 'Güzdək', 'Aşağı Güzdək', 'Qobu']],
+      ['qaradag', ['Lökbatan', 'Səngəçal', 'Sahil', 'Puta', 'Qızıldaş', 'Müşfiqabad', 'Şubanı', 'Ələt', 'Qobustan']],
+      ['pirallahi', []]
     ];
     const rSuffix = L({ az: ' r.', ru: ' р-н', en: '' });
     const sel = st.sel || {};
@@ -525,7 +573,7 @@ class Component extends DCLogic {
       const name = L(DIST[k]) + rSuffix;
       const nameHit = !q || name.toLocaleLowerCase('az').indexOf(q) !== -1;
       const any = subs.some((_, i) => sel[k + ':' + i]);
-      const all = subs.every((_, i) => sel[k + ':' + i]);
+      const all = subs.length > 0 && subs.every((_, i) => sel[k + ':' + i]);
       const on = !!sel[k] || all;
       const part = !on && any;
       const toggleG = () => {
@@ -540,32 +588,50 @@ class Component extends DCLogic {
           const so = !!sel[k + ':' + i];
           return { name: sn, box: boxStyle(so, false), path: so ? CHECK : '', toggle: () => {
             const n = Object.assign({}, sel);
-            if (so) { delete n[k + ':' + i]; delete n[k]; } else { n[k + ':' + i] = true; if (subs.every((_, j) => j === i || n[k + ':' + j])) n[k] = true; }
+            if (so) { delete n[k + ':' + i]; delete n[k]; } else { n[k + ':' + i] = true; if (subs.length && subs.every((_, j) => j === i || n[k + ':' + j])) n[k] = true; }
             this.setState({ sel: n });
           } };
         }) };
     }).filter((g) => g.show);
     const ap = st.applied || {};
+    const fits = (x, f) => {
+      if (f.regions && f.regions.length && f.regions.indexOf(x.region) === -1) return false;
+      if (f.tikili === 1 && x.tik !== 'new') return false;
+      if (f.tikili === 2 && x.tik !== 'old') return false;
+      if (f.otaq && f.otaq <= 4 && x.r !== f.otaq) return false;
+      if (f.otaq === 5 && x.r < 5) return false;
+      if (f.min && x.amount < num(f.min)) return false;
+      if (f.max && x.amount > num(f.max)) return false;
+      if (f.ren === 1 && !x.ren) return false;
+      if (f.ren === 2 && x.ren) return false;
+      if (f.amin && x.a < num(f.amin)) return false;
+      if (f.amax && x.a > num(f.amax)) return false;
+      const hasFloorF = f.fmin || f.fmax || (f.fl && (f.fl.notFirst || f.fl.notTop || f.fl.onlyTop));
+      if (hasFloorF && !x.floor) return false;
+      if (f.fmin && x.floor < num(f.fmin)) return false;
+      if (f.fmax && x.floor > num(f.fmax)) return false;
+      if (f.fl && f.fl.notFirst && x.floor === 1) return false;
+      if (f.fl && f.fl.notTop && x.floor === x.floors) return false;
+      if (f.fl && f.fl.onlyTop && x.floor !== x.floors) return false;
+      if (f.seller === 1 && !x.cx) return false;
+      if (f.seller === 2 && x.cx) return false;
+      if (f.id && String(x.id).indexOf(f.id) === -1) return false;
+      return true;
+    };
+    const draftF = () => ({ sel: Object.assign({}, sel), regions: regionsOf(sel), tikili: st.tikili || 0, otaq: st.otaq || 0, min: st.min || '', max: st.max || '',
+      ren: st.ren || 0, amin: st.amin || '', amax: st.amax || '', fmin: st.fmin || '', fmax: st.fmax || '', fl: Object.assign({}, st.fl || {}), seller: st.seller || 0, id: String(st.idQuery || '').replace(/\D/g, '') });
     const chip = st.tab || 0;
     const pass = (l) => {
       const x = l.meta;
       if (chip === 1 && x.r > 2) return false;
       if (chip === 2 && x.r !== 3) return false;
       if (chip === 3 && x.r < 4) return false;
-      if (ap.regions && ap.regions.length && ap.regions.indexOf(x.region) === -1) return false;
       if (ap.cx && x.cx !== ap.cx) return false;
-      if (ap.tikili === 1 && x.tik !== 'new') return false;
-      if (ap.tikili === 2 && x.tik !== 'old') return false;
-      if (ap.otaq && ap.otaq <= 4 && x.r !== ap.otaq) return false;
-      if (ap.otaq === 5 && x.r < 5) return false;
-      if (ap.min && x.amount < num(ap.min)) return false;
-      if (ap.max && x.amount > num(ap.max)) return false;
+      if (!fits(x, ap)) return false;
       return true;
     };
-    const idQ = String(st.idQuery || '').replace(/\D/g, '');
     const sortKey = st.sort || 'new';
-    const byId = (l) => !idQ || String(l.id).indexOf(idQ) !== -1;
-    let listings = view === 'fav' ? all.filter((l) => l.fav) : all.filter((l) => (idQ ? byId(l) : pass(l)));
+    let listings = view === 'fav' ? all.filter((l) => l.fav) : all.filter((l) => pass(l));
     const amt = (l) => l.meta.amount;
     listings = listings.slice().sort((a, b) => (sortKey === 'asc' ? amt(a) - amt(b) : sortKey === 'desc' ? amt(b) - amt(a) : b.id - a.id)).sort((a, b) => (b.premium ? 1 : 0) - (a.premium ? 1 : 0)).sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
     const sortBtn = (on) => 'height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid ' + (on ? '#C7AD7F' : '#2C4566') + '; background: ' + (on ? '#C7AD7F' : 'transparent') + '; color: ' + (on ? '#14243A' : '#FFFFFF') + '; font: inherit; font-size: 13px; font-weight: ' + (on ? '700' : '500') + '; cursor: pointer';
@@ -643,7 +709,12 @@ class Component extends DCLogic {
       cxName: (st.applied || {}).cx ? CX[(st.applied || {}).cx].name : '',
       cxLogo: (st.applied || {}).cx ? CX[(st.applied || {}).cx].logo : '',
       clearCx: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ applied: Object.assign({}, st.applied || {}, { cx: '' }) }); },
-      priceChips, tikiliChips, otaqChips,
+      priceChips, tikiliChips, otaqChips, renChips, sellerChips, floorChips,
+      amin: st.amin || '', amax: st.amax || '', fmin: st.fmin || '', fmax: st.fmax || '',
+      setAmin: (e) => this.setState({ amin: String(e.target.value).replace(/\D/g, '').slice(0, 5) }),
+      setAmax: (e) => this.setState({ amax: String(e.target.value).replace(/\D/g, '').slice(0, 5) }),
+      setFmin: (e) => this.setState({ fmin: String(e.target.value).replace(/\D/g, '').slice(0, 3) }),
+      setFmax: (e) => this.setState({ fmax: String(e.target.value).replace(/\D/g, '').slice(0, 3) }),
       filterOpen: open === 'filter',
       areaOpen: open === 'area', areaGroups, areaEmpty: areaGroups.length === 0, areaQ: st.areaQ || '',
       setAreaQ: (e) => this.setState({ areaQ: e.target.value }),
@@ -658,25 +729,14 @@ class Component extends DCLogic {
       sheetStyle: 'position: fixed; inset: 0; z-index: 95; background: #FFFFFF; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; animation: ' + (st.closing ? 'ugOut .26s ease-in forwards' : 'ugIn .36s cubic-bezier(.2,.8,.2,1)'),
       closeSheet: () => { this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 250); },
       showLabel: (() => {
-        const draft = { regions: regionsOf(sel), tikili: st.tikili || 0, otaq: st.otaq || 0, min: st.min || '', max: st.max || '' };
-        const save = ap; const n0 = all.filter((l) => {
-          const x = l.meta;
-          if (draft.regions.length && draft.regions.indexOf(x.region) === -1) return false;
-          if (draft.tikili === 1 && x.tik !== 'new') return false;
-          if (draft.tikili === 2 && x.tik !== 'old') return false;
-          if (draft.otaq && draft.otaq <= 4 && x.r !== draft.otaq) return false;
-          if (draft.otaq === 5 && x.r < 5) return false;
-          if (draft.min && x.amount < num(draft.min)) return false;
-          if (draft.max && x.amount > num(draft.max)) return false;
-          return true;
-        }).length;
+        const n0 = all.filter((l) => fits(l.meta, draftF())).length;
         return L({ az: n0 + ' elanı göstər', ru: 'Показать ' + n0, en: 'Show ' + n0 + ' listings' });
       })(),
       openFilter: () => this.setState({ open: 'filter', closing: false }),
       closeFilter: () => this.setState({ open: null }),
-      filterCount: ((st.applied || {}).tikili ? 1 : 0) + ((st.applied || {}).otaq ? 1 : 0) + (((st.applied || {}).min || (st.applied || {}).max) ? 1 : 0),
-      resetFilters: () => this.setState({ tikili: 0, otaq: 0, min: '', max: '' }),
-      showResults: () => { this.setState({ closing: true, tab: 0, applied: { sel: Object.assign({}, sel), regions: regionsOf(sel), tikili: st.tikili || 0, otaq: st.otaq || 0, min: st.min || '', max: st.max || '' } }); setTimeout(() => this.setState({ open: null, closing: false }), 250); },
+      filterCount: (ap.tikili ? 1 : 0) + (ap.otaq ? 1 : 0) + ((ap.min || ap.max) ? 1 : 0) + (ap.ren ? 1 : 0) + ((ap.amin || ap.amax) ? 1 : 0) + ((ap.fmin || ap.fmax || (ap.fl && (ap.fl.notFirst || ap.fl.notTop || ap.fl.onlyTop))) ? 1 : 0) + (ap.seller ? 1 : 0) + (ap.id ? 1 : 0),
+      resetFilters: () => this.setState({ tikili: 0, otaq: 0, min: '', max: '', ren: 0, amin: '', amax: '', fmin: '', fmax: '', fl: {}, seller: 0, idQuery: '' }),
+      showResults: () => { this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cx: ap.cx || '' }) }); setTimeout(() => this.setState({ open: null, closing: false }), 250); },
       showAll: () => go('all'),
       showFav: () => go('fav', { open: null }),
       tabAll: tabStyle(view === 'all'), tabFav: tabStyle(view === 'fav'),
