@@ -280,10 +280,10 @@ a{color:#14243A}a:hover{color:#203752}
 
 <main id="elanlar" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; scroll-margin-top: 0; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
-<section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: radial-gradient(120% 90% at 85% 0%, #22406A 0%, rgba(34, 64, 106, 0) 60%), linear-gradient(180deg, #0F1C2E 0%, #14243A 100%); border-top: 1px solid rgba(199, 173, 127, 0.28); box-shadow: inset 0 -1px 0 rgba(199, 173, 127, 0.18)">
+<section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: linear-gradient(180deg, #E4E7EC 0%, #EEF0F3 100%); border-top: 1px solid #C7AD7F; box-shadow: inset 0 -1px 0 #D5D9E0">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
-<div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #E3CFA4; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
-<a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
+<div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #14243A; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
+<a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
 </div>
 <div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
 <a href="#" onClick="{{showSkyland}}" aria-pressed="{{skyOn}}" style="{{skyCard}}">
@@ -310,10 +310,10 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"></path></svg>{{t.seaNote}}</span>
 </div>
 </a>
-<div style="scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed rgba(199, 173, 127, 0.45); border-radius: 14px; background: rgba(255, 255, 255, 0.04); padding: 20px; text-align: center">
+<div style="scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed #B9BFC9; border-radius: 14px; background: rgba(255, 255, 255, 0.55); padding: 20px; text-align: center">
 <span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(199, 173, 127, 0.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{t.soonTitle}}</span>
-<span style="font-size: 13px; color: #A7ADB6; max-width: 220px">{{t.soonText}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #14243A">{{t.soonTitle}}</span>
+<span style="font-size: 13px; color: #6E747D; max-width: 220px">{{t.soonText}}</span>
 </div>
 </div>
 <div role="tablist" aria-label="{{t.complexes}}" style="display: flex; justify-content: center; gap: 8px; margin-top: -4px"><sc-for list="{{cxDots}}" as="cd" hint-placeholder-count="3"><button type="button" onClick="{{cd.pick}}" aria-label="{{cd.label}}" style="{{cd.style}}"></button></sc-for></div>
@@ -1032,7 +1032,7 @@ class Component extends DCLogic {
       favToast: st.favToast || '',
       favToastStyle: 'position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; background: #14243A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; padding: 11px 16px; border-radius: 22px; box-shadow: 0 8px 22px rgba(13, 25, 41, 0.25); display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none; transition: opacity .15s ease, transform .15s cubic-bezier(.16,1,.3,1); ' + (st.favToastOut ? 'opacity: 0; transform: translate(-50%, 6px)' : 'opacity: 1; transform: translate(-50%, 0); animation: ugToastIn .18s cubic-bezier(.16,1,.3,1)'),
       heroTrack: 'display: flex; width: 200%; height: 100%; transition: transform .55s cubic-bezier(.16,1,.3,1); will-change: transform; transform: translate3d(' + (-(st.heroIdx || 0) * 50) + '%, 0, 0)',
-      cxDots: [0, 1, 2].map((i) => ({ label: (i + 1) + ' / 3', pick: () => { this._cxTouch = Date.now(); cxGo(i); }, style: 'width: ' + ((st.cxIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.cxIdx || 0) === i ? '#C7AD7F' : 'rgba(255, 255, 255, 0.22)') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
+      cxDots: [0, 1, 2].map((i) => ({ label: (i + 1) + ' / 3', pick: () => { this._cxTouch = Date.now(); cxGo(i); }, style: 'width: ' + ((st.cxIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.cxIdx || 0) === i ? '#C7AD7F' : '#C9CED6') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       heroDots: [0, 1].map((i) => ({ label: (i + 1) + ' / 2', pick: () => heroGo(i), style: 'width: ' + ((st.heroIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.heroIdx || 0) === i ? '#C7AD7F' : '#2C4566') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       hvS: (e) => { const tt = e.touches || []; this._hv = tt.length === 1 ? { x: tt[0].clientX, y: tt[0].clientY, dx: 0, lock: null } : null; },
       hvM: (e) => { const s = this._hv; const tt = e.touches || []; if (!s || tt.length !== 1) return; s.dx = tt[0].clientX - s.x; const dy = tt[0].clientY - s.y; if (!s.lock && (Math.abs(s.dx) > 8 || Math.abs(dy) > 8)) s.lock = Math.abs(s.dx) > Math.abs(dy) ? 'x' : 'y'; },
