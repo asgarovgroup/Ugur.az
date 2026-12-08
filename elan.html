@@ -44,6 +44,7 @@ input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 body{margin:0;background:#F5F4F0}
 @media (max-width: 760px){.hdr-nav{order:3;width:100%}}
 a{color:#14243A}a:hover{color:#203752}
+@media (hover: none), (pointer: coarse){.ph-nav{display:none !important}}
 </style>
 
 </head>
@@ -81,10 +82,10 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
-<div style="grid-column: 1 / span 4; position: relative">
-<button type="button" onClick="{{openGallery}}" aria-label="{{t.openPhotos}}" style="{{mainStyle}}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></button>
-<button type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div style="grid-column: 1 / span 4; position: relative; overflow: hidden; border-radius: 12px">
+<button type="button" onClick="{{openGallery}}" onTouchStart="{{swS}}" onTouchMove="{{swM}}" onTouchEnd="{{swE}}" onTouchCancel="{{swE}}" aria-label="{{t.openPhotos}}" style="{{mainStyle}}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></button>
+<button class="ph-nav" type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="ph-nav" type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 <span style="position: absolute; bottom: 14px; right: 14px; background: #FFFFFF; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">{{counter}}</span>
 <sc-if value="{{sold}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; border-radius: 12px; background: rgba(20, 36, 58, 0.35); display: flex; align-items: center; justify-content: center; pointer-events: none"><span style="background: #14243A; color: #C7AD7F; border: 1px solid #C7AD7F; font-size: 18px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; border-radius: 8px; transform: rotate(-6deg)">{{t.soldBadge}}</span></div></sc-if>
 <span style="position: absolute; bottom: 14px; left: 14px; background: rgba(13, 25, 41, 0.75); color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">{{t.tapFull}}</span>
@@ -202,9 +203,9 @@ a{color:#14243A}a:hover{color:#203752}
 <button type="button" onClick="{{closeGallery}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C4566; background: transparent; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer">×</button>
 </div>
 <div style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center">
-<div data-zoom="1" style="{{fullStyle}}"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></div>
-<button type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div data-zoom="1" onTouchStart="{{gS}}" onTouchMove="{{gM}}" onTouchEnd="{{gE}}" onTouchCancel="{{gE}}" style="{{fullStyle}}"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></div>
+<button class="ph-nav" type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="ph-nav" type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
 <sc-for list="{{strip}}" as="sp" hint-placeholder-count="6">
@@ -361,6 +362,47 @@ class Component extends DCLogic {
     const N = TINTS.length;
     const idx = ((st.photo || 0) % N + N) % N;
     const go = (i) => this.setState({ photo: ((i % N) + N) % N });
+    const EASE = 'cubic-bezier(.16,1,.3,1)';
+    const zoomed = (el) => /scale\((?!1\))/.test(el.style.transform || '') && !el.__sw;
+    const swStart = (e, gal) => {
+      const tt = e.touches || [];
+      if (tt.length !== 1) { this._sw = null; return; }
+      this._sw = { x: tt[0].clientX, y: tt[0].clientY, t: Date.now(), el: e.currentTarget, dx: 0, dy: 0, lock: null, gal };
+    };
+    const swMove = (e, gal) => {
+      const s = this._sw; const tt = e.touches || [];
+      if (!s || s.gal !== gal) return;
+      if (tt.length !== 1) { s.el.style.transform = ''; s.el.__sw = false; this._sw = null; return; }
+      if (gal && zoomed(s.el)) { this._sw = null; return; }
+      s.dx = tt[0].clientX - s.x; s.dy = tt[0].clientY - s.y;
+      if (!s.lock && (Math.abs(s.dx) > 8 || Math.abs(s.dy) > 8)) s.lock = Math.abs(s.dx) > Math.abs(s.dy) ? 'x' : 'y';
+      if (s.lock === 'x') {
+        if (e.cancelable) e.preventDefault();
+        s.el.__sw = true; s.el.style.transition = 'none'; s.el.style.transform = 'translateX(' + s.dx + 'px)';
+      } else if (s.lock === 'y' && gal && s.dy > 0) {
+        if (e.cancelable) e.preventDefault();
+        s.el.__sw = true; s.el.style.transition = 'none'; s.el.style.transform = 'translateY(' + s.dy + 'px) scale(' + Math.max(0.85, 1 - s.dy / 1200) + ')'; s.el.style.opacity = String(Math.max(0.4, 1 - s.dy / 500));
+      }
+    };
+    const swEnd = (e, gal) => {
+      const s = this._sw; this._sw = null;
+      if (!s || s.gal !== gal || !s.lock) return;
+      this._swT = Date.now();
+      const el = s.el, w = el.getBoundingClientRect().width || 360, fast = Date.now() - s.t < 260;
+      if (s.lock === 'x' && (Math.abs(s.dx) > w * 0.18 || (fast && Math.abs(s.dx) > 30))) {
+        const dir = s.dx < 0 ? 1 : -1;
+        el.style.transition = 'transform .16s ease-in'; el.style.transform = 'translateX(' + (-dir * w) + 'px)';
+        setTimeout(() => {
+          el.__sw = false; go(idx + dir);
+          setTimeout(() => { try { el.style.transition = ''; el.style.transform = ''; el.animate([{ transform: 'translateX(' + (dir * w * 0.45) + 'px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: EASE }); } catch (x) {} }, 0);
+        }, 150);
+      } else if (s.lock === 'y' && gal && s.dy > 110) {
+        el.__sw = false; this.setState({ gallery: false });
+      } else {
+        el.style.transition = 'transform .3s ' + EASE + ', opacity .3s ease'; el.style.transform = ''; el.style.opacity = '';
+        setTimeout(() => { el.__sw = false; }, 300);
+      }
+    };
     const counter = (idx + 1) + ' / ' + N + ' ' + D.photoWord[lang];
     const thumbIdx = [1, 2, 3].map((k) => (idx + k) % N);
     const thumbs = thumbIdx.map((i) => ({ label: (i + 1) + ' / ' + N, pick: () => go(i),
@@ -390,7 +432,9 @@ class Component extends DCLogic {
       mainStyle: 'width: 100%; height: 420px; border-radius: 12px; border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
       fullStyle: 'width: 100%; max-width: 1100px; height: 100%; max-height: 720px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
       galleryOpen: !!st.gallery,
-      openGallery: () => this.setState({ gallery: true }),
+      openGallery: () => { if (Date.now() - (this._swT || 0) < 350) return; this.setState({ gallery: true }); },
+      swS: (e) => swStart(e, false), swM: (e) => swMove(e, false), swE: (e) => swEnd(e, false),
+      gS: (e) => swStart(e, true), gM: (e) => swMove(e, true), gE: (e) => swEnd(e, true),
       closeGallery: () => this.setState({ gallery: false }),
       prev: () => go(idx - 1), next: () => go(idx + 1),
       fav, favLabel: fav ? D.removeFav[lang] : D.addFav[lang],
