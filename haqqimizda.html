@@ -130,9 +130,10 @@ a{color:#14243A}a:hover{color:#203752}
 </footer>
 </div>
 <nav aria-label="Alt menyu" style="font-family: Poppins, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
-<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
 <a href="index.html" onClick="{{goAll}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>{{t.tabAll}}</a>
 <a href="index.html" onClick="{{goFav}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>{{t.tabFav}}</a>
+<a href="index.html" onClick="{{goMenu}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{t.tabMore}}</a>
 </div>
 </nav>
 </template>
@@ -166,6 +167,7 @@ class Component extends DCLogic {
       footer: { az: 'Daşınmaz əmlak agentliyi · Bakı', ru: 'Агентство недвижимости · Баку', en: 'Real estate agency · Baku' },
       tabAll: { az: 'Əmlak', ru: 'Недвижимость', en: 'Listings' },
       tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
+      tabMore: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
       tabChat: { az: 'Söhbət', ru: 'Чат', en: 'Chat' },
       msg: { az: 'Salam! UĞURGROUP.AZ saytından yazıram.', ru: 'Здравствуйте! Пишу с сайта UĞURGROUP.AZ.', en: 'Hello! I am writing from the UĞURGROUP.AZ website.' }
     };
@@ -194,6 +196,7 @@ class Component extends DCLogic {
     });
     return { goChat: () => { try { window.localStorage.setItem('ugur_view', 'chat'); } catch (e) {} },
       goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
+      goMenu: () => { try { window.localStorage.setItem('ugur_menu', '1'); } catch (e) {} },
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
       t, steps, why, founders, langs, waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
       wa: '#' /* WhatsApp temporarily off: 'https://wa.me/994553912020?text=' + encodeURIComponent(t.msg) */ };

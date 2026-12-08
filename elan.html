@@ -199,9 +199,10 @@ a{color:#14243A}a:hover{color:#203752}
 </sc-if>
 </div>
 <nav aria-label="Alt menyu" style="font-family: Poppins, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
-<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
 <a href="index.html" onClick="{{goAll}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #14243A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>{{t.tabAll}}</a>
 <a href="index.html" onClick="{{goFav}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>{{t.tabFav}}</a>
+<a href="index.html" onClick="{{goMenu}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{t.tabMore}}</a>
 </div>
 </nav>
 </template>
@@ -259,6 +260,7 @@ class Component extends DCLogic {
       removeFav: { az: 'Seçilmişlərdən çıxar', ru: 'Убрать из избранного', en: 'Remove from saved' },
       shareMsg: { az: 'Bu evə bax, UĞURGROUP.AZ:', ru: 'Посмотри этот дом на UĞURGROUP.AZ:', en: 'Check out this home on UĞURGROUP.AZ:' },
       tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
+      tabMore: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
       tabChat: { az: 'Söhbət', ru: 'Чат', en: 'Chat' },
       msg: { az: 'Salam! Bu elanla maraqlanıram: №1020 — 3 otaqlı · 120 m², 400.000 AZN\nhttps://ugurgroup.az/elan/1020',
              ru: 'Здравствуйте! Меня интересует объявление №1020 — 3-комн. · 120 м², 400.000 AZN\nhttps://ugurgroup.az/elan/1020',
@@ -328,6 +330,7 @@ class Component extends DCLogic {
       toSimilar: (e) => { if (e && e.preventDefault) e.preventDefault(); try { document.getElementById('oxsar').scrollIntoView({ behavior: 'smooth' }); } catch (x) {} },
       goChat: () => { try { window.localStorage.setItem('ugur_view', 'chat'); } catch (e) {} },
       goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
+      goMenu: () => { try { window.localStorage.setItem('ugur_menu', '1'); } catch (e) {} },
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
       mapLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Xətai rayonu, Bakı'),
       t, specs, langs, thumbs, strip, counter, similar: sim,
