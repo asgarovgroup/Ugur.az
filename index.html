@@ -102,6 +102,9 @@ a{color:#14243A}a:hover{color:#203752}
 }
 @keyframes ugLangIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 .cx-row::-webkit-scrollbar{display:none}
+[data-hero-track] img[src^="sk_tower"],[data-hero-track] img[src^="cr_banner"]{animation:ugKen 9s ease-in-out infinite alternate}
+@keyframes ugKen{from{scale:1}to{scale:1.05}}
+@media (prefers-reduced-motion: reduce){[data-hero-track] img{animation:none!important}}
 @keyframes ugSubIn{from{transform:translateY(100%)}to{transform:none}}
 </style>
 
@@ -829,7 +832,7 @@ class Component extends DCLogic {
     const open = st.open || null;
     const heroGo = (i) => {
       this.setState({ heroIdx: i, heroNoAnim: false });
-      if (i === 2) { clearTimeout(this._hvWrap); this._hvWrap = setTimeout(() => { this.setState({ heroIdx: 0, heroNoAnim: true }); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ heroNoAnim: false }))); }, 650); }
+      if (i === 2) { clearTimeout(this._hvWrap); this._hvWrap = setTimeout(() => { this.setState({ heroIdx: 0, heroNoAnim: true }); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ heroNoAnim: false }))); }, 1200); }
     };
     if (!this._hvTimer && typeof window !== 'undefined') {
       this._hvTimer = window.setInterval(() => {
@@ -1195,7 +1198,7 @@ class Component extends DCLogic {
       showAll: (e) => { bounceIcon(e); go('all'); },
       favToast: st.favToast || '',
       favToastStyle: 'position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; background: #14243A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; padding: 11px 16px; border-radius: 22px; box-shadow: 0 8px 22px rgba(13, 25, 41, 0.25); display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none; transition: opacity .15s ease, transform .15s cubic-bezier(.16,1,.3,1); ' + (st.favToastOut ? 'opacity: 0; transform: translate(-50%, 6px)' : 'opacity: 1; transform: translate(-50%, 0); animation: ugToastIn .18s cubic-bezier(.16,1,.3,1)'),
-      heroTrack: 'display: flex; width: 300%; height: 100%; transition: ' + (st.heroNoAnim ? 'none' : 'transform .6s cubic-bezier(.16,1,.3,1)') + '; will-change: transform; transform: translate3d(' + (-(st.heroIdx || 0) * 33.3334) + '%, 0, 0)',
+      heroTrack: 'display: flex; width: 300%; height: 100%; transition: ' + (st.heroNoAnim ? 'none' : 'transform 1.1s cubic-bezier(.65,0,.35,1)') + '; will-change: transform; transform: translate3d(' + (-(st.heroIdx || 0) * 33.3334) + '%, 0, 0)',
       cxDots: [0, 1, 2].map((i) => ({ label: (i + 1) + ' / 3', pick: () => { this._cxTouch = Date.now(); cxGo(i); }, style: 'width: ' + ((st.cxIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.cxIdx || 0) === i ? '#C7AD7F' : '#C9CED6') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       heroDots: [0, 1].map((i) => ({ label: (i + 1) + ' / 2', pick: () => { this._hvAt = Date.now(); heroGo(i); }, style: 'width: ' + (((st.heroIdx || 0) % 2) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + (((st.heroIdx || 0) % 2) === i ? '#C7AD7F' : '#2C4566') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       hvS: (e) => { const tt = e.touches || []; this._hv = tt.length === 1 ? { x: tt[0].clientX, y: tt[0].clientY, dx: 0, lock: null } : null; },
