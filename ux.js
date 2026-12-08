@@ -23,6 +23,47 @@
     __ugRaf = requestAnimationFrame(function () { __ugRaf = 0; for (var i = 0; i < __ugScans.length; i++) __ugScans[i](); });
   }).observe(document.body, { childList: true, subtree: true });
 
+  // keep the listing position when coming back from an ad
+  var path = location.pathname, isHome = /(\/|index\.html)$/.test(path), isAd = /elan\.html$/.test(path);
+  if (isHome) {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    var saveY = function () { try { sessionStorage.setItem('ug_y', String(window.scrollY || 0)); } catch (e) {} };
+    var yRaf = 0;
+    window.addEventListener('scroll', function () { if (yRaf) return; yRaf = requestAnimationFrame(function () { yRaf = 0; saveY(); }); }, { passive: true });
+    window.addEventListener('pagehide', saveY);
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var want = false, y = 0;
+    try { want = sessionStorage.getItem('ug_restore') === '1' || nav.type === 'back_forward'; sessionStorage.removeItem('ug_restore'); y = +sessionStorage.getItem('ug_y') || 0; } catch (e) {}
+    if (want && y > 0) {
+      var tries = 0;
+      var go = function () {
+        tries++;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        try { window.scrollTo({ top: Math.min(y, Math.max(0, max)), behavior: 'instant' }); } catch (e) { window.scrollTo(0, Math.min(y, Math.max(0, max))); }
+        if (max < y && tries < 40) setTimeout(go, 50);
+      };
+      go(); requestAnimationFrame(go);
+    }
+  }
+  if (isAd) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/^(index\.html|\.\/?)?(\?.*)?$/.test(href) && href !== 'index.html') return;
+      var label = a.getAttribute('aria-label') || '';
+      var isTab = a.closest('nav[aria-label="Alt menyu"]') && a === a.parentNode.querySelector('a');
+      var isBack = /qayıt/i.test(label) || a.closest('nav[aria-label="Yol"]');
+      if (!isBack && !isTab) return;
+      try { sessionStorage.setItem('ug_restore', '1'); } catch (x) {}
+      if (!isBack) return;
+      var ref = document.referrer || '';
+      if (ref.indexOf(location.origin) === 0 && /(\/|index\.html)(\?.*)?$/.test(ref.split('#')[0]) && history.length > 1) {
+        e.preventDefault(); e.stopImmediatePropagation(); history.back();
+      }
+    }, true);
+  }
+
   // page leave fade
   var nativeVT = !!window.CSSViewTransitionRule;
   document.addEventListener('click', function (e) {
