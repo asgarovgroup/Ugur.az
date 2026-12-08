@@ -221,10 +221,11 @@ a{color:#14243A}a:hover{color:#203752}
 <h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #292D32">{{t.complexes}}</h2>
 <a href="#elanlar" style="font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.more}}</a>
 </div>
-<div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch">
-<a href="#elanlar" onClick="{{showSkyland}}" style="scroll-snap-align: start; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; overflow: hidden; text-decoration: none; color: #292D32">
+<div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
+<a href="#" onClick="{{showSkyland}}" aria-pressed="{{skyOn}}" style="{{skyCard}}">
 <div style="height: 160px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #14243A 0%, #24406A 100%)">
 <div style="position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(13, 25, 41, 0.35), rgba(13, 25, 41, 0))"></div>
+<sc-if value="{{skyOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: #C7AD7F; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); animation: ugFade .2s ease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
 <img src="skyland.png" alt="Skyland İnşaat" width="112" height="112" style="width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); border: 3px solid #C7AD7F">
 </div>
 <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
@@ -233,9 +234,10 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"></path></svg>{{t.skyNote}}</span>
 </div>
 </a>
-<a href="#elanlar" onClick="{{showSea}}" style="scroll-snap-align: start; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; overflow: hidden; text-decoration: none; color: #292D32">
+<a href="#" onClick="{{showSea}}" aria-pressed="{{seaOn}}" style="{{seaCard}}">
 <div style="height: 160px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #14243A 0%, #1F4E73 100%)">
 <div style="position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(13, 25, 41, 0.35), rgba(13, 25, 41, 0))"></div>
+<sc-if value="{{seaOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: #C7AD7F; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); animation: ugFade .2s ease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
 <img src="seabreeze.png" alt="Sea Breeze Real Estate" width="112" height="112" style="width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); border: 3px solid #C7AD7F">
 </div>
 <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
@@ -258,7 +260,7 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="font-size: 14px; color: #6E747D">{{countText}}</span>
 </div>
 </sc-if>
-<sc-if value="{{cxOn}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{clearCx}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600"><sc-if value="{{cxSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if><sc-if value="{{cxSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{cxName}} <span aria-hidden="true" style="color: #C7AD7F; font-size: 16px; line-height: 1">×</span></a></sc-if>
+<sc-if value="{{cxOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px"><sc-for list="{{cxChips}}" as="c" hint-placeholder-count="2"><a href="#" onClick="{{c.remove}}" aria-label="{{c.label}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; animation: ugFade .2s ease"><sc-if value="{{c.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if><sc-if value="{{c.isSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{c.name}} <span aria-hidden="true" style="color: #C7AD7F; font-size: 16px; line-height: 1">×</span></a></sc-for><sc-if value="{{cxMany}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{clearCx}}" style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E3DE; color: #6E747D; text-decoration: none; font-size: 13px; font-weight: 500">{{t.clearAll}} <span aria-hidden="true" style="font-size: 16px; line-height: 1">×</span></a></sc-if></div></sc-if>
 <div class="el-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
 <sc-for list="{{listings}}" as="l" hint-placeholder-count="8">
 <article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
@@ -412,6 +414,7 @@ class Component extends DCLogic {
       soonTitle: { az: 'Yeni komplekslər', ru: 'Новые комплексы', en: 'New complexes' },
       soonText: { az: 'Tezliklə burada daha çox yaşayış kompleksi olacaq', ru: 'Скоро здесь появятся новые жилые комплексы', en: 'More residential complexes coming soon' },
       filters: { az: 'Filtrlər', ru: 'Фильтры', en: 'Filters' },
+      clearAll: { az: 'Hamısını təmizlə', ru: 'Сбросить все', en: 'Clear all' },
       renTitle: { az: 'Təmir', ru: 'Ремонт', en: 'Renovation' },
       noMatter: { az: 'Fərqi yoxdur', ru: 'Не важно', en: 'Any' },
       renYes: { az: 'Təmirli', ru: 'С ремонтом', en: 'Renovated' },
@@ -633,6 +636,9 @@ class Component extends DCLogic {
         }) };
     }).filter((g) => g.show);
     const ap = st.applied || {};
+    const cxs = (ap.cxs || []).filter((k) => CX[k]);
+    const togCx = (e, k) => { if (e && e.preventDefault) e.preventDefault(); const n = cxs.indexOf(k) === -1 ? cxs.concat([k]) : cxs.filter((z) => z !== k); this.setState({ tab: 0, applied: Object.assign({}, st.applied || {}, { cxs: n }) }); };
+    const cxCard = (on) => 'scroll-snap-align: start; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid ' + (on ? '#C7AD7F' : '#E5E3DE') + '; box-shadow: ' + (on ? '0 0 0 2px #C7AD7F, 0 10px 24px rgba(199, 173, 127, 0.25)' : 'none') + '; border-radius: 14px; overflow: hidden; text-decoration: none; color: #292D32; transition: box-shadow .3s cubic-bezier(.16,1,.3,1), border-color .3s cubic-bezier(.16,1,.3,1)';
     const fits = (x, f) => {
       if (f.regions && f.regions.length && f.regions.indexOf(x.region) === -1) return false;
       if (f.tikili === 1 && x.tik !== 'new') return false;
@@ -665,7 +671,7 @@ class Component extends DCLogic {
       if (chip === 1 && x.r > 2) return false;
       if (chip === 2 && x.r !== 3) return false;
       if (chip === 3 && x.r < 4) return false;
-      if (ap.cx && x.cx !== ap.cx) return false;
+      if (ap.cxs && ap.cxs.length && ap.cxs.indexOf(x.cx) === -1) return false;
       if (!fits(x, ap)) return false;
       return true;
     };
@@ -742,12 +748,14 @@ class Component extends DCLogic {
       setMax: (e) => this.setState({ max: fmt(e.target.value) }),
       closeAll: () => this.setState({ open: null }),
       isFav: view === 'fav',
-      showSkyland: () => this.setState({ tab: 0, applied: Object.assign({}, st.applied || {}, { cx: 'skyland' }) }),
-      showSea: () => this.setState({ tab: 0, applied: Object.assign({}, st.applied || {}, { cx: 'seabreeze' }) }),
-      cxOn: !!(st.applied || {}).cx, cxSky: (st.applied || {}).cx === 'skyland', cxSea: (st.applied || {}).cx === 'seabreeze',
-      cxName: (st.applied || {}).cx ? CX[(st.applied || {}).cx].name : '',
-      cxLogo: (st.applied || {}).cx ? CX[(st.applied || {}).cx].logo : '',
-      clearCx: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ applied: Object.assign({}, st.applied || {}, { cx: '' }) }); },
+      showSkyland: (e) => togCx(e, 'skyland'),
+      showSea: (e) => togCx(e, 'seabreeze'),
+      skyOn: cxs.indexOf('skyland') !== -1, seaOn: cxs.indexOf('seabreeze') !== -1,
+      skyCard: cxCard(cxs.indexOf('skyland') !== -1), seaCard: cxCard(cxs.indexOf('seabreeze') !== -1),
+      cxOn: cxs.length > 0, cxMany: cxs.length > 1,
+      cxChips: cxs.map((k) => ({ name: CX[k].name, isSky: k === 'skyland', isSea: k === 'seabreeze', label: CX[k].name + ' ×',
+        remove: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ applied: Object.assign({}, st.applied || {}, { cxs: cxs.filter((z) => z !== k) }) }); } })),
+      clearCx: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ applied: Object.assign({}, st.applied || {}, { cxs: [] }) }); },
       priceChips, tikiliChips, otaqChips, renChips, sellerChips, floorChips,
       amin: st.amin || '', amax: st.amax || '', fmin: st.fmin || '', fmax: st.fmax || '',
       setAmin: (e) => this.setState({ amin: String(e.target.value).replace(/\D/g, '').slice(0, 5) }),
@@ -775,7 +783,7 @@ class Component extends DCLogic {
       closeFilter: () => this.setState({ open: null }),
       filterCount: (ap.tikili ? 1 : 0) + (ap.otaq ? 1 : 0) + ((ap.min || ap.max) ? 1 : 0) + (ap.ren ? 1 : 0) + ((ap.amin || ap.amax) ? 1 : 0) + ((ap.fmin || ap.fmax || (ap.fl && (ap.fl.notFirst || ap.fl.notTop || ap.fl.onlyTop))) ? 1 : 0) + (ap.seller ? 1 : 0) + (ap.id ? 1 : 0),
       resetFilters: () => this.setState({ tikili: 0, otaq: 0, min: '', max: '', ren: 0, amin: '', amax: '', fmin: '', fmax: '', fl: {}, seller: 0, idQuery: '' }),
-      showResults: () => { this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cx: ap.cx || '' }) }); setTimeout(() => this.setState({ open: null, closing: false }), 210); },
+      showResults: () => { this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cxs: cxs.slice() }) }); setTimeout(() => this.setState({ open: null, closing: false }), 210); },
       showAll: () => go('all'),
       menuOpen: open === 'menu',
       openMenu: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'menu', closing: false }); },
