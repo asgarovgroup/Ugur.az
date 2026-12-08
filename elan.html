@@ -280,9 +280,9 @@ class Component extends DCLogic {
       video: { az: 'Video', ru: 'Видео', en: 'Video' },
       details: { az: 'Əsas məlumat', ru: 'Основное', en: 'Details' },
       descTitle: { az: 'Təsvir', ru: 'Описание', en: 'Description' },
-      desc: { az: 'Xətai rayonunda, Skyland MTK-da yeni tikilidə təmirli 3 otaqlı mənzil. Geniş qonaq otağı, şəhər mənzərəli eyvan, mətbəx-studiya. Binada lift, mühafizə və yeraltı parkinq var. Ətraflı məlumat və baxış üçün WhatsApp ilə yazın.',
+      desc: { az: 'Xətai rayonunda, Skyland Baku-da yeni tikilidə təmirli 3 otaqlı mənzil. Geniş qonaq otağı, şəhər mənzərəli eyvan, mətbəx-studiya. Binada lift, mühafizə və yeraltı parkinq var. Ətraflı məlumat və baxış üçün WhatsApp ilə yazın.',
               ru: 'Квартира с ремонтом, 3 комнаты, в новостройке ЖК Skyland (Хатаинский район). Просторная гостиная, балкон с видом на город, кухня-студия. В доме лифт, охрана и подземный паркинг. Подробности и просмотр — пишите в WhatsApp.',
-              en: 'Renovated 3-room apartment in a new building at Skyland MTK, Khatai district. Spacious living room, balcony with city views, open-plan kitchen. Lift, security and underground parking. Message us on WhatsApp for details and a viewing.' },
+              en: 'Renovated 3-room apartment in a new building at Skyland Baku, Khatai district. Spacious living room, balcony with city views, open-plan kitchen. Lift, security and underground parking. Message us on WhatsApp for details and a viewing.' },
       listingNo: { az: 'Elan №1020', ru: 'Объявление №1020', en: 'Listing №1020' },
       title: { az: '3 otaqlı · 120 m²', ru: '3-комн. · 120 м²', en: '3-room · 120 m²' },
       place: { az: 'Xətai r.', ru: 'Хатаинский р-н', en: 'Khatai' },
@@ -337,7 +337,7 @@ class Component extends DCLogic {
     };
     let urlId = 0;
     try { urlId = parseInt(new URLSearchParams(window.location.search).get('id'), 10) || 0; } catch (e) {}
-    const CXN = { skyland: ['Skyland MTK', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] };
+    const CXN = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] };
     const pickId = DB[urlId] ? urlId : (op && op.id ? op.id : 1020);
     if (DB[pickId]) {
       const d = DB[pickId];
@@ -461,11 +461,11 @@ class Component extends DCLogic {
       { id: 1023, price: '700.000 AZN', title: { az: '4 otaqlı · 200 m²', ru: '4-комн. · 200 м²', en: '4-room · 200 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
       { id: 1025, price: '350.000 AZN', title: { az: '2 otaqlı · 95 m²', ru: '2-комн. · 95 м²', en: '2-room · 95 m²' }, sub: { az: 'Sea Breeze · Nardaran', ru: 'Sea Breeze · Нардаран', en: 'Sea Breeze · Nardaran' } }
     ].map((m) => ({ id: m.id, price: m.price, title: m.title[lang], sub: m.sub[lang], href: EVF === 'elan.html' ? EVF + '?id=' + m.id : EVF,
-      open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'], 1025: ['flat', 2, 95, 'seabreeze'] }[m.id]; const cxs = { skyland: ['Skyland MTK', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
+      open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'], 1025: ['flat', 2, 95, 'seabreeze'] }[m.id]; const cxs = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
     const shareText = D.shareMsg[lang] + ' ' + pageUrl;
 
     return {
-      price, sold, notSold: !sold, isCx: !!(op && op.cx) || (!op || !op.id), cxName: (op && op.cxName) || 'Skyland MTK', isSea: !!(op && op.cx === 'seabreeze'), isSky: !(op && op.cx === 'seabreeze'), cxLogo: (op && op.cxLogo) || 'skyland.png', priceStyle: sold ? 'color: #8A9099; text-decoration: line-through' : '',
+      price, sold, notSold: !sold, isCx: !!(op && op.cx) || (!op || !op.id), cxName: (op && op.cxName) || 'Skyland Baku', isSea: !!(op && op.cx === 'seabreeze'), isSky: !(op && op.cx === 'seabreeze'), cxLogo: (op && op.cxLogo) || 'skyland.png', priceStyle: sold ? 'color: #8A9099; text-decoration: line-through' : '',
       toSimilar: (e) => { if (e && e.preventDefault) e.preventDefault(); try { document.getElementById('oxsar').scrollIntoView({ behavior: 'smooth' }); } catch (x) {} },
       goChat: () => { try { window.localStorage.setItem('ugur_view', 'chat'); } catch (e) {} },
       goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
