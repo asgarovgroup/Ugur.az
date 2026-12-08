@@ -9,6 +9,23 @@
     }
   }
   window.DCLogic = DCLogic;
+  // clean values left by the previous version of the site
+  try {
+    const ls = window.localStorage;
+    const lg = ls.getItem('ugur_lang');
+    if (lg !== null && ['az', 'ru', 'en'].indexOf(lg) === -1) {
+      const m = String(lg).replace(/[^a-z]/g, '');
+      if (['az', 'ru', 'en'].indexOf(m) !== -1) ls.setItem('ugur_lang', m); else ls.removeItem('ugur_lang');
+    }
+    const fv = ls.getItem('ugur_favs');
+    if (fv !== null) {
+      let o = null;
+      try { o = JSON.parse(fv); } catch (e) { o = null; }
+      if (Array.isArray(o)) { const n = {}; o.forEach((id) => { n[id] = true; }); ls.setItem('ugur_favs', JSON.stringify(n)); }
+      else if (!o || typeof o !== 'object') ls.removeItem('ugur_favs');
+    }
+    ['ugur_open', 'ugur_view'].forEach((k) => { const v = ls.getItem(k); if (v && k === 'ugur_open') { try { JSON.parse(v); } catch (e) { ls.removeItem(k); } } });
+  } catch (e) {}
 
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const ONE = /^\{\{\s*([^}]+?)\s*\}\}$/;
