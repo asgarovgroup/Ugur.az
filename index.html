@@ -314,7 +314,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </nav>
 </template>
-<script src="dc-lite.js"></script>
+<script src="dc-lite.js?v=3"></script>
 <script>
 
 class Component extends DCLogic {
@@ -322,7 +322,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     let saved = null;
     try { saved = window.localStorage.getItem('ugur_lang'); } catch (e) {}
-    const lang = st.lang || saved || 'az';
+    const lang = (['az', 'ru', 'en'].indexOf(st.lang) !== -1 && st.lang) || (['az', 'ru', 'en'].indexOf(saved) !== -1 && saved) || 'az';
     const L = (o) => o[lang];
     const WA = 'https://wa.me/994553912020?text=';
     const D = {
