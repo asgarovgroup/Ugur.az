@@ -90,7 +90,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
 <svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg>
-<span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF">UĞURGROUP.AZ</span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF; line-height: 1.1">UĞURGROUP.AZ</span><span style="font-family: Inter, system-ui, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: #C7AD7F; line-height: 1">{{t.agencySub}}</span></span>
 </a>
 <nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
 <a href="haqqimizda.html" style="color: #D8DCE3; text-decoration: none">{{t.about}}</a>
@@ -575,6 +575,7 @@ class Component extends DCLogic {
       sortDesc: { az: 'Bahadan ucuza', ru: 'Сначала дорогие', en: 'Price: high to low' },
       about2: { az: 'UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik. Bir müraciət — və komandamız sizi ilk baxışdan razılaşmaya qədər müşayiət edir.', ru: 'UĞURGROUP.AZ — профессиональное агентство по купле-продаже недвижимости в Баку и на Абшероне. Одно обращение — и наша команда сопровождает вас от первого просмотра до сделки.', en: 'UĞURGROUP.AZ is a professional real estate sales agency in Baku and Absheron. One request, and our team guides you from the first viewing to the final agreement.' },
       footer: { az: 'Daşınmaz əmlak agentliyi · Bakı', ru: 'Агентство недвижимости · Баку', en: 'Real estate agency · Baku' },
+      agencySub: { az: 'Əmlak agentliyi', ru: 'Агентство недвижимости', en: 'Real estate agency' },
       tabAll: { az: 'Əmlak', ru: 'Недвижимость', en: 'Listings' },
       tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
       tabMore: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
