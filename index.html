@@ -469,7 +469,15 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px; background: #14243A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"></path></svg></span><span style="font-size: 17px; font-weight: 700; color: #14243A; line-height: 1.25">{{t.adPrT}}</span></div>
 <span style="font-size: 14px; line-height: 1.55; color: #4A5260">{{t.adPrD}}</span>
 <span style="font-size: 14px; font-weight: 700; color: #8A6D3B">{{t.adPrP}}</span>
-<a href="#" onClick="{{menuSell}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">{{t.adPrBtn}}</a>
+<a href="#" onClick="{{adPremToggle}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">{{t.adPrBtn}}</a>
+<sc-if value="{{adPremOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px; padding: 14px; border-radius: 12px; background: #EEF0F3">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6E747D">{{t.adPrCode}}<span style="display: flex; align-items: center; height: 46px; border: 1px solid #E5E3DE; border-radius: 10px; background: #FFFFFF; padding: 0 12px; gap: 6px"><b style="color: #8A9099; font-weight: 600">№</b><input type="text" inputmode="numeric" value="{{adPremCode}}" onInput="{{setAdPremCode}}" placeholder="1020" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #14243A"></span></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{adPremDays}}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for></div>
+<span style="font-size: 13px; line-height: 1.45; color: #14243A">{{adPremInfo}}</span>
+<a href="{{adPremWa}}" onClick="{{waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; opacity: .55"><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"></path></svg>{{t.adPrBuy}}</a>
+</div>
+</sc-if>
 </div>
 </div>
 </div>
@@ -700,16 +708,18 @@ class Component extends DCLogic {
       adsLead: { az: 'Uğur Group-da reklam imkanları: ana səhifədə banner və Premium elan.', ru: 'Рекламные возможности на Uğur Group: баннер на главной странице и Premium-объявление.', en: 'Advertising options on Uğur Group: a home-page banner and Premium listings.' },
       adBnT: { az: 'Ana səhifədə banner', ru: 'Баннер на главной странице', en: 'Home-page banner' },
       adBnD: { az: 'Şirkətinizin reklamı saytın ən yuxarısında — hər ziyarətçinin ilk gördüyü yerdə göstərilir. Müddət bitdikdə banner avtomatik dayanır.', ru: 'Реклама вашей компании показывается в самом верху сайта — там, где её первым видит каждый посетитель. По окончании срока баннер останавливается автоматически.', en: 'Your company’s ad appears at the very top of the site — the first thing every visitor sees. The banner stops automatically when the period ends.' },
-      adBnP: { az: 'Qiymət — razılaşma ilə', ru: 'Цена — по договорённости', en: 'Price — by agreement' },
+      adBnP: { az: '1 ay — 50 AZN', ru: '1 месяц — 50 AZN', en: '1 month — 50 AZN' },
       adBnBtn: { az: 'WhatsApp-da yazın ›', ru: 'Написать в WhatsApp ›', en: 'Message on WhatsApp ›' },
       adPrT: { az: 'Premium elan', ru: 'Premium-объявление', en: 'Premium listing' },
       adPrD: { az: 'Elanınız siyahının ən yuxarısında, qızılı nişanla göstərilir — daha çox baxış, daha sürətli satış.', ru: 'Ваше объявление показывается в самом верху списка с золотым значком — больше просмотров, быстрее продажа.', en: 'Your listing appears at the top of the list with a gold badge — more views, a faster sale.' },
       adPrP: { az: '7 gün — 5 AZN · 30 gün — 10 AZN', ru: '7 дней — 5 AZN · 30 дней — 10 AZN', en: '7 days — 5 AZN · 30 days — 10 AZN' },
-      adPrBtn: { az: 'Premium seç ›', ru: 'Выбрать Premium ›', en: 'Choose Premium ›' },
+      adPrBtn: { az: 'Premium al ›', ru: 'Купить Premium ›', en: 'Buy Premium ›' },
       adCxT: { az: 'Yaşayış kompleksinin təqdimatı', ru: 'Представление жилого комплекса', en: 'Residential complex placement' },
       adCxD: { az: 'Tikinti şirkətləri üçün: «Yaşayış kompleksləri» bölməsində xüsusi kart, loqo və mənzillərin peşəkar təqdimatı.', ru: 'Для строительных компаний: отдельная карточка в разделе «Жилые комплексы», логотип и профессиональная подача квартир.', en: 'For developers: a dedicated card in “Residential complexes”, your logo and professional presentation of apartments.' },
       adCxP: { az: 'Hər satılmış mənzildən 2% — yalnız satışdan sonra', ru: '2% с каждой проданной квартиры — только после продажи', en: '2% per apartment sold — only after the sale' },
       adCxBtn: { az: 'Şərtlərə bax ›', ru: 'Смотреть условия ›', en: 'View terms ›' },
+      adPrCode: { az: 'Elan nömrəsi', ru: 'Номер объявления', en: 'Listing number' },
+      adPrBuy: { az: 'WhatsApp ilə al', ru: 'Купить через WhatsApp', en: 'Buy via WhatsApp' },
       bnAdTitle: { az: 'Şirkətinizin reklamını burada yerləşdirin', ru: 'Разместите здесь рекламу вашей компании', en: 'Advertise your company here' },
       bnAdSub: { az: 'Brendinizi alıcılara göstərin.', ru: 'Покажите свой бренд покупателям.', en: 'Show your brand to buyers.' },
       bnAdCta: { az: 'WhatsApp-da yazın ›', ru: 'Написать в WhatsApp ›', en: 'Message on WhatsApp ›' },
@@ -1205,6 +1215,12 @@ class Component extends DCLogic {
       menuOpen: open === 'menu',
       sheetOn: ['area', 'filter', 'menu', 'cxall', 'owner', 'sell', 'dev', 'ads'].indexOf(open) !== -1,
       devOpen: open === 'dev', adsOpen: open === 'ads',
+      adPremOpen: !!st.adPremOpen, adPremCode: st.adPremCode || '',
+      adPremToggle: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ adPremOpen: !st.adPremOpen }); },
+      setAdPremCode: (e) => this.setState({ adPremCode: String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 6) }),
+      adPremDays: [[7, 5], [30, 10]].map(([d, p]) => { const on = (st.adPremD || 30) === d; return { on, label: d + ' ' + L({ az: 'gün', ru: 'дн.', en: 'days' }) + ' — ' + p + ' AZN', pick: () => this.setState({ adPremD: d }), style: 'height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid ' + (on ? '#C7AD7F' : '#E5E3DE') + '; background: #FFFFFF; color: #14243A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: ' + (on ? '0 0 0 1px #C7AD7F' : 'none') }; }),
+      adPremInfo: (() => { const d = st.adPremD || 30; const pr = d === 7 ? 5 : 10; const c = st.adPremCode; return c ? L({ az: '№' + c + ' elanı üçün Premium · ' + d + ' gün — ' + pr + ' AZN', ru: 'Premium для объявления №' + c + ' · ' + d + ' дн. — ' + pr + ' AZN', en: 'Premium for listing №' + c + ' · ' + d + ' days — ' + pr + ' AZN' }) : L({ az: 'Elan nömrəsini yazın və müddəti seçin.', ru: 'Введите номер объявления и выберите срок.', en: 'Enter the listing number and choose the period.' }); })(),
+      adPremWa: '#' /* 'https://wa.me/<NUMBER>?text=' + encodeURIComponent('Salam! №' + code + ' elanı üçün Premium almaq istəyirəm (' + days + ' gün).') */,
       openAds: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'ads', closing: false }); },
       openDev: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'dev', closing: false }); },
       ownerOpen: open === 'owner',
