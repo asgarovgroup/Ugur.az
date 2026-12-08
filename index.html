@@ -334,14 +334,14 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.ownersKicker}}</span>
 <h2 style="margin: 0; font-size: 32px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.ownersTitle}}</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6E747D; max-width: 560px">{{t.ownersText}}</p>
-<div style="background: #F9F8F5; border: 1px solid #EFEDE8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; max-width: 560px"><span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.needTitle}}</span><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #292D32"><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need1}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need2}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need3}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need4}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need5}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need6}}</li><li style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12l5 5 9-10"></path></svg>{{t.need7}}</li></ul></div>
+<button type="button" onClick="{{openOwner}}" style="max-width: 560px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #F9F8F5; border: 1px solid #EFEDE8; border-radius: 12px; font: inherit; text-align: left; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span style="flex: 1; font-size: 15px; font-weight: 700; color: #14243A">{{t.needTitle}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px; font-size: 14px; color: #292D32">
 <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.step2}}</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step3}}</span>
 </div>
 </div>
-<a href="{{ownerLink}}" onClick="{{waOff}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
+<a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
 </div>
 </section>
@@ -370,6 +370,48 @@ a{color:#14243A}a:hover{color:#203752}
 </nav>
 <button type="button" onClick="{{openFilter}}" aria-label="{{t.filters}}" aria-hidden="{{fabHidden}}" tabindex="{{fabTab}}" style="{{fabStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>{{t.filters}}<sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if></button>
 <sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="{{backdropStyle}}"></div></sc-if>
+<sc-if value="{{ownerOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" style="{{sheetStyle}}">
+<div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 24px; -webkit-overflow-scrolling: touch">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.owAddr}}</span>
+<input type="text" placeholder="{{t.owAddrPh}}" value="{{owAddr}}" onChange="{{setOwAddr}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0">
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.rooms}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{owRoomChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.owArea}}</span>
+<input type="text" inputmode="numeric" placeholder="—" value="{{owArea}}" onChange="{{setOwArea}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0">
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.owFloor}}</span>
+<div style="display: flex; gap: 10px"><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.owOf}}<input type="text" inputmode="numeric" placeholder="—" value="{{owFloor}}" onChange="{{setOwFloor}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0"></label><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.owOfAll}}<input type="text" inputmode="numeric" placeholder="—" value="{{owFloors}}" onChange="{{setOwFloors}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0"></label></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.renTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{owRenChips}}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.owDoc}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{owDocChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.owPrice}}</span>
+<input type="text" inputmode="numeric" placeholder="—" value="{{owPrice}}" onChange="{{setOwPrice}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0">
+</div>
+</div>
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>{{t.owHint}}</span>
+<a href="{{owLink}}" onClick="{{owSend}}" style="height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{cxAllOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.allCx}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
@@ -494,7 +536,19 @@ class Component extends DCLogic {
       ownersKicker: { az: 'Ev sahibləri üçün', ru: 'Владельцам', en: 'For owners' },
       ownersTitle: { az: 'Evinizi bizimlə satın', ru: 'Продайте дом с нами', en: 'Sell your home with us' },
       ownersText: { az: 'Evinizin şəkillərini və aşağıdakı məlumatları WhatsApp ilə göndərin — elanı biz hazırlayırıq.', ru: 'Отправьте фото дома и данные ниже в WhatsApp — объявление подготовим мы.', en: 'Send photos of your home and the details below on WhatsApp — we prepare the listing.' },
-      needTitle: { az: 'Nə göndərməli?', ru: 'Что отправить?', en: 'What to send?' },
+      needTitle: { az: 'Elan üçün məlumatlar', ru: 'Данные для объявления', en: 'Listing details' },
+      owAddr: { az: 'Ünvan', ru: 'Адрес', en: 'Address' },
+      owAddrPh: { az: 'Rayon, küçə, bina', ru: 'Район, улица, дом', en: 'District, street, building' },
+      owArea: { az: 'Sahə (m²)', ru: 'Площадь (м²)', en: 'Area (m²)' },
+      owFloor: { az: 'Mərtəbə', ru: 'Этаж', en: 'Floor' },
+      owOf: { az: 'Neçənci', ru: 'Какой', en: 'Floor' },
+      owOfAll: { az: 'Binada cəmi', ru: 'Всего этажей', en: 'Total floors' },
+      owDoc: { az: 'Sənəd', ru: 'Документ', en: 'Documents' },
+      owKupca: { az: 'Kupça', ru: 'Купча', en: 'Title deed' },
+      owMuq: { az: 'Müqavilə', ru: 'Договор', en: 'Contract' },
+      owNone: { az: 'Yoxdur', ru: 'Нет', en: 'None' },
+      owPrice: { az: 'Qiymət (AZN)', ru: 'Цена (AZN)', en: 'Price (AZN)' },
+      owHint: { az: 'Şəkilləri WhatsApp-da 📎 ilə əlavə edin (5–15 şəkil)', ru: 'Фото прикрепите в WhatsApp через 📎 (5–15 фото)', en: 'Attach photos in WhatsApp with 📎 (5–15 photos)' },
       need1: { az: 'Ünvan: rayon, küçə, bina', ru: 'Адрес: район, улица, дом', en: 'Address: district, street, building' },
       need2: { az: 'Otaq sayı və sahə (m²)', ru: 'Комнаты и площадь (м²)', en: 'Rooms and area (m²)' },
       need3: { az: 'Mərtəbə (məs. 5/16)', ru: 'Этаж (напр. 5/16)', en: 'Floor (e.g. 5/16)' },
@@ -502,7 +556,7 @@ class Component extends DCLogic {
       need5: { az: 'Sənəd: kupça, müqavilə', ru: 'Документ: купча, договор', en: 'Documents: title deed, contract' },
       need6: { az: 'Qiymət', ru: 'Цена', en: 'Price' },
       need7: { az: '8–15 şəkil (gündüz, işıqlı)', ru: '8–15 фото (днём, при свете)', en: '8–15 photos (daytime, bright)' },
-      step1: { az: 'Şəkil və məlumatları göndərin', ru: 'Отправьте фото и данные', en: 'Send photos and details' },
+      step1: { az: 'WhatsApp ilə bizə yazın', ru: 'Напишите нам в WhatsApp', en: 'Message us on WhatsApp' },
       step2: { az: 'Elanı biz yerləşdiririk', ru: 'Мы размещаем объявление', en: 'We publish the listing' },
       step3: { az: 'Makler baxışları təşkil edir və sövdələşməni müşayiət edir', ru: 'Маклер организует показы и сопровождает сделку', en: 'Your agent arranges viewings and handles the deal' },
       waSend: { az: 'WhatsApp ilə göndər', ru: 'Отправить в WhatsApp', en: 'Send on WhatsApp' },
@@ -787,6 +841,18 @@ class Component extends DCLogic {
         style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (isOn ? '#203752' : 'transparent') + '; color: ' + (isOn ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
     });
 
+    const owChip = (key, v, label) => { const on = (st[key] || 0) === v; return { label, on, style: chipStyle(on), pick: () => this.setState({ [key]: on ? 0 : v }) }; };
+    const owLines = [
+      [L({ az: 'Ünvan', ru: 'Адрес', en: 'Address' }), st.owAddr],
+      [L({ az: 'Otaq sayı', ru: 'Комнат', en: 'Rooms' }), st.owRooms ? ['1', '2', '3', '4', '5+'][st.owRooms - 1] : ''],
+      [L({ az: 'Sahə', ru: 'Площадь', en: 'Area' }), st.owArea ? st.owArea + ' m²' : ''],
+      [L({ az: 'Mərtəbə', ru: 'Этаж', en: 'Floor' }), st.owFloor ? st.owFloor + (st.owFloors ? '/' + st.owFloors : '') : ''],
+      [L({ az: 'Təmir', ru: 'Ремонт', en: 'Renovation' }), st.owRen ? [t.renYes, t.renNo][st.owRen - 1] : ''],
+      [L({ az: 'Sənəd', ru: 'Документ', en: 'Documents' }), st.owDoc ? [t.owKupca, t.owMuq, t.owNone][st.owDoc - 1] : ''],
+      [L({ az: 'Qiymət', ru: 'Цена', en: 'Price' }), st.owPrice ? st.owPrice + ' AZN' : '']
+    ].filter((x) => String(x[1] || '').trim());
+    const owMsg = L({ az: 'Salam! Evimi UĞURGROUP.AZ vasitəsilə satmaq istəyirəm.', ru: 'Здравствуйте! Хочу продать дом через UĞURGROUP.AZ.', en: 'Hello! I would like to sell my home through UĞURGROUP.AZ.' })
+      + (owLines.length ? '\n\n' + owLines.map((x) => x[0] + ': ' + x[1]).join('\n') : '') + '\n\n' + L({ az: 'Şəkilləri əlavə edirəm.', ru: 'Прикрепляю фото.', en: 'Attaching photos.' });
     const ownerMsg = L({
       az: 'Salam! Evimi UĞURGROUP.AZ vasitəsilə satmaq istəyirəm.\nÜnvan (rayon, küçə, bina):\nOtaq sayı:\nSahə (m²):\nMərtəbə:\nTəmir:\nSənəd:\nQiymət:\nŞəkilləri göndərirəm.',
       ru: 'Здравствуйте! Хочу продать дом через UĞURGROUP.AZ.\nАдрес (район, улица, дом):\nКомнат:\nПлощадь (м²):\nЭтаж:\nРемонт:\nДокумент:\nЦена:\nОтправляю фото.',
@@ -853,7 +919,20 @@ class Component extends DCLogic {
       showResults: (e) => { if (e && e.preventDefault) e.preventDefault(); smoothTo('elanlar', 230); this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cxs: cxs.slice() }) }); setTimeout(() => this.setState({ open: null, closing: false }), 210); },
       showAll: (e) => { bounceIcon(e); go('all'); },
       menuOpen: open === 'menu',
-      sheetOn: ['area', 'filter', 'menu', 'cxall'].indexOf(open) !== -1,
+      sheetOn: ['area', 'filter', 'menu', 'cxall', 'owner'].indexOf(open) !== -1,
+      ownerOpen: open === 'owner',
+      openOwner: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'owner', closing: false }); },
+      owAddr: st.owAddr || '', owArea: st.owArea || '', owFloor: st.owFloor || '', owFloors: st.owFloors || '', owPrice: st.owPrice || '',
+      setOwAddr: (e) => this.setState({ owAddr: String(e.target.value).slice(0, 120) }),
+      setOwArea: (e) => this.setState({ owArea: String(e.target.value).replace(/[^0-9.,]/g, '').slice(0, 6) }),
+      setOwFloor: (e) => this.setState({ owFloor: String(e.target.value).replace(/\D/g, '').slice(0, 3) }),
+      setOwFloors: (e) => this.setState({ owFloors: String(e.target.value).replace(/\D/g, '').slice(0, 3) }),
+      setOwPrice: (e) => this.setState({ owPrice: fmt(e.target.value) }),
+      owRoomChips: ['1', '2', '3', '4', '5+'].map((o, i) => owChip('owRooms', i + 1, o)),
+      owRenChips: [t.renYes, t.renNo].map((o, i) => owChip('owRen', i + 1, o)),
+      owDocChips: [t.owKupca, t.owMuq, t.owNone].map((o, i) => owChip('owDoc', i + 1, o)),
+      owLink: '#', // WhatsApp temporarily off: WA + encodeURIComponent(owMsg)
+      owSend: (e) => { if (e && e.preventDefault) e.preventDefault(); },
       backdropStyle: 'position: fixed; inset: 0; z-index: 94; background: rgba(13, 25, 41, 0.45); animation: ' + (st.closing ? 'ugFade .22s ease reverse forwards' : 'ugFade .3s ease'),
       shS: (e) => { const tt = e.touches || []; if (tt.length !== 1) return; this._sh = { y: tt[0].clientY, t: Date.now(), dy: 0, el: e.currentTarget.parentNode }; },
       shM: (e) => { const s = this._sh; const tt = e.touches || []; if (!s || tt.length !== 1) return; s.dy = Math.max(0, tt[0].clientY - s.y); if (e.cancelable) e.preventDefault(); s.el.style.animation = 'none'; s.el.style.transition = 'none'; s.el.style.transform = 'translateY(' + s.dy + 'px)'; },
