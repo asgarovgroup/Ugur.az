@@ -101,6 +101,7 @@ a{color:#14243A}a:hover{color:#203752}
 .el-stamp{font-size:11px!important;padding:5px 10px!important;letter-spacing:1.5px!important}
 }
 @keyframes ugLangIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.cx-row::-webkit-scrollbar{display:none}
 </style>
 
 </head>
@@ -261,12 +262,13 @@ a{color:#14243A}a:hover{color:#203752}
 
 <main id="elanlar" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; scroll-margin-top: 0; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
-<section aria-label="{{t.complexes}}" style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #292D32">{{t.complexes}}</h2>
-<a href="#" onClick="{{openCxAll}}" style="font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.more}}</a>
+<section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: radial-gradient(120% 90% at 85% 0%, #22406A 0%, rgba(34, 64, 106, 0) 60%), linear-gradient(180deg, #0F1C2E 0%, #14243A 100%); border-top: 1px solid rgba(199, 173, 127, 0.28); box-shadow: inset 0 -1px 0 rgba(199, 173, 127, 0.18)">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #C7AD7F"><span style="width: 18px; height: 1px; background: #C7AD7F"></span>{{t.cxKicker}}</span>
+<h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #E3CFA4; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
+<a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
 </div>
-<div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
+<div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
 <a href="#" onClick="{{showSkyland}}" aria-pressed="{{skyOn}}" style="{{skyCard}}">
 <div style="height: 160px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #14243A 0%, #24406A 100%)">
 <div style="position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(13, 25, 41, 0.35), rgba(13, 25, 41, 0))"></div>
@@ -291,12 +293,13 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"></path></svg>{{t.seaNote}}</span>
 </div>
 </a>
-<div style="scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed #C9CDD3; border-radius: 14px; background: #FBFAF8; padding: 20px; text-align: center">
-<span style="width: 56px; height: 56px; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
-<span style="font-size: 15px; font-weight: 600; color: #14243A">{{t.soonTitle}}</span>
-<span style="font-size: 13px; color: #6E747D; max-width: 220px">{{t.soonText}}</span>
+<div style="scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed rgba(199, 173, 127, 0.45); border-radius: 14px; background: rgba(255, 255, 255, 0.04); padding: 20px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(199, 173, 127, 0.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{t.soonTitle}}</span>
+<span style="font-size: 13px; color: #A7ADB6; max-width: 220px">{{t.soonText}}</span>
 </div>
 </div>
+<div role="tablist" aria-label="{{t.complexes}}" style="display: flex; justify-content: center; gap: 8px; margin-top: -4px"><sc-for list="{{cxDots}}" as="cd" hint-placeholder-count="3"><button type="button" onClick="{{cd.pick}}" aria-label="{{cd.label}}" style="{{cd.style}}"></button></sc-for></div>
 </section>
 </sc-if>
 <sc-if value="{{isFav}}" hint-placeholder-val="{{ false }}">
@@ -536,6 +539,7 @@ class Component extends DCLogic {
       apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
       complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
       more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
+      cxKicker: { az: 'Yeni layihələr', ru: 'Новые проекты', en: 'New projects' },
       allCx: { az: 'Bütün komplekslər', ru: 'Все комплексы', en: 'All complexes' },
       listingsN: { az: 'elan', ru: 'объявл.', en: 'listings' },
       partner: { az: 'Tərəfdaş', ru: 'Партнёр', en: 'Partner' },
@@ -678,6 +682,31 @@ class Component extends DCLogic {
     const bump = (el, kf, d) => { try { if (el && el.animate) el.animate(kf, { duration: d || 360, easing: EASE }); } catch (x) {} };
     const bounceIcon = () => {};
     const smoothTo = (id, delay) => setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, delay || 0);
+    // complexes slider: gentle auto-advance + dots
+    const cxRow = () => (typeof document !== 'undefined' ? document.querySelector('.cx-row') : null);
+    const cxGo = (i) => { const r = cxRow(); if (!r || !r.children[i]) return; const left = r.children[i].offsetLeft - r.children[0].offsetLeft; try { r.scrollTo({ left, behavior: 'smooth' }); } catch (x) { r.scrollLeft = left; } };
+    if (!this._cxBound && typeof window !== 'undefined') {
+      this._cxBound = true; this._cxTouch = 0;
+      const mark = (e) => { if (e.target && e.target.closest && e.target.closest('.cx-row')) this._cxTouch = Date.now(); };
+      try { document.addEventListener('touchstart', mark, { passive: true, capture: true }); document.addEventListener('pointerdown', mark, { passive: true, capture: true }); } catch (e) {}
+      let cxRaf = 0;
+      const onCx = (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('cx-row') || cxRaf) return;
+        cxRaf = requestAnimationFrame(() => { cxRaf = 0; const r = e.target; const n = r.children.length; const max = r.scrollWidth - r.clientWidth; let idx = 0;
+          if (max > 2 && r.scrollLeft >= max - 4) idx = n - 1;
+          else { let best = 1e9; for (let k = 0; k < n; k++) { const d = Math.abs(r.children[k].offsetLeft - r.children[0].offsetLeft - r.scrollLeft); if (d < best) { best = d; idx = k; } } }
+          if (idx !== ((this.state || {}).cxIdx || 0)) this.setState({ cxIdx: idx }); });
+      };
+      try { document.addEventListener('scroll', onCx, { passive: true, capture: true }); } catch (e) {}
+      this._cxT = setInterval(() => {
+        const r = cxRow(); const s2 = this.state || {};
+        if (!r || document.hidden || s2.open || Date.now() - this._cxTouch < 7000) return;
+        const max = r.scrollWidth - r.clientWidth; if (max < 8) return;
+        const b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
+        const n = r.children.length; const cur = s2.cxIdx || 0;
+        cxGo(r.scrollLeft >= max - 4 ? 0 : (cur + 1) % n);
+      }, 4200);
+    }
     if (!this._fabBound && typeof window !== 'undefined') {
       this._fabBound = true;
       let _fabRaf = 0;
@@ -1017,6 +1046,7 @@ class Component extends DCLogic {
       heroVid: !st.heroGif,
       heroGif: !!st.heroGif,
       heroTrack: 'display: flex; width: 200%; height: 100%; transition: transform .55s cubic-bezier(.16,1,.3,1); will-change: transform; transform: translate3d(' + (-(st.heroIdx || 0) * 50) + '%, 0, 0)',
+      cxDots: [0, 1, 2].map((i) => ({ label: (i + 1) + ' / 3', pick: () => { this._cxTouch = Date.now(); cxGo(i); }, style: 'width: ' + ((st.cxIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.cxIdx || 0) === i ? '#C7AD7F' : 'rgba(255, 255, 255, 0.22)') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       heroDots: [0, 1].map((i) => ({ label: (i + 1) + ' / 2', pick: () => heroGo(i), style: 'width: ' + ((st.heroIdx || 0) === i ? '22px' : '8px') + '; height: 8px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: ' + ((st.heroIdx || 0) === i ? '#C7AD7F' : '#2C4566') + '; transition: width .35s cubic-bezier(.16,1,.3,1), background-color .35s ease' })),
       hvS: (e) => { const tt = e.touches || []; this._hv = tt.length === 1 ? { x: tt[0].clientX, y: tt[0].clientY, dx: 0, lock: null } : null; },
       hvM: (e) => { const s = this._hv; const tt = e.touches || []; if (!s || tt.length !== 1) return; s.dx = tt[0].clientX - s.x; const dy = tt[0].clientY - s.y; if (!s.lock && (Math.abs(s.dx) > 8 || Math.abs(dy) > 8)) s.lock = Math.abs(s.dx) > Math.abs(dy) ? 'x' : 'y'; },
