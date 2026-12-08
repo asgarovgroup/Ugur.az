@@ -25,7 +25,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<style>header{padding-top:env(safe-area-inset-top)}nav[aria-label="Alt menyu"]{padding-bottom:env(safe-area-inset-bottom)}</style>
+<style>header{padding-top:env(safe-area-inset-top)}nav[aria-label="Alt menyu"]{padding-bottom:env(safe-area-inset-bottom)}body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#14243A;z-index:9990;pointer-events:none}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"UĞURGROUP.AZ","url":"https://asgarovgroup.github.io/Ugur.az/","logo":"https://asgarovgroup.github.io/Ugur.az/og.png","image":"https://asgarovgroup.github.io/Ugur.az/og.png","email":"ugurgroup@gmail.com","areaServed":["Bakı","Abşeron"],"address":{"@type":"PostalAddress","addressLocality":"Bakı","addressCountry":"AZ"},"sameAs":["https://instagram.com/ugurgroup.az"]}</script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
@@ -119,7 +119,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="position: absolute; width: 1px; height: 1px; overflow: hidden">
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">{{t.h1}}</h1>
 </div>
-<a href="#evini-sat" style="display: flex; align-items: center; gap: 12px; border: 1px solid #C7AD7F; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 20px; border-radius: 8px">{{t.ownerCta}} <span aria-hidden="true" style="color: #C7AD7F; font-size: 18px; font-weight: 600">↓</span></a>
+<a href="#" onClick="{{openSell}}" style="display: flex; align-items: center; gap: 12px; border: 1px solid #C7AD7F; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 20px; border-radius: 8px">{{t.ownerCta}} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 </div>
 <form style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 12px; display: flex; gap: 10px; position: relative; z-index: 5">
 <button type="button" onClick="{{openArea}}" style="flex: 1 1 auto; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 14px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 8px; font: inherit; cursor: pointer">
@@ -338,25 +338,6 @@ a{color:#14243A}a:hover{color:#203752}
 </sc-if>
 </main>
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
-<section id="evini-sat" style="padding: 0 24px 72px">
-<div style="max-width: 1200px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 16px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px">
-<span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.ownersKicker}}</span>
-<h2 style="margin: 0; font-size: 32px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.ownersTitle}}</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6E747D; max-width: 560px">{{t.ownersText}}</p>
-<button type="button" onClick="{{openOwner}}" style="max-width: 560px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #F9F8F5; border: 1px solid #EFEDE8; border-radius: 12px; font: inherit; text-align: left; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span style="flex: 1; font-size: 15px; font-weight: 700; color: #14243A">{{t.needTitle}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px; font-size: 14px; color: #292D32">
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.stepAgent}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step2}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">4</span>{{t.step3}}</span>
-</div>
-<p style="margin: 4px 0 0; max-width: 560px; padding: 2px 0 2px 14px; border-left: 2px solid #C7AD7F; font-size: 14px; line-height: 1.6; color: #6E747D"><span style="font-weight: 600; color: #14243A">{{t.feeTitle}}</span> {{t.feeNote}}</p>
-</div>
-<a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
-</div>
-</section>
 </sc-if>
 
 <footer style="background: #0D1929; color: #A7ADB6">
@@ -382,10 +363,37 @@ a{color:#14243A}a:hover{color:#203752}
 </nav>
 <button type="button" onClick="{{openFilter}}" aria-label="{{t.filters}}" aria-hidden="{{fabHidden}}" tabindex="{{fabTab}}" style="{{fabStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>{{t.filters}}<sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if></button>
 <sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="{{backdropStyle}}"></div></sc-if>
+<sc-if value="{{sellOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.ownersTitle}}" style="{{sheetStyle}}">
+<div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.ownerCta}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+</div>
+<div id="evini-sat" style="flex: 1 1 auto; overflow-y: auto; padding: 24px 20px 32px; -webkit-overflow-scrolling: touch">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px">
+<span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.ownersKicker}}</span>
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.ownersTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6E747D; max-width: 560px">{{t.ownersText}}</p>
+<button type="button" onClick="{{openOwner}}" style="max-width: 560px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #F9F8F5; border: 1px solid #EFEDE8; border-radius: 12px; font: inherit; text-align: left; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span style="flex: 1; font-size: 15px; font-weight: 700; color: #14243A">{{t.needTitle}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px; font-size: 14px; color: #292D32">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.stepAgent}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step2}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">4</span>{{t.step3}}</span>
+</div>
+<p style="margin: 4px 0 0; max-width: 560px; padding: 2px 0 2px 14px; border-left: 2px solid #C7AD7F; font-size: 14px; line-height: 1.6; color: #6E747D"><span style="font-weight: 600; color: #14243A">{{t.feeTitle}}</span> {{t.feeNote}}</p>
+</div>
+<a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ownerOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<button type="button" onClick="{{closeOwner}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span><button type="button" onClick="{{owReset}}" style="display: block; margin: 8px auto 0; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #8A9099; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{t.reset}}</button></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 24px; -webkit-overflow-scrolling: touch">
@@ -955,8 +963,11 @@ class Component extends DCLogic {
       hvM: (e) => { const s = this._hv; const tt = e.touches || []; if (!s || tt.length !== 1) return; s.dx = tt[0].clientX - s.x; const dy = tt[0].clientY - s.y; if (!s.lock && (Math.abs(s.dx) > 8 || Math.abs(dy) > 8)) s.lock = Math.abs(s.dx) > Math.abs(dy) ? 'x' : 'y'; },
       hvE: () => { const s = this._hv; this._hv = null; if (!s || s.lock !== 'x' || Math.abs(s.dx) < 40) return; const cur = (this.state || {}).heroIdx || 0; const n = s.dx < 0 ? Math.min(1, cur + 1) : Math.max(0, cur - 1); if (n !== cur) heroGo(n); },
       menuOpen: open === 'menu',
-      sheetOn: ['area', 'filter', 'menu', 'cxall', 'owner'].indexOf(open) !== -1,
+      sheetOn: ['area', 'filter', 'menu', 'cxall', 'owner', 'sell'].indexOf(open) !== -1,
       ownerOpen: open === 'owner',
+      sellOpen: open === 'sell',
+      openSell: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'sell', closing: false }); },
+      closeOwner: () => this.setState({ open: 'sell', closing: false }),
       owReset: () => { try { document.querySelectorAll('[role=dialog] input, [role=dialog] button[aria-pressed]').forEach((el) => el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease' })); } catch (x) {} this.setState({ owAddr: '', owArea: '', owFloor: '', owFloors: '', owPrice: '', owRooms: 0, owRen: 0, owDoc: 0 }); },
       openOwner: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'owner', closing: false }); },
       owAddr: st.owAddr || '', owArea: st.owArea || '', owFloor: st.owFloor || '', owFloors: st.owFloors || '', owPrice: st.owPrice || '',
@@ -989,7 +1000,7 @@ class Component extends DCLogic {
       cxShow: (e) => { if (e && e.preventDefault) e.preventDefault(); smoothTo('elanlar', 230); this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 235); },
       openMenu: (e) => { if (e && e.preventDefault) e.preventDefault(); bounceIcon(e); this.setState({ open: 'menu', closing: false }); },
       tabMore: tabStyle(open === 'menu'), iconMore: open === 'menu' ? '#14243A' : '#6E747D',
-      menuSell: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.localStorage.removeItem('ugur_view'); } catch (x) {} this.setState({ view: 'all', open: null, closing: false }); setTimeout(() => { const el = document.getElementById('evini-sat'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
+      menuSell: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'sell', closing: false }); },
       menuLangs: langs.map((g) => Object.assign({}, g, { pick: () => { const code = g.label.toLowerCase(); try { window.localStorage.setItem('ugurgroup_lang', code); } catch (x) {} bump(document.body, [{ opacity: 0.55 }, { opacity: 1 }], 300); this.setState({ lang: code }); }, style: 'height: 44px; min-width: 64px; padding: 0 16px; border-radius: 22px; border: 1px solid ' + (g.on ? '#14243A' : '#E5E3DE') + '; background: ' + (g.on ? '#14243A' : '#FFFFFF') + '; color: ' + (g.on ? '#FFFFFF' : '#14243A') + '; font-family: Poppins, Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .25s ease, color .25s ease, border-color .25s ease' })),
       fabHidden: !(st.fab && view === 'all' && !open),
       fabTab: st.fab && view === 'all' && !open ? '0' : '-1',
