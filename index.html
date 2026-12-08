@@ -69,8 +69,6 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF">UĞURGROUP.AZ</span>
 </a>
 <nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
-<a href="#axtaris" onClick="{{showAll}}" style="color: #C7AD7F; text-decoration: none">{{t.buy}}</a>
-<a href="#evini-sat" onClick="{{showAll}}" style="color: #C7AD7F; text-decoration: none">{{t.sell}}</a>
 <a href="haqqimizda.html" style="color: #D8DCE3; text-decoration: none">{{t.about}}</a>
 </nav>
 <div role="group" aria-label="Dil" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2C4566; border-radius: 8px">
@@ -360,7 +358,7 @@ class Component extends DCLogic {
       sell: { az: 'Evini sat', ru: 'Продать', en: 'Sell' },
       about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
       h1: { az: 'Arzuladığınız evi tapın', ru: 'Найдите дом своей мечты', en: 'Find your dream home' },
-      ownerCta: { az: 'Evinizi satırsınız?', ru: 'Продаёте дом?', en: 'Selling your home?' },
+      ownerCta: { az: 'Evinizi satmaq istəyirsiniz?', ru: 'Хотите продать дом?', en: 'Want to sell your home?' },
       area: { az: 'Ərazi', ru: 'Район', en: 'Area' },
       tikili: { az: 'Tikili', ru: 'Тип дома', en: 'Building' },
       rooms: { az: 'Otaq sayı', ru: 'Комнат', en: 'Rooms' },
@@ -373,7 +371,7 @@ class Component extends DCLogic {
       max: { az: 'Maks', ru: 'До', en: 'Max' },
       noLimit: { az: 'Limitsiz', ru: 'Без лимита', en: 'No limit' },
       apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
-      complexes: { az: 'Tikinti şirkətləri', ru: 'Строительные компании', en: 'Developers' },
+      complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
       more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
       partner: { az: 'Tərəfdaş', ru: 'Партнёр', en: 'Partner' },
       skyPrice: { az: '400.000 AZN-dən', ru: 'от 400.000 AZN', en: 'from 400.000 AZN' },
@@ -393,9 +391,9 @@ class Component extends DCLogic {
       notFirst: { az: '1-ci olmasın', ru: 'Не первый', en: 'Not first' },
       notTop: { az: 'Ən üst olmasın', ru: 'Не последний', en: 'Not top' },
       onlyTop: { az: 'Yalnız ən üst', ru: 'Только последний', en: 'Top floor only' },
-      seller: { az: 'Satıcı', ru: 'Продавец', en: 'Seller' },
-      onlyDev: { az: 'Yalnız tikinti şirkətləri', ru: 'Только строительные компании', en: 'Developers only' },
-      noDev: { az: 'Tikinti şirkətləri olmasın', ru: 'Без строительных компаний', en: 'No developers' },
+      seller: { az: 'Yaşayış kompleksi', ru: 'Жилой комплекс', en: 'Residential complex' },
+      onlyDev: { az: 'Yalnız yaşayış kompleksləri', ru: 'Только жилые комплексы', en: 'Complexes only' },
+      noDev: { az: 'Yaşayış kompleksləri olmasın', ru: 'Без жилых комплексов', en: 'No complexes' },
       maks: { az: 'Maks', ru: 'До', en: 'Max' },
       areaTitle: { az: 'Rayon və qəsəbə', ru: 'Район и посёлок', en: 'District and area' },
       areaSearch: { az: 'Rayon və ya qəsəbə axtar', ru: 'Найти район или посёлок', en: 'Search district or area' },
