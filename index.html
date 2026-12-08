@@ -632,7 +632,7 @@ class Component extends DCLogic {
     const smoothTo = (id, delay) => setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, delay || 0);
     if (!this._fabBound && typeof window !== 'undefined') {
       this._fabBound = true;
-      const onS = () => { const el = document.getElementById('elanlar'); const sell = document.getElementById('evini-sat'); const show = !!el && el.getBoundingClientRect().top < 140 && !(sell && sell.getBoundingClientRect().top < window.innerHeight * 0.8); if (show !== !!((this.state || {}).fab)) this.setState({ fab: show }); };
+      const onS = () => { const el = document.getElementById('elanlar'); const foot = document.querySelector('footer'); const show = !!el && el.getBoundingClientRect().top < 140 && !(foot && foot.getBoundingClientRect().top < window.innerHeight - 90); if (show !== !!((this.state || {}).fab)) this.setState({ fab: show }); };
       try { document.addEventListener('scroll', onS, { passive: true, capture: true }); window.addEventListener('resize', onS); } catch (e) {}
       setTimeout(onS, 300);
       try { if (window.localStorage.getItem('ugur_menu')) { window.localStorage.removeItem('ugur_menu'); setTimeout(() => this.setState({ open: 'menu', closing: false }), 0); } } catch (e) {}
