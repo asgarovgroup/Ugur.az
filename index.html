@@ -139,14 +139,6 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if>
 </button>
 </form>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div role="group" aria-label="{{t.sortBy}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-<span style="font-size: 13px; color: #A7ADB6; margin-right: 2px">{{t.sortBy}}</span>
-<sc-for list="{{sorts}}" as="so" hint-placeholder-count="3">
-<button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}">{{so.label}}</button>
-</sc-for>
-</div>
-</div>
 <sc-if value="{{areaOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.areaTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
@@ -186,6 +178,10 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 26px">
+<div role="group" aria-label="{{t.sortTitle}}" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.sortTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{sorts}}" as="so" hint-placeholder-count="3"><button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}">{{so.label}}</button></sc-for></div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.tikili}}</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{tikiliChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
@@ -595,6 +591,7 @@ class Component extends DCLogic {
       privacy: { az: 'Məxfilik siyasəti', ru: 'Политика конфиденциальности', en: 'Privacy policy' },
       byNumber: { az: 'Elan nömrəsi', ru: 'Номер объявления', en: 'Listing number' },
       sortBy: { az: 'Sırala:', ru: 'Сортировка:', en: 'Sort:' },
+      sortTitle: { az: 'Sıralama', ru: 'Сортировка', en: 'Sort by' },
       sortNew: { az: 'Ən yenilər', ru: 'Сначала новые', en: 'Newest' },
       sortAsc: { az: 'Ucuzdan bahaya', ru: 'Сначала дешёвые', en: 'Price: low to high' },
       sortDesc: { az: 'Bahadan ucuza', ru: 'Сначала дорогие', en: 'Price: high to low' },
@@ -865,7 +862,7 @@ class Component extends DCLogic {
     const amt = (l) => l.meta.amount;
     listings = listings.slice().sort((a, b) => (sortKey === 'asc' ? amt(a) - amt(b) : sortKey === 'desc' ? amt(b) - amt(a) : b.id - a.id)).sort((a, b) => (b.premium ? 1 : 0) - (a.premium ? 1 : 0)).sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
     const sortBtn = (on) => 'height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid ' + (on ? '#C7AD7F' : '#2C4566') + '; background: ' + (on ? '#C7AD7F' : 'transparent') + '; color: ' + (on ? '#14243A' : '#FFFFFF') + '; font: inherit; font-size: 13px; font-weight: ' + (on ? '700' : '500') + '; cursor: pointer';
-    const sorts = [['new', t.sortNew], ['asc', t.sortAsc], ['desc', t.sortDesc]].map(([k, label]) => ({ label, on: sortKey === k, style: sortBtn(sortKey === k), pick: () => this.setState({ sort: k }) }));
+    const sorts = [['new', t.sortNew], ['asc', t.sortAsc], ['desc', t.sortDesc]].map(([k, label]) => ({ label, on: sortKey === k, style: chipStyle(sortKey === k), pick: () => this.setState({ sort: k }) }));
     const favCount = all.filter((l) => l.fav).length;
     if (this._fc !== undefined && this._fc !== favCount) setTimeout(() => bump(document.querySelector('[data-favbadge]'), [{ opacity: 0 }, { opacity: 1 }], 400), 0);
     this._fc = favCount;
@@ -991,7 +988,7 @@ class Component extends DCLogic {
       openFilter: () => this.setState({ open: 'filter', closing: false }),
       closeFilter: () => this.setState({ open: null }),
       filterCount: (ap.tikili ? 1 : 0) + (ap.otaq ? 1 : 0) + ((ap.min || ap.max) ? 1 : 0) + (ap.ren ? 1 : 0) + ((ap.amin || ap.amax) ? 1 : 0) + ((ap.fmin || ap.fmax || (ap.fl && (ap.fl.notFirst || ap.fl.notTop || ap.fl.onlyTop))) ? 1 : 0) + (ap.seller ? 1 : 0) + (ap.id ? 1 : 0),
-      resetFilters: () => this.setState({ tikili: 0, otaq: 0, min: '', max: '', ren: 0, amin: '', amax: '', fmin: '', fmax: '', fl: {}, seller: 0, idQuery: '' }),
+      resetFilters: () => this.setState({ sort: 'new', tikili: 0, otaq: 0, min: '', max: '', ren: 0, amin: '', amax: '', fmin: '', fmax: '', fl: {}, seller: 0, idQuery: '' }),
       showResults: (e) => { if (e && e.preventDefault) e.preventDefault(); smoothTo('elanlar', 230); this.setState({ closing: true, tab: 0, applied: Object.assign(draftF(), { cxs: cxs.slice() }) }); setTimeout(() => this.setState({ open: null, closing: false }), 235); },
       showAll: (e) => { bounceIcon(e); go('all'); },
       favToast: st.favToast || '',
