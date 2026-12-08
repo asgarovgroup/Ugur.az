@@ -67,6 +67,7 @@
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
     var want = false, y0 = 0;
     try { want = sessionStorage.getItem('ug_restore') === '1' || nav.type === 'back_forward'; sessionStorage.removeItem('ug_restore'); y0 = +sessionStorage.getItem('ug_y') || 0; } catch (e) {}
+    window.__ugRestore = want;
     if (want) restore(y0);
     // page came back from the browser's memory (iOS back): put the list back where it was
     window.addEventListener('pageshow', function (ev) {
@@ -88,11 +89,7 @@
       var isBack = /qayıt/i.test(label) || a.closest('nav[aria-label="Yol"]');
       if (!isBack && !isTab) return;
       try { sessionStorage.setItem('ug_restore', '1'); } catch (x) {}
-      if (!isBack) return;
-      var ref = document.referrer || '';
-      if (ref.indexOf(location.origin) === 0 && /(\/|index\.html)(\?.*)?$/.test(ref.split('#')[0]) && history.length > 1) {
-        e.preventDefault(); e.stopImmediatePropagation(); history.back();
-      }
+      // normal navigation (not history.back): iPhone then plays the slide-out animation reliably
     }, true);
   }
 
