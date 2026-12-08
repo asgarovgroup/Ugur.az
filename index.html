@@ -377,7 +377,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span><button type="button" onClick="{{owReset}}" style="display: block; margin: 8px auto 0; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #8A9099; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{t.reset}}</button></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 24px; -webkit-overflow-scrolling: touch">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -927,6 +927,7 @@ class Component extends DCLogic {
       menuOpen: open === 'menu',
       sheetOn: ['area', 'filter', 'menu', 'cxall', 'owner'].indexOf(open) !== -1,
       ownerOpen: open === 'owner',
+      owReset: () => { try { document.querySelectorAll('[role=dialog] input, [role=dialog] button[aria-pressed]').forEach((el) => el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease' })); } catch (x) {} this.setState({ owAddr: '', owArea: '', owFloor: '', owFloors: '', owPrice: '', owRooms: 0, owRen: 0, owDoc: 0 }); },
       openOwner: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'owner', closing: false }); },
       owAddr: st.owAddr || '', owArea: st.owArea || '', owFloor: st.owFloor || '', owFloors: st.owFloors || '', owPrice: st.owPrice || '',
       setOwAddr: (e) => this.setState({ owAddr: String(e.target.value).slice(0, 120) }),
