@@ -155,7 +155,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 8px; margin-top: 4px; max-width: 560px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="index.html" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #14243A; border-radius: 12px; background: #14243A; color: #FFFFFF; box-shadow: 0 6px 16px rgba(20, 36, 58, 0.16); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
+<div style="display: flex; gap: 8px; margin-top: 4px; max-width: 560px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="{{b.href}}" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #14243A; border-radius: 12px; background: #14243A; color: #FFFFFF; box-shadow: 0 6px 16px rgba(20, 36, 58, 0.16); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 16px">
@@ -274,9 +274,9 @@ class Component extends DCLogic {
     ];
     const go = (what) => () => { try { window.sessionStorage.removeItem('ug_menu'); if (what) { window.sessionStorage.setItem('ug_open', what); window.sessionStorage.setItem('ug_ret', '1'); window.sessionStorage.setItem('ug_hy', String(window.scrollY || 0)); } else window.sessionStorage.removeItem('ug_open'); } catch (e) {} };
     const heroBtns = [
-      { label: pick({ az: 'Alış', ru: 'Покупка', en: 'Buy' }), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4', go: go('') },
-      { label: pick({ az: 'Satış', ru: 'Продажа', en: 'Sell' }), icon: 'M3 11 L12 4 L21 11 V20 H3 Z M9 20 V14 H15 V20', go: go('sell') },
-      { label: pick({ az: 'Şirkət əməkdaşlığı', ru: 'Для компаний', en: 'For developers' }), icon: 'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M2 21h20M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1', go: go('dev') }
+      { label: pick({ az: 'Alış', ru: 'Покупка', en: 'Buy' }), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4', go: go(''), href: 'index.html' },
+      { label: pick({ az: 'Satış', ru: 'Продажа', en: 'Sell' }), icon: 'M3 11 L12 4 L21 11 V20 H3 Z M9 20 V14 H15 V20', go: go('sell'), href: 'index.html?open=sell' },
+      { label: pick({ az: 'Şirkət əməkdaşlığı', ru: 'Для компаний', en: 'For developers' }), icon: 'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M2 21h20M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1', go: go('dev'), href: 'index.html?open=dev' }
     ];
     const FAQ = [
       [{ az: 'Xidmətləriniz alıcı üçün ödənişlidir?', ru: 'Услуги для покупателя платные?', en: 'Do buyers pay for your services?' },

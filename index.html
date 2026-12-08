@@ -572,6 +572,7 @@ class Component extends DCLogic {
     const KEEP = ['sel', 'tikili', 'otaq', 'min', 'max', 'ren', 'amin', 'amax', 'fmin', 'fmax', 'fl', 'seller', 'idQuery', 'sort', 'applied', 'tab', 'slice', 'erazi', 'view'];
     if (!this._fRest && typeof window !== 'undefined') {
       this._fRest = true;
+      try { const qo = new URLSearchParams(window.location.search).get('open'); if (qo === 'sell' || qo === 'dev') { this._ret = true; this._hy = window.sessionStorage.getItem('ug_hy'); this.state = Object.assign({}, this.state || {}, { open: qo, closing: false }); window.sessionStorage.removeItem('ug_open'); window.sessionStorage.removeItem('ug_ret'); window.sessionStorage.removeItem('ug_menu'); try { window.history.replaceState(window.history.state, '', window.location.pathname); } catch (e2) {} } } catch (e) {}
       try { const wo = window.sessionStorage.getItem('ug_open'); if (wo === 'sell' || wo === 'dev') { window.sessionStorage.removeItem('ug_open'); if (window.sessionStorage.getItem('ug_ret') === '1') { this._ret = true; this._hy = window.sessionStorage.getItem('ug_hy'); } window.sessionStorage.removeItem('ug_hy'); window.sessionStorage.removeItem('ug_ret'); this.state = Object.assign({}, this.state || {}, { open: wo, closing: false }); } } catch (e) {}
       try { if (window.sessionStorage.getItem('ug_menu') === '1') { window.sessionStorage.removeItem('ug_menu'); this.state = Object.assign({}, this.state || {}, { open: 'menu', closing: false }); } } catch (e) {}
       try { if (window.__ugRestore) { const sv = JSON.parse(window.sessionStorage.getItem('ug_fstate') || 'null'); if (sv) this.state = Object.assign({}, this.state || {}, sv); } } catch (e) {}
@@ -1091,7 +1092,7 @@ class Component extends DCLogic {
         return ar.length + ' ' + t.selectedN;
       })(),
       sheetStyle: 'position: fixed; inset: 0; z-index: 9989; background: #FFFFFF; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); box-sizing: border-box; font-family: Inter, system-ui, sans-serif; animation: ' + (st.closing ? 'ugOut .24s cubic-bezier(.4,0,.2,1) forwards' : 'ugIn .36s cubic-bezier(.16,1,.3,1)'),
-      closeSheet: () => { if (this._ret) { this._ret = false; try { window.sessionStorage.setItem('ug_dir', 'back'); if (this._hy) window.sessionStorage.setItem('ug_hy', this._hy); } catch (e) {} if (window.history.length > 1) { window.history.back(); return; } } this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 235); },
+      closeSheet: () => { if (this._ret) { this._ret = false; try { window.sessionStorage.setItem('ug_dir', 'back'); if (this._hy) window.sessionStorage.setItem('ug_hy', this._hy); } catch (e) {} if (window.history.length > 1 && document.referrer) { window.history.back(); return; } window.location.href = 'haqqimizda.html'; return; } this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 235); },
       showLabel: (() => {
         const n0 = all.filter((l) => fits(l.meta, draftF())).length;
         return L({ az: n0 + ' elanı göstər', ru: 'Показать ' + n0, en: 'Show ' + n0 + ' listings' });
