@@ -742,10 +742,15 @@ class Component extends DCLogic {
     const regionsOf = (sm) => AREAS.filter(([k, subs]) => sm[k] || subs.some((_, i) => sm[k + ':' + i])).map(([k]) => k);
     const boxStyle = (on, part) => 'width: 24px; height: 24px; flex: 0 0 auto; box-sizing: border-box; border-radius: 7px; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (on || part ? '#14243A' : '#C9CDD3') + '; background: ' + (on ? '#14243A' : '#FFFFFF') + '; transition: background .18s, border-color .18s';
     const CHECK = 'M5 12l5 5 9-10', DASH = 'M6 12h12';
-    const q = String(st.areaQ || '').trim().toLocaleLowerCase('az');
+    // latin-friendly search: nerimanov / narimanov / nərimanov, sabuncu / sabunchu, xetai / khatai, qaradag / garadagh
+    const lat = (x) => String(x || '').toLocaleLowerCase('az').replace(/i̇/g, 'i').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ş/g, 's')
+      .replace(/sh/g, 's').replace(/ch/g, 'c').replace(/gh/g, 'g').replace(/kh/g, 'x').replace(/[^a-zəа-яё0-9 ]/g, '');
+    const skel = (x) => lat(x).replace(/[əea]/g, 'a').replace(/q/g, 'g').replace(/x/g, 'h').replace(/\s+/g, ' ').trim();
+    const q = skel(st.areaQ);
+    const hit = (txt) => !q || skel(txt).indexOf(q) !== -1;
     const areaGroups = AREAS.map(([k, subs]) => {
       const name = L(DIST[k]) + rSuffix;
-      const nameHit = !q || name.toLocaleLowerCase('az').indexOf(q) !== -1;
+      const nameHit = hit(name) || hit(L(DIST[k])) || hit(DIST[k].ru) || hit(DIST[k].en);
       const any = subs.some((_, i) => sel[k + ':' + i]);
       const all = subs.length > 0 && subs.every((_, i) => sel[k + ':' + i]);
       const on = !!sel[k] || all;
@@ -756,7 +761,7 @@ class Component extends DCLogic {
         else { n[k] = true; subs.forEach((_, i) => { n[k + ':' + i] = true; }); }
         this.setState({ sel: n });
       };
-      const items = subs.map((sn, i) => ({ sn, i })).filter(({ sn }) => nameHit || sn.toLocaleLowerCase('az').indexOf(q) !== -1);
+      const items = subs.map((sn, i) => ({ sn, i })).filter(({ sn }) => nameHit || hit(sn));
       return { show: nameHit || items.length > 0, name, toggle: toggleG, box: boxStyle(on, part), mark: on ? '#C7AD7F' : '#14243A', path: on ? CHECK : (part ? DASH : ''),
         subs: items.map(({ sn, i }) => {
           const so = !!sel[k + ':' + i];
