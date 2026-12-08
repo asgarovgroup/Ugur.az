@@ -71,7 +71,7 @@ article{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-b
 input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
-body{margin:0;background:#F5F4F0}
+body{margin:0;background:#EEF0F3}
 @media (max-width: 760px){.hdr-nav{order:3;width:100%}}
 a{color:#14243A}a:hover{color:#203752}
 @media (hover: none), (pointer: coarse){.ph-nav{display:none !important}}
@@ -86,7 +86,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div id="app"></div>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%; padding-bottom: calc(96px + env(safe-area-inset-bottom))">
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #EEF0F3; width: 100%; padding-bottom: calc(96px + env(safe-area-inset-bottom))">
 
 <header style="position: relative; z-index: 50; background: #14243A; border-bottom: 1px solid #203752">
 <div style="max-width: 1200px; margin: 0 auto; position: relative; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
@@ -216,7 +216,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
 <sc-for list="{{similar}}" as="m" hint-placeholder-count="3">
 <a href="{{m.href}}" onClick="{{m.open}}" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden; text-decoration: none; color: #292D32">
-<div style="height: 160px; background: #E5E3DE; position: relative; display: flex; align-items: center; justify-content: center">
+<div style="height: 160px; background: #E2E6EC; position: relative; display: flex; align-items: center; justify-content: center">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
 <span style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{m.id}}</span>
 </div>
