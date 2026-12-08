@@ -424,7 +424,8 @@ a{color:#14243A}a:hover{color:#203752}
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: linear-gradient(135deg, #14243A 0%, #1F3A5F 100%)">
 <span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #14243A; background: #C7AD7F; padding: 4px 8px; border-radius: 4px">PREMIUM</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{t.premTitle}}</span></span>
 <span style="font-size: 13.5px; line-height: 1.55; color: #C9D0DA">{{t.premText}}</span>
-<span style="display: flex; gap: 10px; padding-top: 6px"><span style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; border: 1px solid #E5E3DE"><span style="font-size: 16px; font-weight: 700; color: #14243A">5 AZN</span><span style="font-size: 12px; font-weight: 600; color: #A8874A">{{t.prem7}}</span></span><span style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; border: 1.5px solid #C7AD7F"><span style="position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #14243A; background: #C7AD7F; padding: 2px 7px; border-radius: 6px">{{t.premBest}}</span><span style="font-size: 16px; font-weight: 700; color: #14243A">10 AZN</span><span style="font-size: 12px; font-weight: 600; color: #A8874A">{{t.prem30}}</span></span></span>
+<span style="display: flex; gap: 10px; padding-top: 6px"><button type="button" onClick="{{premPick7}}" aria-pressed="{{prem7On}}" style="{{prem7Style}}"><span style="font-size: 16px; font-weight: 700; color: #14243A">5 AZN</span><span style="font-size: 12px; font-weight: 600; color: #A8874A">{{t.prem7}}</span></button><button type="button" onClick="{{premPick30}}" aria-pressed="{{prem30On}}" style="{{prem30Style}}"><span style="position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #14243A; background: #C7AD7F; padding: 2px 7px; border-radius: 6px">{{t.premBest}}</span><span style="font-size: 16px; font-weight: 700; color: #14243A">10 AZN</span><span style="font-size: 12px; font-weight: 600; color: #A8874A">{{t.prem30}}</span></button></span>
+<sc-if value="{{premOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; line-height: 1.5; color: #E3CFA4">{{t.premChosen}}</span></sc-if>
 </div>
 </div>
 <a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; height: 56px; border-radius: 14px">
@@ -505,6 +506,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>{{t.owHint}}</span>
+<sc-if value="{{premOn}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #14243A; color: #FFFFFF; font-size: 13.5px; font-weight: 600"><span style="font-size: 10px; font-weight: 700; letter-spacing: .5px; color: #14243A; background: #C7AD7F; padding: 2px 6px; border-radius: 4px">PREMIUM</span>{{premLabel}}</span></sc-if>
 <a href="{{owLink}}" onClick="{{owSend}}" style="height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
 </div>
 </div>
@@ -601,6 +603,7 @@ class Component extends DCLogic {
       prem7: { az: '7 gün', ru: '7 дней', en: '7 days' },
       prem30: { az: '30 gün', ru: '30 дней', en: '30 days' },
       premBest: { az: 'Ən çox seçilən', ru: 'Чаще выбирают', en: 'Most popular' },
+      premChosen: { az: 'Seçildi ✓ Seçiminiz WhatsApp mesajına əlavə olunacaq.', ru: 'Выбрано ✓ Ваш выбор будет добавлен в сообщение WhatsApp.', en: 'Selected ✓ Your choice will be added to the WhatsApp message.' },
 
       devCta: { az: 'Əməkdaşlıq — inşaat şirkətləri', ru: 'Сотрудничество — строительные компании', en: 'Partnership — developers' },
       devSheet: { az: 'Əməkdaşlıq', ru: 'Сотрудничество', en: 'Partnership' },
@@ -1024,7 +1027,7 @@ class Component extends DCLogic {
       [L({ az: 'Qiymət', ru: 'Цена', en: 'Price' }), st.owPrice ? st.owPrice + ' AZN' : '']
     ].filter((x) => String(x[1] || '').trim());
     const owMsg = L({ az: 'Salam! Evimi UĞURGROUP.AZ vasitəsilə satmaq istəyirəm.', ru: 'Здравствуйте! Хочу продать дом через UĞURGROUP.AZ.', en: 'Hello! I would like to sell my home through UĞURGROUP.AZ.' })
-      + (owLines.length ? '\n\n' + owLines.map((x) => x[0] + ': ' + x[1]).join('\n') : '') + '\n\n' + L({ az: 'Şəkilləri əlavə edirəm.', ru: 'Прикрепляю фото.', en: 'Attaching photos.' });
+      + (owLines.length ? '\n\n' + owLines.map((x) => x[0] + ': ' + x[1]).join('\n') : '') + (st.prem ? '\n\nPremium: ' + (st.prem === 30 ? L({ az: '30 gün — 10 AZN', ru: '30 дней — 10 AZN', en: '30 days — 10 AZN' }) : L({ az: '7 gün — 5 AZN', ru: '7 дней — 5 AZN', en: '7 days — 5 AZN' })) : '') + '\n\n' + L({ az: 'Şəkilləri əlavə edirəm.', ru: 'Прикрепляю фото.', en: 'Attaching photos.' });
     const ownerMsg = L({
       az: 'Salam! Evimi UĞURGROUP.AZ vasitəsilə satmaq istəyirəm.\nÜnvan (rayon, küçə, bina):\nOtaq sayı:\nSahə (m²):\nMərtəbə:\nTəmir:\nSənəd:\nQiymət:\nŞəkilləri göndərirəm.',
       ru: 'Здравствуйте! Хочу продать дом через UĞURGROUP.AZ.\nАдрес (район, улица, дом):\nКомнат:\nПлощадь (м²):\nЭтаж:\nРемонт:\nДокумент:\nЦена:\nОтправляю фото.',
@@ -1106,6 +1109,10 @@ class Component extends DCLogic {
       openDev: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'dev', closing: false }); },
       ownerOpen: open === 'owner',
       sellOpen: open === 'sell',
+      premOn: !!st.prem, prem7On: st.prem === 7, prem30On: st.prem === 30,
+      prem7Style: 'position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease; border: 2px solid ' + (st.prem === 7 ? '#C7AD7F' : 'transparent'), prem30Style: 'position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease; border: 2px solid ' + (st.prem === 30 ? '#C7AD7F' : 'transparent'),
+      premPick7: () => this.setState({ prem: st.prem === 7 ? 0 : 7 }), premPick30: () => this.setState({ prem: st.prem === 30 ? 0 : 30 }),
+      premLabel: st.prem === 30 ? L({ az: '30 gün — 10 AZN', ru: '30 дней — 10 AZN', en: '30 days — 10 AZN' }) : L({ az: '7 gün — 5 AZN', ru: '7 дней — 5 AZN', en: '7 days — 5 AZN' }),
       openSell: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: 'sell', closing: false }); },
       closeOwner: () => this.setState({ open: 'sell', closing: false }),
       owReset: () => { try { document.querySelectorAll('[role=dialog] input, [role=dialog] button[aria-pressed]').forEach((el) => el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease' })); } catch (x) {} this.setState({ owAddr: '', owArea: '', owFloor: '', owFloors: '', owPrice: '', owRooms: 0, owRen: 0, owDoc: 0 }); },
