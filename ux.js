@@ -10,13 +10,15 @@
     try { seen = !!sessionStorage.getItem('ug_splash'); sessionStorage.setItem('ug_splash', '1'); } catch (e) {}
     if (seen || reduce) { sp.parentNode.removeChild(sp); }
     else {
-      setTimeout(function () { sp.classList.add('out'); }, 1050);
-      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1500);
+      setTimeout(function () { sp.classList.add('out'); }, 1250);
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1900);
     }
   }
 
   // page leave fade
+  var nativeVT = !!window.CSSViewTransitionRule;
   document.addEventListener('click', function (e) {
+    if (nativeVT) return;
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.target === '_blank') return;
@@ -28,6 +30,17 @@
     setTimeout(function () { window.location.href = a.href; }, 170);
   });
   window.addEventListener('pageshow', function () { document.body.style.opacity = ''; });
+
+  // images: soft fade-in when they load
+  var fadeImg = function (img) {
+    if (img.__f) return; img.__f = 1;
+    if (img.complete && img.naturalWidth) return;
+    img.style.opacity = '0';
+    img.addEventListener('load', function () { img.style.opacity = ''; }, { once: true });
+    img.addEventListener('error', function () { img.style.opacity = ''; }, { once: true });
+  };
+  var scanImg = function () { var a = document.images; for (var i = 0; i < a.length; i++) fadeImg(a[i]); };
+  scanImg(); new MutationObserver(scanImg).observe(document.body, { childList: true, subtree: true });
 
   // scroll reveal for cards (Web Animations API: does not touch attributes)
   if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
