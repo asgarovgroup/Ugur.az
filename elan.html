@@ -3,42 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UĞUR.AZ — Elan</title>
-<meta name="robots" content="noindex, nofollow">
+<title>Elan — UĞURGROUP.AZ</title>
+<meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta name="theme-color" content="#14243A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="UĞUR.AZ">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* --- smooth UI --- */
+@keyframes ugPage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ugDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ugFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ugFade{from{opacity:0}to{opacity:1}}
+x-dc>div{animation:ugPage .5s cubic-bezier(.2,.8,.2,1) backwards}
+a,button,input,label,span[style*="border-radius"]{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .18s ease,opacity .22s ease}
+a:active,button:active{transform:scale(.97)}
+[role=listbox]{animation:ugDrop .22s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
+[role=dialog]{animation:ugFade .25s ease backwards}
+article,section{animation:ugFadeUp .45s cubic-bezier(.2,.8,.2,1) backwards}
+article{transition:transform .28s ease,box-shadow .28s ease}
+@media (hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,25,41,.10)}}
+input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+body{margin:0;background:#F5F4F0}
+@media (max-width: 760px){.hdr-nav{order:3;width:100%}}
+a{color:#14243A}a:hover{color:#203752}
+</style>
+
 </head>
-<body data-page="listing">
-<header class="hdr"><div class="wrap">
-<a href="index.html" class="logo"><svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"/><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"/><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"/><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"/></svg><span>UĞUR.AZ</span></a>
-<nav class="menu" aria-label="Menu">
-<a href="index.html#axtaris" data-t="buy">Alış</a>
-<a href="index.html#evini-sat" data-t="sell">Evini sat</a>
-<a href="haqqimizda.html" class="light" data-t="about">Haqqımızda</a>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%; padding-bottom: 64px">
+
+<header style="background: #14243A; border-bottom: 1px solid #203752">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg>
+<span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF">UĞURGROUP.AZ</span>
+</a>
+<nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #C7AD7F; text-decoration: none">{{t.buy}}</a>
+<a href="index.html" style="color: #C7AD7F; text-decoration: none">{{t.sell}}</a>
+<a href="haqqimizda.html" style="color: #D8DCE3; text-decoration: none">{{t.about}}</a>
 </nav>
-<div class="lang" role="group" aria-label="Dil"><button type="button" data-lang="az">AZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
-</div></header>
-<main class="wrap page" id="listing"></main>
-<footer class="ftr"><div class="wrap">
-<span class="logo"><svg width="29" height="34" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"/><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"/><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"/><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"/></svg><span>UĞUR.AZ</span></span>
-<span data-t="footer">Daşınmaz əmlak agentliyi · Bakı</span>
-<a class="phone" data-wa="general" href="https://wa.me/994553912020">+994 55 391 20 20</a>
-</div></footer>
-<nav class="tabbar" aria-label="Tab"><div class="in">
-<a href="index.html#elanlar" data-tab="all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"/><path d="M9 20 V14 H15 V20"/></svg><span data-t="tabAll">Əmlak</span></a>
-<a href="index.html#secilmisler" data-tab="fav"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="count" hidden>0</span></span><span data-t="tabFav">Seçilmişlər</span></a>
-</div></nav>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<div role="group" aria-label="Dil" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2C4566; border-radius: 8px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.style}}">{{g.label}}</button></sc-for>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="index.html" aria-label="Ana səhifəyə qayıt" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #FFFFFF; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a>
+<nav aria-label="Yol" style="font-size: 14px; color: #6E747D; display: flex; flex-wrap: wrap; gap: 8px"><a href="index.html" style="color: #6E747D; text-decoration: none">{{t.buy}}</a><span>/</span><span>{{t.newB}}</span><span>/</span><span style="color: #292D32">{{t.crumb}}</span></nav>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="grid-column: 1 / span 4; position: relative">
+<button type="button" onClick="{{openGallery}}" aria-label="{{t.openPhotos}}" style="{{mainStyle}}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></button>
+<button type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<span style="position: absolute; bottom: 14px; right: 14px; background: #FFFFFF; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">{{counter}}</span>
+<sc-if value="{{sold}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; border-radius: 12px; background: rgba(20, 36, 58, 0.35); display: flex; align-items: center; justify-content: center; pointer-events: none"><span style="background: #14243A; color: #C7AD7F; border: 1px solid #C7AD7F; font-size: 18px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; border-radius: 8px; transform: rotate(-6deg)">{{t.soldBadge}}</span></div></sc-if>
+<span style="position: absolute; bottom: 14px; left: 14px; background: rgba(13, 25, 41, 0.75); color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">{{t.tapFull}}</span>
+</div>
+<sc-for list="{{thumbs}}" as="th" hint-placeholder-count="3">
+<button type="button" onClick="{{th.pick}}" aria-label="{{th.label}}" style="{{th.style}}"></button>
+</sc-for>
+<a href="#" style="height: 96px; border-radius: 8px; background: #14243A; display: flex; align-items: center; justify-content: center; gap: 8px; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#C7AD7F" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>{{t.video}}</a>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">{{t.details}}</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px">
+<sc-for list="{{specs}}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid #E5E3DE">
+<span style="font-size: 13px; color: #6E747D">{{s.k}}</span>
+<span style="font-size: 16px; font-weight: 600">{{s.v}}</span>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 8px 0 0; font-size: 20px; font-weight: 600">{{t.descTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #292D32">{{t.desc}}</p>
+<h2 style="margin: 8px 0 0; font-size: 20px; font-weight: 600">{{t.mapTitle}}</h2>
+<div style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid #E5E3DE; background: #EEEDE8">
+<svg viewBox="0 0 640 300" width="100%" style="display: block; height: auto" role="img" aria-label="{{t.mapAria}}">
+<rect width="640" height="300" fill="#EEEDE8"></rect>
+<path d="M0 250 C140 230 260 262 400 244 C500 232 580 252 640 240 V300 H0 Z" fill="#D8E0E8"></path>
+<rect x="430" y="40" width="120" height="70" rx="10" fill="#E1E6DA"></rect>
+<g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+<path d="M-10 70 L650 40" stroke-width="14"></path>
+<path d="M-10 170 C200 150 420 190 650 150" stroke-width="16"></path>
+<path d="M120 -10 L180 310" stroke-width="12"></path>
+<path d="M360 -10 C340 100 390 200 380 310" stroke-width="12"></path>
+<path d="M560 -10 L520 310" stroke-width="8"></path>
+<path d="M-10 115 L640 100" stroke-width="6"></path>
+<path d="M250 -10 L270 240" stroke-width="6"></path>
+<path d="M0 215 L640 205" stroke-width="6"></path>
+</g>
+<circle cx="300" cy="135" r="70" fill="#C7AD7F" fill-opacity="0.22" stroke="#C7AD7F" stroke-width="2" stroke-dasharray="6 6"></circle>
+<circle cx="300" cy="135" r="9" fill="#14243A" stroke="#FFFFFF" stroke-width="3"></circle>
+<g transform="translate(372 160)"><circle r="11" fill="#FFFFFF" stroke="#14243A" stroke-width="2"></circle><text y="4.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#14243A">M</text></g>
+<text x="388" y="190" font-family="Inter, sans-serif" font-size="12" fill="#6E747D">{{t.metro}}</text>
+<text x="490" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6E747D">{{t.park}}</text>
+</svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #14243A; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px">{{t.place}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.5"></path></svg>{{t.mapNote}}</span>
+<a href="{{mapLink}}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.openMap}} ↗</a>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 13px; color: #6E747D">{{t.listingNo}}</span>
+<sc-if value="{{notSold}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #14243A; border: 1px solid #C7AD7F; padding: 4px 8px; border-radius: 4px">{{t.newB}}</span></sc-if><sc-if value="{{sold}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #C7AD7F; background: #14243A; padding: 5px 10px; border-radius: 4px">{{t.soldBadge}}</span></sc-if>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 34px; font-weight: 700; color: #14243A; letter-spacing: -0.5px; {{priceStyle}}">{{price}}</span>
+<div style="display: flex; gap: 8px">
+<a href="{{shareLink}}" aria-label="{{t.share}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></a>
+<button type="button" onClick="{{toggleFav}}" aria-pressed="{{fav}}" aria-label="{{favLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid {{favBorder}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{starFill}}" stroke="{{starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 600">{{t.title}}</span>
+<sc-if value="{{isCx}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 13px; font-weight: 600"><sc-if value="{{isSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if><sc-if value="{{isSky}}" hint-placeholder-val="{{ true }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{cxName}}</span></sc-if>
+<span style="font-size: 14px; color: #6E747D">{{t.place}}</span>
+</div>
+<sc-if value="{{notSold}}" hint-placeholder-val="{{ true }}">
+<a href="{{wa}}" onClick="{{waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; background: #14243A; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waWrite}}</a>
+<div style="background: #F5F4F0; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #6E747D">{{t.auto}}</span>
+<span style="font-size: 13px; line-height: 1.5; color: #292D32; white-space: pre-line">{{waText}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #6E747D">{{t.note}}</p>
+</sc-if>
+<sc-if value="{{sold}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #C7AD7F; background: #F5F4F0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<span style="font-size: 17px; font-weight: 700; color: #14243A">{{t.soldTitle}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #6E747D">{{t.soldText}}</span>
+</div>
+<a href="#oxsar" onClick="{{toSimilar}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border: 1px solid #14243A; border-radius: 10px; color: #14243A; text-decoration: none; font-size: 15px; font-weight: 600">{{t.seeSimilar}} ↓</a>
+</sc-if>
+</aside>
+</div>
+
+<section id="oxsar" style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; scroll-margin-top: 16px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #14243A">{{t.similar}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{similar}}" as="m" hint-placeholder-count="3">
+<a href="elan.html" onClick="{{m.open}}" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden; text-decoration: none; color: #292D32">
+<div style="height: 160px; background: #E5E3DE; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
+<span style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{m.id}}</span>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 19px; font-weight: 700; color: #14243A">{{m.price}}</span>
+<span style="font-size: 15px; font-weight: 500">{{m.title}}</span>
+<span style="font-size: 13px; color: #6E747D">{{m.sub}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+</main>
+
+<sc-if value="{{galleryOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.openPhotos}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(13, 25, 41, 0.96); display: flex; flex-direction: column; padding: 16px; box-sizing: border-box; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
+<span style="font-size: 15px; font-weight: 600">{{counter}}</span>
+<button type="button" onClick="{{closeGallery}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C4566; background: transparent; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center">
+<div style="{{fullStyle}}"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></div>
+<button type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{strip}}" as="sp" hint-placeholder-count="6">
+<button type="button" onClick="{{sp.pick}}" aria-label="{{sp.label}}" style="{{sp.style}}"></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<nav aria-label="Alt menyu" style="font-family: Poppins, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
+<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<a href="index.html" onClick="{{goAll}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #14243A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>{{t.tabAll}}</a>
+<a href="index.html" onClick="{{goFav}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: #6E747D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>{{t.tabFav}}</a>
+</div>
+</nav>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    let saved = null;
+    try { saved = window.localStorage.getItem('ugur_lang'); } catch (e) {}
+    const lang = st.lang || saved || 'az';
+    const D = {
+      buy: { az: 'Alış', ru: 'Купить', en: 'Buy' },
+      sell: { az: 'Evini sat', ru: 'Продать', en: 'Sell' },
+      about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
+      newB: { az: 'Yeni tikili', ru: 'Новостройка', en: 'New build' },
+      crumb: { az: 'Nərimanov · №1020', ru: 'Нариманов · №1020', en: 'Narimanov · №1020' },
+      photos: { az: '1 / 14 foto', ru: '1 / 14 фото', en: '1 / 14 photos' },
+      video: { az: 'Video', ru: 'Видео', en: 'Video' },
+      details: { az: 'Əsas məlumat', ru: 'Основное', en: 'Details' },
+      descTitle: { az: 'Təsvir', ru: 'Описание', en: 'Description' },
+      desc: { az: 'Nərimanov rayonunda, yeni tikilidə təmirli 3 otaqlı mənzil. Geniş qonaq otağı, şəhər mənzərəli eyvan, mətbəx-studiya. Binada lift, mühafizə və yeraltı parkinq var. Ətraflı məlumat və baxış üçün WhatsApp ilə yazın.',
+              ru: 'Квартира с ремонтом, 3 комнаты, в новостройке Наримановского района. Просторная гостиная, балкон с видом на город, кухня-студия. В доме лифт, охрана и подземный паркинг. Подробности и просмотр — пишите в WhatsApp.',
+              en: 'Renovated 3-room apartment in a new building in Narimanov district. Spacious living room, balcony with city views, open-plan kitchen. Lift, security and underground parking. Message us on WhatsApp for details and a viewing.' },
+      listingNo: { az: 'Elan №1020', ru: 'Объявление №1020', en: 'Listing №1020' },
+      title: { az: '3 otaqlı · 120 m²', ru: '3-комн. · 120 м²', en: '3-room · 120 m²' },
+      place: { az: 'Nərimanov r., Gənclik m.', ru: 'Наримановский р-н, м. Гянджлик', en: 'Narimanov, Ganjlik metro' },
+      waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
+      auto: { az: 'Mesaj avtomatik yazılır:', ru: 'Сообщение заполнится автоматически:', en: 'The message is filled in for you:' },
+      note: { az: 'Bütün suallar üçün yalnız UĞURGROUP.AZ ilə əlaqə saxlayın. Maklerimiz baxış vaxtını sizinlə razılaşdıracaq.',
+              ru: 'По всем вопросам обращайтесь только в UĞURGROUP.AZ. Наш маклер согласует с вами время просмотра.',
+              en: 'Please contact UĞURGROUP.AZ only for all questions. Our agent will arrange a viewing time with you.' },
+      tabAll: { az: 'Əmlak', ru: 'Недвижимость', en: 'Listings' },
+      openPhotos: { az: 'Şəkillərə bax', ru: 'Смотреть фото', en: 'View photos' },
+      tapFull: { az: 'Böyütmək üçün toxunun', ru: 'Нажмите, чтобы открыть', en: 'Tap to enlarge' },
+      prevPhoto: { az: 'Əvvəlki şəkil', ru: 'Предыдущее фото', en: 'Previous photo' },
+      nextPhoto: { az: 'Növbəti şəkil', ru: 'Следующее фото', en: 'Next photo' },
+      close: { az: 'Bağla', ru: 'Закрыть', en: 'Close' },
+      share: { az: 'Paylaş', ru: 'Поделиться', en: 'Share' },
+      similar: { az: 'Oxşar evlər', ru: 'Похожие дома', en: 'Similar homes' },
+      soldBadge: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
+      soldTitle: { az: 'Bu ev artıq satılıb', ru: 'Этот дом уже продан', en: 'This home has been sold' },
+      soldText: { az: 'Elan arxivdədir. Oxşar evlərə baxa bilərsiniz.', ru: 'Объявление в архиве. Посмотрите похожие дома.', en: 'This listing is archived. Take a look at similar homes.' },
+      seeSimilar: { az: 'Oxşar evlərə bax', ru: 'Смотреть похожие', en: 'See similar homes' },
+      mapTitle: { az: 'Yerləşmə', ru: 'Расположение', en: 'Location' },
+      mapAria: { az: 'Təxmini yerləşmə xəritəsi', ru: 'Примерное расположение на карте', en: 'Approximate location map' },
+      metro: { az: 'Gənclik m.', ru: 'м. Гянджлик', en: 'Ganjlik metro' },
+      park: { az: 'Park', ru: 'Парк', en: 'Park' },
+      mapNote: { az: 'Təxmini ərazi. Dəqiq ünvanı makler görüşdə bildirir.', ru: 'Примерный район. Точный адрес маклер сообщит при встрече.', en: 'Approximate area. The agent shares the exact address at the viewing.' },
+      openMap: { az: 'Xəritədə aç', ru: 'Открыть карту', en: 'Open map' },
+      photoWord: { az: 'foto', ru: 'фото', en: 'photos' },
+      addFav: { az: 'Seçilmişlərə əlavə et', ru: 'Добавить в избранное', en: 'Save' },
+      removeFav: { az: 'Seçilmişlərdən çıxar', ru: 'Убрать из избранного', en: 'Remove from saved' },
+      shareMsg: { az: 'Bu evə bax, UĞURGROUP.AZ:', ru: 'Посмотри этот дом на UĞURGROUP.AZ:', en: 'Check out this home on UĞURGROUP.AZ:' },
+      tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
+      tabChat: { az: 'Söhbət', ru: 'Чат', en: 'Chat' },
+      msg: { az: 'Salam! Bu elanla maraqlanıram: №1020 — 3 otaqlı · 120 m², 400.000 AZN\nhttps://ugurgroup.az/elan/1020',
+             ru: 'Здравствуйте! Меня интересует объявление №1020 — 3-комн. · 120 м², 400.000 AZN\nhttps://ugurgroup.az/elan/1020',
+             en: 'Hello! I am interested in listing №1020 — 3-room · 120 m², 400.000 AZN\nhttps://ugurgroup.az/elan/1020' }
+    };
+    const t = {};
+    Object.keys(D).forEach((k) => { t[k] = D[k][lang]; });
+    let op = null;
+    try { op = JSON.parse(window.localStorage.getItem('ugur_open') || 'null'); } catch (e) {}
+    const ID = op && op.id ? op.id : 1020;
+    const price = op && op.price ? op.price : '400.000 AZN';
+    const sold = !!(op && op.sold);
+    if (op && op.id) {
+      const r = op.r, a = op.a;
+      const ttl = op.kind === 'house' ? { az: 'Həyət evi · ' + r + ' otaq', ru: 'Частный дом · ' + r + ' комн.', en: 'House · ' + r + ' rooms' }
+        : op.kind === 'villa' ? { az: 'Villa · ' + r + ' otaq', ru: 'Вилла · ' + r + ' комн.', en: 'Villa · ' + r + ' rooms' }
+        : { az: r + ' otaqlı · ' + a + ' m²', ru: r + '-комн. · ' + a + ' м²', en: r + '-room · ' + a + ' m²' };
+      t.title = ttl[lang];
+      t.listingNo = t.listingNo.replace('1020', ID);
+      if (op.place && op.place[lang]) {
+        t.place = op.place[lang];
+        t.crumb = op.place[lang] + ' · №' + ID;
+      } else { t.crumb = t.crumb.replace('1020', ID); }
+      t.msg = { az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }[lang] + ID + ' — ' + t.title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + ID;
+    }
+    const sp = {
+      rooms: { az: 'Otaq sayı', ru: 'Комнат', en: 'Rooms' }, area: { az: 'Sahə', ru: 'Площадь', en: 'Area' },
+      floor: { az: 'Mərtəbə', ru: 'Этаж', en: 'Floor' }, ren: { az: 'Təmir', ru: 'Ремонт', en: 'Renovation' },
+      doc: { az: 'Sənəd', ru: 'Документ', en: 'Documents' }, bld: { az: 'Tikili', ru: 'Тип дома', en: 'Building' }
+    };
+    const specs = [
+      { k: sp.rooms[lang], v: '3' },
+      { k: sp.area[lang], v: lang === 'ru' ? '120 м²' : '120 m²' },
+      { k: sp.floor[lang], v: '14 / 25' },
+      { k: sp.ren[lang], v: { az: 'Təmirli', ru: 'С ремонтом', en: 'Renovated' }[lang] },
+      { k: sp.doc[lang], v: { az: 'Kupça var', ru: 'Есть купча', en: 'Title deed' }[lang] },
+      { k: sp.bld[lang], v: t.newB }
+    ];
+    const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
+      const on = lang === code;
+      return { label, on, pick: () => { try { window.localStorage.setItem('ugur_lang', code); } catch (e) {} this.setState({ lang: code }); },
+        style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (on ? '#203752' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
+    });
+    const TINTS = ['#B9C4D6', '#C9B99A', '#A9B8C9', '#BFAF92', '#B3BFCF', '#C4B597', '#ADBACB', '#C7B89C', '#B6C1D2', '#C2B394', '#AFBCCD', '#C9BB9F', '#B1BED0', '#C0B092'];
+    const N = TINTS.length;
+    const idx = ((st.photo || 0) % N + N) % N;
+    const go = (i) => this.setState({ photo: ((i % N) + N) % N });
+    const counter = (idx + 1) + ' / ' + N + ' ' + D.photoWord[lang];
+    const thumbIdx = [1, 2, 3].map((k) => (idx + k) % N);
+    const thumbs = thumbIdx.map((i) => ({ label: (i + 1) + ' / ' + N, pick: () => go(i),
+      style: 'height: 96px; border-radius: 8px; border: 0; padding: 0; cursor: pointer; background: ' + TINTS[i] }));
+    const strip = TINTS.map((c, i) => ({ label: (i + 1) + ' / ' + N, pick: () => go(i),
+      style: 'flex: 0 0 72px; height: 56px; border-radius: 6px; cursor: pointer; padding: 0; background: ' + c + '; border: 2px solid ' + (i === idx ? '#C7AD7F' : 'transparent') }));
+    let favs = {};
+    try { favs = JSON.parse(window.localStorage.getItem('ugur_favs') || '{}') || {}; } catch (e) {}
+    const fav = !!favs[ID];
+    const sim = [
+      { id: 1018, price: '250.000 AZN', title: { az: '2 otaqlı · 85 m²', ru: '2-комн. · 85 м²', en: '2-room · 85 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
+      { id: 1023, price: '700.000 AZN', title: { az: '4 otaqlı · 200 m²', ru: '4-комн. · 200 м²', en: '4-room · 200 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
+      { id: 1025, price: '350.000 AZN', title: { az: '2 otaqlı · 95 m²', ru: '2-комн. · 95 м²', en: '2-room · 95 m²' }, sub: { az: 'Sea Breeze · Nardaran', ru: 'Sea Breeze · Нардаран', en: 'Sea Breeze · Nardaran' } }
+    ].map((m) => ({ id: m.id, price: m.price, title: m.title[lang], sub: m.sub[lang],
+      open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'], 1025: ['flat', 2, 95, 'seabreeze'] }[m.id]; const cxs = { skyland: ['Skyland MTK', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
+    const shareText = D.shareMsg[lang] + ' https://ugurgroup.az/elan/' + ID;
+
+    return {
+      price, sold, notSold: !sold, isCx: !!(op && op.cx) || (!op || !op.id), cxName: (op && op.cxName) || 'Skyland MTK', isSea: !!(op && op.cx === 'seabreeze'), isSky: !(op && op.cx === 'seabreeze'), cxLogo: (op && op.cxLogo) || 'skyland.png', priceStyle: sold ? 'color: #8A9099; text-decoration: line-through' : '',
+      toSimilar: (e) => { if (e && e.preventDefault) e.preventDefault(); try { document.getElementById('oxsar').scrollIntoView({ behavior: 'smooth' }); } catch (x) {} },
+      goChat: () => { try { window.localStorage.setItem('ugur_view', 'chat'); } catch (e) {} },
+      goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
+      goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
+      mapLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Gənclik metro, Bakı'),
+      t, specs, langs, thumbs, strip, counter, similar: sim,
+      mainStyle: 'width: 100%; height: 420px; border-radius: 12px; border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center; background: ' + TINTS[idx],
+      fullStyle: 'width: 100%; max-width: 1100px; height: 100%; max-height: 720px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: ' + TINTS[idx],
+      galleryOpen: !!st.gallery,
+      openGallery: () => this.setState({ gallery: true }),
+      closeGallery: () => this.setState({ gallery: false }),
+      prev: () => go(idx - 1), next: () => go(idx + 1),
+      fav, favLabel: fav ? D.removeFav[lang] : D.addFav[lang],
+      starFill: fav ? '#C7AD7F' : 'none', starStroke: fav ? '#C7AD7F' : '#14243A', favBorder: fav ? '#C7AD7F' : '#E5E3DE',
+      toggleFav: () => { const nf = Object.assign({}, favs); if (fav) delete nf[ID]; else nf[ID] = true; try { window.localStorage.setItem('ugur_favs', JSON.stringify(nf)); } catch (e) {} this.setState({ favTick: Date.now() }); },
+      shareLink: 'https://wa.me/?text=' + encodeURIComponent(shareText),
+      waText: t.msg,
+      waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      wa: '#' // WhatsApp temporarily off: 'https://wa.me/994553912020?text=' + encodeURIComponent(t.msg)
+    };
+  }
+}
+
+DC.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
 </body>
 </html>

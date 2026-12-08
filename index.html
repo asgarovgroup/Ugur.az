@@ -3,67 +3,692 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UĞUR.AZ — Daşınmaz əmlak</title>
-<meta name="robots" content="noindex, nofollow">
+<title>UĞURGROUP.AZ — Bakıda daşınmaz əmlak</title>
+<meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta name="theme-color" content="#14243A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="UĞUR.AZ">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* --- smooth UI --- */
+@keyframes ugPage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ugDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ugFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ugFade{from{opacity:0}to{opacity:1}}
+x-dc>div{animation:ugPage .5s cubic-bezier(.2,.8,.2,1) backwards}
+a,button,input,label,span[style*="border-radius"]{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .18s ease,opacity .22s ease}
+a:active,button:active{transform:scale(.97)}
+[role=listbox]{animation:ugDrop .22s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
+[role=dialog]{animation:ugFade .25s ease backwards}
+article,section{animation:ugFadeUp .45s cubic-bezier(.2,.8,.2,1) backwards}
+article{transition:transform .28s ease,box-shadow .28s ease}
+@media (hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,25,41,.10)}}
+input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+html{scroll-behavior:smooth}
+@keyframes ugIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes ugOut{from{transform:translateY(0)}to{transform:translateY(100%)}}
+body{margin:0;background:#F5F4F0}
+@media (max-width: 760px){.hdr-nav{order:3;width:100%}}
+a{color:#14243A}a:hover{color:#203752}
+@media (max-width: 760px){
+.flt-label{display:none}
+.cx-row{grid-auto-columns:78%!important}
+.el-cx{left:6px!important;bottom:6px!important;font-size:10px!important;padding:2px 8px 2px 2px!important}
+.el-cx img{width:16px!important;height:16px!important}
+.el-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.el-ph{height:120px!important}
+.el-body{padding:10px 10px 8px!important;gap:3px!important}
+.el-price{font-size:16px!important}
+.el-title{font-size:13px!important}
+.el-sub{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-foot{padding:0 10px 10px!important}
+.el-wa{height:38px!important;font-size:12px!important;gap:5px!important}
+.el-wa svg{width:13px;height:13px}
+.el-sold{height:38px!important;font-size:11px!important;line-height:1.2}
+.el-star{width:32px!important;height:32px!important;bottom:8px!important;right:8px!important}
+.el-star svg{width:16px;height:16px}
+.el-badge{top:8px!important;right:8px!important;font-size:10px!important;padding:3px 6px!important}
+.el-prem{top:8px!important;left:8px!important;font-size:9px!important;padding:3px 5px!important;letter-spacing:.5px!important}
+.el-stamp{font-size:11px!important;padding:5px 10px!important;letter-spacing:1.5px!important}
+}
+</style>
+
 </head>
-<body data-page="home">
-<header class="hdr"><div class="wrap">
-<a href="index.html" class="logo"><svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"/><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"/><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"/><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"/></svg><span>UĞUR.AZ</span></a>
-<nav class="menu" aria-label="Menu">
-<a href="#axtaris" data-t="buy">Alış</a>
-<a href="#evini-sat" data-t="sell">Evini sat</a>
-<a href="haqqimizda.html" class="light" data-t="about">Haqqımızda</a>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%; padding-bottom: 64px">
+
+<header style="background: #14243A; border-bottom: 1px solid #203752">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg>
+<span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF">UĞURGROUP.AZ</span>
+</a>
+<nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
+<a href="#axtaris" onClick="{{showAll}}" style="color: #C7AD7F; text-decoration: none">{{t.buy}}</a>
+<a href="#evini-sat" onClick="{{showAll}}" style="color: #C7AD7F; text-decoration: none">{{t.sell}}</a>
+<a href="haqqimizda.html" style="color: #D8DCE3; text-decoration: none">{{t.about}}</a>
 </nav>
-<div class="lang" role="group" aria-label="Dil"><button type="button" data-lang="az">AZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
-</div></header>
-<section class="hero only-all" id="axtaris"><div class="wrap">
-<div class="hero-top">
-<h1 data-t="h1">Arzuladığınız evi tapın</h1>
-<a href="#evini-sat" class="owner-link"><span data-t="ownerCta">Evinizi satırsınız?</span> <b aria-hidden="true">↓</b></a>
+<div role="group" aria-label="Dil" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2C4566; border-radius: 8px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="3">
+<button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
 </div>
-<div id="fields"></div>
-</div></section>
+</div>
+</header>
 
-<main class="wrap listings" id="elanlar">
-<div class="l-head">
-<div><h2 id="heading">Satışda olan evlər</h2><span class="muted" id="count"></span></div>
-<div id="chips" class="only-all"></div>
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
+<section id="axtaris" style="background: #14243A; padding: 28px 24px 40px; scroll-margin-top: 0">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: flex-start; gap: 20px">
+<div style="position: absolute; width: 1px; height: 1px; overflow: hidden">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">{{t.h1}}</h1>
 </div>
-<div class="grid" id="grid"></div>
-<p class="empty" id="empty" hidden></p>
+<a href="#evini-sat" style="display: flex; align-items: center; gap: 12px; border: 1px solid #C7AD7F; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 20px; border-radius: 8px">{{t.ownerCta}} <span aria-hidden="true" style="color: #C7AD7F; font-size: 18px; font-weight: 600">↓</span></a>
+</div>
+<form style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 12px; display: flex; gap: 10px; position: relative; z-index: 5">
+<button type="button" onClick="{{openArea}}" style="flex: 1 1 auto; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 14px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 8px; font: inherit; cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 12px; color: #6E747D">{{t.area}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #292D32; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>{{areaValue}}</span>
+</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E747D" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" onClick="{{openFilter}}" aria-label="{{t.filters}}" style="position: relative; flex: 0 0 auto; height: 52px; min-width: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 8px; background: #14243A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span class="flt-label">{{t.filters}}</span>
+<sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if>
+</button>
+</form>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E3DE">
+<span style="font-size: 15px; font-weight: 600; color: #8A9099">№</span>
+<input type="text" inputmode="numeric" aria-label="{{t.byNumber}}" placeholder="{{t.byNumber}}" value="{{idQuery}}" onChange="{{setIdQuery}}" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15px; color: #292D32; background: transparent"></label>
+<div role="group" aria-label="{{t.sortBy}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 13px; color: #A7ADB6; margin-right: 2px">{{t.sortBy}}</span>
+<sc-for list="{{sorts}}" as="so" hint-placeholder-count="3">
+<button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}">{{so.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{areaOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.areaTitle}}" style="{{sheetStyle}}">
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8">
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.areaTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+</div>
+<div style="flex: 0 0 auto; padding: 12px 16px">
+<label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: #F5F4F0; border: 1px solid #E5E3DE">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="text" placeholder="{{t.areaSearch}}" value="{{areaQ}}" onInput="{{setAreaQ}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #14243A; font: inherit; font-size: 15px"></label>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 0 16px 16px; -webkit-overflow-scrolling: touch">
+<sc-for list="{{areaGroups}}" as="g" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid #EFEDE8; padding: 6px 0">
+<button type="button" onClick="{{g.toggle}}" style="width: 100%; min-height: 50px; display: flex; align-items: center; gap: 14px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; cursor: pointer">
+<span style="{{g.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{g.mark}}" stroke-width="3" aria-hidden="true"><path d="{{g.path}}"></path></svg></span>
+<span style="font-size: 16px; font-weight: 700; color: #14243A">{{g.name}}</span></button>
+<sc-for list="{{g.subs}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.toggle}}" style="width: 100%; min-height: 46px; display: flex; align-items: center; gap: 14px; border: 0; background: transparent; padding: 0 0 0 4px; text-align: left; font: inherit; cursor: pointer">
+<span style="{{c.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="{{c.path}}"></path></svg></span>
+<span style="font-size: 15px; color: #292D32">{{c.name}}</span></button>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{areaEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px 0; text-align: center; color: #6E747D; font-size: 14px">{{t.noArea}}</div></sc-if>
+</div>
+<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<button type="button" onClick="{{resetArea}}" style="flex: 1; height: 52px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
+<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; box-shadow: inset 0 -3px 0 #C7AD7F">{{showLabel}}</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{filterOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.filters}}" style="{{sheetStyle}}">
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8">
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.tikili}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{tikiliChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.rooms}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{otaqChips}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.price}}</span>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="0" value="{{min}}" onChange="{{setMin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.max}}
+<input type="text" inputmode="numeric" placeholder="{{t.noLimit}}" value="{{max}}" onChange="{{setMax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #F5F4F0; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{priceChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</div>
+</div>
+<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<button type="button" onClick="{{resetFilters}}" style="flex: 1; height: 52px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
+<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; box-shadow: inset 0 -3px 0 #C7AD7F">{{showLabel}}</a>
+</div>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<main id="elanlar" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; scroll-margin-top: 0; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
+<section aria-label="{{t.complexes}}" style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #292D32">{{t.complexes}}</h2>
+<a href="#elanlar" style="font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px">{{t.more}}</a>
+</div>
+<div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch">
+<a href="#elanlar" onClick="{{showSkyland}}" style="scroll-snap-align: start; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; overflow: hidden; text-decoration: none; color: #292D32">
+<div style="height: 160px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #14243A 0%, #24406A 100%)">
+<div style="position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(13, 25, 41, 0.35), rgba(13, 25, 41, 0))"></div>
+<img src="skyland.png" alt="Skyland İnşaat" width="112" height="112" style="width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); border: 3px solid #C7AD7F">
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 19px; font-weight: 700; color: #14243A">Skyland MTK</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{t.skyPlace}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"></path></svg>{{t.skyNote}}</span>
+</div>
+</a>
+<a href="#elanlar" onClick="{{showSea}}" style="scroll-snap-align: start; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; overflow: hidden; text-decoration: none; color: #292D32">
+<div style="height: 160px; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #14243A 0%, #1F4E73 100%)">
+<div style="position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(13, 25, 41, 0.35), rgba(13, 25, 41, 0))"></div>
+<img src="seabreeze.png" alt="Sea Breeze Real Estate" width="112" height="112" style="width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); border: 3px solid #C7AD7F">
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 19px; font-weight: 700; color: #14243A">Sea Breeze</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{t.seaPlace}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"></path></svg>{{t.seaNote}}</span>
+</div>
+</a>
+<div style="scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed #C9CDD3; border-radius: 14px; background: #FBFAF8; padding: 20px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; color: #14243A">{{t.soonTitle}}</span>
+<span style="font-size: 13px; color: #6E747D; max-width: 220px">{{t.soonText}}</span>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isFav}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 600; color: #292D32">{{heading}}</h2>
+<span style="font-size: 14px; color: #6E747D">{{countText}}</span>
+</div>
+</sc-if>
+<sc-if value="{{cxOn}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{clearCx}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600"><sc-if value="{{cxSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if><sc-if value="{{cxSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{cxName}} <span aria-hidden="true" style="color: #C7AD7F; font-size: 16px; line-height: 1">×</span></a></sc-if>
+<div class="el-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{listings}}" as="l" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
+<div style="position: relative">
+<a href="elan.html" onClick="{{l.open}}" style="display: block; text-decoration: none">
+<div class="el-ph" style="height: 180px; background: #E5E3DE; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
+<span class="el-badge" style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #292D32; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{l.id}}</span>
+<sc-if value="{{l.premium}}" hint-placeholder-val="{{ false }}">
+<span class="el-prem" style="position: absolute; top: 12px; left: 12px; background: #FFFFFF; color: #14243A; border: 1px solid #C7AD7F; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px">{{t.premium}}</span>
+</sc-if>
+<sc-if value="{{l.isCx}}" hint-placeholder-val="{{ false }}">
+<span class="el-cx" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 14px; background: rgba(20, 36, 58, 0.88); border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 11px; font-weight: 600; white-space: nowrap"><sc-if value="{{l.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 50%"></sc-if><sc-if value="{{l.isSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 50%"></sc-if>{{l.cxName}}</span>
+</sc-if>
+<sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(20, 36, 58, 0.45); display: flex; align-items: center; justify-content: center">
+<span class="el-stamp" style="background: #14243A; color: #C7AD7F; border: 1px solid #C7AD7F; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 8px 18px; border-radius: 6px; transform: rotate(-6deg)">{{t.sold}}</span>
+</div>
+</sc-if>
+</div>
+</a>
+<button type="button" class="el-star" onClick="{{l.toggleFav}}" aria-label="{{l.favLabel}}" aria-pressed="{{l.fav}}" style="position: absolute; bottom: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{l.starFill}}" stroke="{{l.starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+</button>
+</div>
+<a href="elan.html" onClick="{{l.open}}" style="display: flex; flex-direction: column; text-decoration: none; color: #292D32">
+<div class="el-body" style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px">
+<span class="el-price" style="font-size: 20px; font-weight: 700; color: #14243A">{{l.price}}</span>
+<span class="el-title" style="font-size: 15px; font-weight: 500">{{l.title}}</span>
+<span class="el-sub" style="font-size: 13px; color: #6E747D">{{l.sub}}</span>
+</div>
+</a>
+<div class="el-foot" style="padding: 0 18px 18px">
+<sc-if value="{{l.notSold}}" hint-placeholder-val="{{ true }}">
+<a class="el-wa" href="{{l.wa}}" onClick="{{l.waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1px solid #14243A; border-radius: 8px; color: #14243A; text-decoration: none; font-size: 14px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waWrite}}</a>
+</sc-if>
+<sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
+<span class="el-sold" style="display: flex; align-items: center; justify-content: center; text-align: center; height: 44px; border-radius: 8px; background: #F5F4F0; color: #6E747D; font-size: 14px; font-weight: 600">{{t.soldNote}}</span>
+</sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px dashed #E5E3DE; border-radius: 12px; padding: 48px 24px; text-align: center; font-size: 15px; color: #6E747D">{{emptyText}}</div>
+</sc-if>
 </main>
-
-<section class="wrap owners only-all" id="evini-sat"><div class="owners-box">
-<div class="owners-text">
-<span class="kicker" data-t="ownersKicker">Ev sahibləri üçün</span>
-<h2 data-t="ownersTitle">Evinizi bizimlə satın</h2>
-<p data-t="ownersText"></p>
-<div class="steps"><span><i>1</i><em data-t="step1" style="font-style:normal"></em></span><span><i>2</i><em data-t="step2" style="font-style:normal"></em></span><span><i>3</i><em data-t="step3" style="font-style:normal"></em></span></div>
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
+<section id="evini-sat" style="padding: 0 24px 72px">
+<div style="max-width: 1200px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 16px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px">
+<span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.ownersKicker}}</span>
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.ownersTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6E747D; max-width: 560px">{{t.ownersText}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding-top: 6px; font-size: 14px; color: #292D32">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.step2}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step3}}</span>
 </div>
-<a class="btn-navy" data-wa="owner" href="https://wa.me/994553912020"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/></svg><span data-t="waSend">WhatsApp ilə göndər</span></a>
-</div></section>
-<footer class="ftr"><div class="wrap">
-<span class="logo"><svg width="29" height="34" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"/><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"/><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"/><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"/></svg><span>UĞUR.AZ</span></span>
-<span data-t="footer">Daşınmaz əmlak agentliyi · Bakı</span>
-<a class="phone" data-wa="general" href="https://wa.me/994553912020">+994 55 391 20 20</a>
-</div></footer>
-<nav class="tabbar" aria-label="Tab"><div class="in">
-<a href="index.html#elanlar" data-tab="all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"/><path d="M9 20 V14 H15 V20"/></svg><span data-t="tabAll">Əmlak</span></a>
-<a href="index.html#secilmisler" data-tab="fav"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="count" hidden>0</span></span><span data-t="tabFav">Seçilmişlər</span></a>
-</div></nav>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+</div>
+<a href="{{ownerLink}}" onClick="{{waOff}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
+</div>
+</section>
+</sc-if>
+
+<footer style="background: #0D1929; color: #A7ADB6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><svg width="29" height="34" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg><span style="font-family: Poppins, Inter, sans-serif; color: #FFFFFF; font-size: 19px; font-weight: 600; letter-spacing: 0.5px">UĞURGROUP.AZ</span></span>
+<span>{{t.footer}}</span>
+<a href="{{generalLink}}" onClick="{{waOff}}" style="color: #A7ADB6; text-decoration: none">+994 99 *** 90 90</a>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 4px">
+<a href="https://instagram.com/ugurgroup.az" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; color: #A7ADB6; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="#C7AD7F" stroke="none"></circle></svg>@ugurgroup.az</a>
+<a href="mailto:ugurgroup@gmail.com" style="display: inline-flex; align-items: center; gap: 8px; color: #A7ADB6; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>ugurgroup@gmail.com</a>
+</span>
+<span style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px"><a href="mexfilik.html" style="color: #A7ADB6; text-decoration: none; font-size: 13px">{{t.privacy}}</a></span>
+<p style="margin: 18px 0 0; padding-top: 18px; border-top: 1px solid #1C2B40; max-width: 640px; font-size: 12px; line-height: 1.6; color: #6E747D">{{t.about2}}</p>
+</div>
+</footer>
+</div>
+<nav aria-label="Alt menyu" style="font-family: Poppins, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
+<div style="max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<a href="#elanlar" onClick="{{showAll}}" style="{{tabAll}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{iconAll}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>{{t.tabAll}}</a>
+<a href="#elanlar" onClick="{{showFav}}" style="{{tabFav}}"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{iconFav}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><sc-if value="{{favCount}}" hint-placeholder-val="{{ 0 }}"><span style="position: absolute; top: -6px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #C7AD7F; color: #14243A; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{favCount}}</span></sc-if></span>{{t.tabFav}}</a>
+</div>
+</nav>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    let saved = null;
+    try { saved = window.localStorage.getItem('ugur_lang'); } catch (e) {}
+    const lang = st.lang || saved || 'az';
+    const L = (o) => o[lang];
+    const WA = 'https://wa.me/994553912020?text=';
+    const D = {
+      buy: { az: 'Alış', ru: 'Купить', en: 'Buy' },
+      sell: { az: 'Evini sat', ru: 'Продать', en: 'Sell' },
+      about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
+      h1: { az: 'Arzuladığınız evi tapın', ru: 'Найдите дом своей мечты', en: 'Find your dream home' },
+      ownerCta: { az: 'Evinizi satırsınız?', ru: 'Продаёте дом?', en: 'Selling your home?' },
+      area: { az: 'Ərazi', ru: 'Район', en: 'Area' },
+      tikili: { az: 'Tikili', ru: 'Тип дома', en: 'Building' },
+      rooms: { az: 'Otaq sayı', ru: 'Комнат', en: 'Rooms' },
+      price: { az: 'Qiymət, AZN', ru: 'Цена, AZN', en: 'Price, AZN' },
+      all: { az: 'Hamısı', ru: 'Все', en: 'All' },
+      any: { az: 'İstənilən', ru: 'Любое', en: 'Any' },
+      newB: { az: 'Yeni tikili', ru: 'Новостройка', en: 'New build' },
+      oldB: { az: 'Köhnə tikili', ru: 'Вторичка', en: 'Resale' },
+      min: { az: 'Min', ru: 'От', en: 'Min' },
+      max: { az: 'Max', ru: 'До', en: 'Max' },
+      noLimit: { az: 'Limitsiz', ru: 'Без лимита', en: 'No limit' },
+      apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
+      complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
+      more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
+      partner: { az: 'Tərəfdaş', ru: 'Партнёр', en: 'Partner' },
+      skyPrice: { az: '400.000 AZN-dən', ru: 'от 400.000 AZN', en: 'from 400.000 AZN' },
+      skyPlace: { az: 'Xətai r.', ru: 'Хатаинский р-н', en: 'Khatai' },
+      skyNote: { az: 'Yeni tikili · Mənzillər satışda', ru: 'Новостройка · Квартиры в продаже', en: 'New build · Apartments for sale' },
+      seaPlace: { az: 'Nardaran', ru: 'Нардаран', en: 'Nardaran' },
+      seaNote: { az: 'Kurort kompleksi · Mənzil və villalar', ru: 'Курортный комплекс · Квартиры и виллы', en: 'Resort complex · Apartments and villas' },
+      soonTitle: { az: 'Yeni komplekslər', ru: 'Новые комплексы', en: 'New complexes' },
+      soonText: { az: 'Tezliklə burada daha çox yaşayış kompleksi olacaq', ru: 'Скоро здесь появятся новые жилые комплексы', en: 'More residential complexes coming soon' },
+      filters: { az: 'Filtrlər', ru: 'Фильтры', en: 'Filters' },
+      areaTitle: { az: 'Rayon və qəsəbə', ru: 'Район и посёлок', en: 'District and area' },
+      areaSearch: { az: 'Rayon və ya qəsəbə axtar', ru: 'Найти район или посёлок', en: 'Search district or area' },
+      noArea: { az: 'Heç nə tapılmadı', ru: 'Ничего не найдено', en: 'Nothing found' },
+      selectedN: { az: 'seçilib', ru: 'выбрано', en: 'selected' },
+      reset: { az: 'Sıfırla', ru: 'Сбросить', en: 'Reset' },
+      showResults: { az: 'Nəticələri göstər', ru: 'Показать результаты', en: 'Show results' },
+      close: { az: 'Bağla', ru: 'Закрыть', en: 'Close' },
+      search: { az: 'Axtar', ru: 'Найти', en: 'Search' },
+      forSale: { az: 'Satışda olan evlər', ru: 'Дома на продажу', en: 'Homes for sale' },
+      saved: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
+      premium: { az: 'Premium', ru: 'Премиум', en: 'Premium' },
+      sold: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
+      soldNote: { az: 'Bu ev artıq satılıb', ru: 'Этот дом уже продан', en: 'This home has been sold' },
+      waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
+      empty: { az: 'Hələ seçilmiş elan yoxdur. Bəyəndiyiniz evlərdə ulduza toxunun.', ru: 'В избранном пока пусто. Нажмите на звезду у понравившегося дома.', en: 'No saved homes yet. Tap the star on the homes you like.' },
+      ownersKicker: { az: 'Ev sahibləri üçün', ru: 'Владельцам', en: 'For owners' },
+      ownersTitle: { az: 'Evinizi bizimlə satın', ru: 'Продайте дом с нами', en: 'Sell your home with us' },
+      ownersText: { az: 'Evinizin şəkil və videolarını WhatsApp ilə göndərin, ünvanı, otaq sayını və qiyməti yazın. Elanı biz hazırlayırıq.', ru: 'Отправьте фото и видео дома в WhatsApp, укажите адрес, количество комнат и цену. Объявление мы подготовим сами.', en: 'Send photos and videos of your home on WhatsApp with the address, number of rooms and price. We prepare the listing.' },
+      step1: { az: 'Şəkil və video göndərin', ru: 'Отправьте фото и видео', en: 'Send photos and video' },
+      step2: { az: 'Elanı biz yerləşdiririk', ru: 'Мы размещаем объявление', en: 'We publish the listing' },
+      step3: { az: 'Makler alıcı ilə görüşür', ru: 'Маклер встречается с покупателем', en: 'Our agent meets the buyer' },
+      waSend: { az: 'WhatsApp ilə göndər', ru: 'Отправить в WhatsApp', en: 'Send on WhatsApp' },
+      cabinet: { az: 'Kabinet', ru: 'Кабинет', en: 'Dashboard' },
+      privacy: { az: 'Məxfilik siyasəti', ru: 'Политика конфиденциальности', en: 'Privacy policy' },
+      byNumber: { az: 'Elan nömrəsi', ru: 'Номер объявления', en: 'Listing number' },
+      sortBy: { az: 'Sırala:', ru: 'Сортировка:', en: 'Sort:' },
+      sortNew: { az: 'Ən yenilər', ru: 'Сначала новые', en: 'Newest' },
+      sortAsc: { az: 'Ucuzdan bahaya', ru: 'Сначала дешёвые', en: 'Price: low to high' },
+      sortDesc: { az: 'Bahadan ucuza', ru: 'Сначала дорогие', en: 'Price: high to low' },
+      about2: { az: 'UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik. Bir müraciət — və komandamız sizi ilk baxışdan razılaşmaya qədər müşayiət edir.', ru: 'UĞURGROUP.AZ — профессиональное агентство по купле-продаже недвижимости в Баку и на Абшероне. Одно обращение — и наша команда сопровождает вас от первого просмотра до сделки.', en: 'UĞURGROUP.AZ is a professional real estate sales agency in Baku and Absheron. One request, and our team guides you from the first viewing to the final agreement.' },
+      footer: { az: 'Daşınmaz əmlak agentliyi · Bakı', ru: 'Агентство недвижимости · Баку', en: 'Real estate agency · Baku' },
+      tabAll: { az: 'Əmlak', ru: 'Недвижимость', en: 'Listings' },
+      tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
+      tabChat: { az: 'Söhbət', ru: 'Чат', en: 'Chat' },
+      agency: { az: 'UĞURGROUP.AZ maklerləri', ru: 'Маклеры UĞURGROUP.AZ', en: 'UĞURGROUP.AZ agents' },
+      replyTime: { az: 'Onlayn · adətən bir neçə dəqiqəyə cavab veririk', ru: 'В сети · обычно отвечаем за несколько минут', en: 'Online · we usually reply within minutes' },
+      today: { az: 'Bu gün', ru: 'Сегодня', en: 'Today' },
+      typing: { az: 'Makler yazır…', ru: 'Маклер печатает…', en: 'Agent is typing…' },
+      placeholder: { az: 'Mesaj yazın…', ru: 'Напишите сообщение…', en: 'Write a message…' },
+      send: { az: 'Göndər', ru: 'Отправить', en: 'Send' },
+      attach: { az: 'Şəkil əlavə et', ru: 'Прикрепить фото', en: 'Attach photo' },
+      greet: { az: 'Salam! UĞURGROUP.AZ-a xoş gəlmisiniz. Hansı ev ilə maraqlanırsınız? Elan nömrəsini yazsanız, daha tez kömək edərik.', ru: 'Здравствуйте! Добро пожаловать в UĞURGROUP.AZ. Какой дом вас интересует? Напишите номер объявления — так мы поможем быстрее.', en: 'Hello! Welcome to UĞURGROUP.AZ. Which home are you interested in? Send us the listing number and we’ll help faster.' },
+      autoReply: { az: 'Təşəkkürlər! Mesajınızı aldıq, maklerimiz tezliklə cavab verəcək.', ru: 'Спасибо! Сообщение получено, маклер скоро ответит.', en: 'Thank you! We got your message — an agent will reply shortly.' },
+      q1: { az: 'Baxış təyin etmək istəyirəm', ru: 'Хочу записаться на просмотр', en: 'I’d like to book a viewing' },
+      q2: { az: 'Qiymət danışıla bilər?', ru: 'Цена обсуждается?', en: 'Is the price negotiable?' },
+      q3: { az: 'Evimi satmaq istəyirəm', ru: 'Хочу продать свой дом', en: 'I want to sell my home' },
+      noResults: { az: 'Uyğun elan tapılmadı. Filtrləri dəyişib yenidən yoxlayın.', ru: 'Подходящих объявлений не найдено. Измените фильтры.', en: 'No matching listings. Try changing the filters.' }
+    };
+    const t = {};
+    Object.keys(D).forEach((k) => { t[k] = L(D[k]); });
+
+    const open = st.open || null;
+    const fmt = (v) => { const d = String(v || '').replace(/\D/g, '').replace(/^0+/, ''); return d.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    const toggle = (k) => () => this.setState({ open: open === k ? null : k });
+    const btn = (isOpen) => 'width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; background: #FFFFFF; border: 1px solid ' + (isOpen ? '#14243A' : '#E5E3DE') + '; border-radius: 8px; font: inherit; cursor: pointer';
+    const optStyle = (sel) => 'display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: ' + (sel ? '#B4976A' : 'transparent') + '; color: #14243A; font: inherit; font-size: 15px; font-weight: ' + (sel ? '600' : '500') + '; text-align: left; cursor: pointer';
+
+    const DIST = {
+      binaqadi: { az: 'Binəqədi', ru: 'Бинагади', en: 'Binagadi' },
+      narimanov: { az: 'Nərimanov', ru: 'Нариманов', en: 'Narimanov' },
+      nasimi: { az: 'Nəsimi', ru: 'Насими', en: 'Nasimi' },
+      nizami: { az: 'Nizami', ru: 'Низами', en: 'Nizami' },
+      sabail: { az: 'Səbail', ru: 'Сабаил', en: 'Sabail' },
+      sabunchu: { az: 'Sabunçu', ru: 'Сабунчу', en: 'Sabunchu' },
+      surakhani: { az: 'Suraxanı', ru: 'Сураханы', en: 'Surakhani' },
+      xatai: { az: 'Xətai', ru: 'Хатаи', en: 'Khatai' },
+      xazar: { az: 'Xəzər', ru: 'Хазар', en: 'Khazar' },
+      yasamal: { az: 'Yasamal', ru: 'Ясамал', en: 'Yasamal' },
+      qaradag: { az: 'Qaradağ', ru: 'Гарадаг', en: 'Garadagh' },
+      pirallahi: { az: 'Pirallahı', ru: 'Пираллахи', en: 'Pirallahi' },
+      absheron: { az: 'Abşeron', ru: 'Абшерон', en: 'Absheron' },
+      mardakan: { az: 'Mərdəkan', ru: 'Мардакан', en: 'Mardakan' },
+      nardaran: { az: 'Nardaran', ru: 'Нардаран', en: 'Nardaran' },
+      novxani: { az: 'Novxanı', ru: 'Новханы', en: 'Novkhani' }
+    };
+    const distList = ['binaqadi', 'narimanov', 'nasimi', 'nizami', 'sabail', 'sabunchu', 'surakhani', 'xatai', 'xazar', 'yasamal', 'qaradag', 'pirallahi', 'absheron'];
+    const defs = [
+      { key: 'erazi', label: t.area, search: true, wrap: 'position: relative; flex: 1 1 300px',
+        opts: [t.all].concat(distList.map((d) => L(DIST[d]))) },
+      { key: 'tikili', label: t.tikili, search: false, wrap: 'position: relative; flex: 0 1 180px',
+        opts: [t.all, t.newB, t.oldB] },
+      { key: 'otaq', label: t.rooms, search: false, wrap: 'position: relative; flex: 0 1 180px',
+        opts: [t.any, '1', '2', '3', '4', '5+'] }
+    ];
+    const fields = defs.map((d) => {
+      const idx = st[d.key] || 0;
+      const isOpen = open === d.key;
+      return { label: d.label, search: d.search, wrap: d.wrap, value: d.opts[idx], isOpen,
+        toggle: toggle(d.key), btnStyle: btn(isOpen),
+        options: d.opts.map((o, i) => ({ label: o, selected: i === idx, style: optStyle(i === idx), pick: () => this.setState({ [d.key]: i, open: null, tab: 0, applied: Object.assign({}, st.applied || {}, { [d.key]: i }) }) })) };
+    }).slice(0, 1);
+    const chipStyle = (on) => 'height: 42px; padding: 0 18px; border-radius: 21px; border: 1px solid ' + (on ? '#14243A' : '#E5E3DE') + '; background: ' + (on ? '#14243A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#14243A') + '; font: inherit; font-size: 14px; font-weight: ' + (on ? '700' : '500') + '; cursor: pointer; transition: background .2s, color .2s, border-color .2s';
+    const mkChips = (key, opts) => opts.map((o, i) => ({ label: o, on: (st[key] || 0) === i, style: chipStyle((st[key] || 0) === i), pick: () => this.setState({ [key]: i }) }));
+    const tikiliChips = mkChips('tikili', [t.all, t.newB, t.oldB]);
+    const otaqChips = mkChips('otaq', [t.any, '1', '2', '3', '4', '5+']);
+
+    const min = st.min || '', max = st.max || '';
+    const upTo = (n) => (lang === 'az' ? n + '-dək' : lang === 'ru' ? 'до ' + n : 'up to ' + n);
+    const over = (n) => (lang === 'az' ? n + '-dan çox' : lang === 'ru' ? 'от ' + n : 'over ' + n);
+    const presetList = [[t.all, '', ''], [upTo('200.000'), '', '200.000'], [upTo('300.000'), '', '300.000'], [upTo('500.000'), '', '500.000'], [upTo('1.000.000'), '', '1.000.000'], [over('1.000.000'), '1.000.000', '']];
+    const priceChips = presetList.slice(1).map(([label, a, b]) => {
+      const on = (st.min || '') === a && (st.max || '') === b;
+      return { label, on, style: chipStyle(on), pick: () => this.setState(on ? { min: '', max: '' } : { min: a, max: b }) };
+    });
+    const presets = presetList.map(([label, a, b]) => {
+      const sel = a === min && b === max;
+      return { label, selected: sel, style: optStyle(sel), pick: () => this.setState({ min: a, max: b, open: null }) };
+    });
+    const priceOpen = open === 'qiymet';
+    const priceValue = !min && !max ? t.all : (min ? min : '0') + ' – ' + (max ? max : '∞');
+
+    const titleOf = (k, r, a) => {
+      if (k === 'house') return L({ az: 'Həyət evi · ' + r + ' otaq', ru: 'Частный дом · ' + r + ' комн.', en: 'House · ' + r + ' rooms' });
+      if (k === 'villa') return L({ az: 'Villa · ' + r + ' otaq', ru: 'Вилла · ' + r + ' комн.', en: 'Villa · ' + r + ' rooms' });
+      return L({ az: r + ' otaqlı · ' + a + ' m²', ru: r + '-комн. · ' + a + ' м²', en: r + '-room · ' + a + ' m²' });
+    };
+    const distOf = (d, isRayon) => L(DIST[d]) + (isRayon && distList.indexOf(d) !== -1 ? L({ az: ' r.', ru: ' р-н', en: '' }) : '');
+    const raw = [
+      [1018, '250.000 AZN', 'flat', 2, 85, 'new', 'xatai', false, false, 'skyland'],
+      [1020, '400.000 AZN', 'flat', 3, 120, 'new', 'xatai', false, false, 'skyland'],
+      [1023, '700.000 AZN', 'flat', 4, 200, 'new', 'xatai', true, false, 'skyland'],
+      [1025, '350.000 AZN', 'flat', 2, 95, 'new', 'nardaran', false, false, 'seabreeze'],
+      [1026, '1.200.000 AZN', 'villa', 5, 400, 'new', 'nardaran', true, false, 'seabreeze']
+    ];
+    const CX = { skyland: { name: 'Skyland MTK', logo: 'skyland.png' }, seabreeze: { name: 'Sea Breeze', logo: 'seabreeze.png' } };
+    const REGION = { mardakan: 'xazar', novxani: 'absheron', nardaran: 'sabunchu' };
+    const num = (s) => parseInt(String(s || '').replace(/\D/g, ''), 10) || 0;
+    let favs = {};
+    try { favs = JSON.parse(window.localStorage.getItem('ugur_favs') || '{}') || {}; } catch (e) { favs = st.favs || {}; }
+    let navView = null;
+    if (!st.view) { try { navView = window.localStorage.getItem('ugur_view'); } catch (e) {} }
+    const view = st.view || navView || 'all';
+    const all = raw.map(([id, price, kind, r, a, tik, dist, premium, sold, cx]) => {
+      const meta = { r, tik, cx: cx || '', region: REGION[dist] || dist, amount: num(price) };
+      const title = titleOf(kind, r, a);
+      const sub = kind === 'flat' ? (tik === 'new' ? t.newB : t.oldB) + ' · ' + distOf(dist, true) : distOf(dist, false);
+      const msg = L({ az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }) + id + ' — ' + title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + id;
+      return {
+        id, price, title, sub, premium: premium && !sold, sold: !!sold, notSold: !sold, isCx: !!cx, isSky: cx === 'skyland', isSea: cx === 'seabreeze', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '', meta, fav: !!favs[id],
+        favLabel: favs[id] ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et',
+        starFill: favs[id] ? '#C7AD7F' : 'none', starStroke: favs[id] ? '#C7AD7F' : '#14243A',
+        toggleFav: () => { const nf = Object.assign({}, favs); if (nf[id]) delete nf[id]; else nf[id] = true; try { window.localStorage.setItem('ugur_favs', JSON.stringify(nf)); } catch (e) {} this.setState({ favs: nf, favTick: Date.now() }); },
+        open: () => { try { window.localStorage.setItem('ugur_open', JSON.stringify({ id, price, kind, r, a, sold: !!sold, place: DIST[dist], cx: cx || '', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '' })); } catch (e) {} },
+        wa: '#', waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); }, waReal: WA + encodeURIComponent(msg)
+      };
+    });
+    const AREAS = [
+      ['binaqadi', ['2-ci Alatava', '28 May', '6-cı mikrorayon', '7-ci mikrorayon', '8-ci mikrorayon', '9-cu mikrorayon', 'Biləcəri', 'Binəqədi qəs.', 'Xocəsən', 'Xutor', 'M.Ə.Rəsulzadə', 'Sulutəpə']],
+      ['narimanov', ['Gənclik', 'Nərimanov', 'Böyükşor', 'Montin']],
+      ['nasimi', ['1-ci mikrorayon', '2-ci mikrorayon', '3-cü mikrorayon', '4-cü mikrorayon', '5-ci mikrorayon', 'Kubinka']],
+      ['nizami', ['8-ci kilometr', 'Keşlə']],
+      ['sabail', ['Badamdar', 'Bayıl', 'Bibiheybət', 'İçərişəhər']],
+      ['sabunchu', ['Bakıxanov', 'Balaxanı', 'Bilgəh', 'Kürdəxanı', 'Maştağa', 'Nardaran', 'Pirşağı', 'Ramana', 'Sabunçu qəs.', 'Zabrat']],
+      ['surakhani', ['Bülbülə', 'Hövsan', 'Qaraçuxur', 'Əmircan', 'Yeni Suraxanı', 'Zığ']],
+      ['xatai', ['Əhmədli', 'Həzi Aslanov', 'Köhnə Günəşli', 'Ağ şəhər']],
+      ['xazar', ['Binə', 'Buzovna', 'Mərdəkan', 'Şağan', 'Şüvəlan', 'Türkan', 'Qala', 'Zirə']],
+      ['yasamal', ['Yasamal', 'Yeni Yasamal']],
+      ['qaradag', ['Lökbatan', 'Sahil', 'Ələt', 'Səngəçal']],
+      ['pirallahi', ['Pirallahı']],
+      ['absheron', ['Masazır', 'Novxanı', 'Xırdalan', 'Mehdiabad', 'Saray', 'Pirəkəşkül']]
+    ];
+    const rSuffix = L({ az: ' r.', ru: ' р-н', en: '' });
+    const sel = st.sel || {};
+    const regionsOf = (sm) => AREAS.filter(([k, subs]) => sm[k] || subs.some((_, i) => sm[k + ':' + i])).map(([k]) => k);
+    const boxStyle = (on, part) => 'width: 24px; height: 24px; flex: 0 0 auto; box-sizing: border-box; border-radius: 7px; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (on || part ? '#14243A' : '#C9CDD3') + '; background: ' + (on ? '#14243A' : '#FFFFFF') + '; transition: background .18s, border-color .18s';
+    const CHECK = 'M5 12l5 5 9-10', DASH = 'M6 12h12';
+    const q = String(st.areaQ || '').trim().toLocaleLowerCase('az');
+    const areaGroups = AREAS.map(([k, subs]) => {
+      const name = L(DIST[k]) + rSuffix;
+      const nameHit = !q || name.toLocaleLowerCase('az').indexOf(q) !== -1;
+      const any = subs.some((_, i) => sel[k + ':' + i]);
+      const all = subs.every((_, i) => sel[k + ':' + i]);
+      const on = !!sel[k] || all;
+      const part = !on && any;
+      const toggleG = () => {
+        const n = Object.assign({}, sel);
+        if (on) { delete n[k]; subs.forEach((_, i) => delete n[k + ':' + i]); }
+        else { n[k] = true; subs.forEach((_, i) => { n[k + ':' + i] = true; }); }
+        this.setState({ sel: n });
+      };
+      const items = subs.map((sn, i) => ({ sn, i })).filter(({ sn }) => nameHit || sn.toLocaleLowerCase('az').indexOf(q) !== -1);
+      return { show: nameHit || items.length > 0, name, toggle: toggleG, box: boxStyle(on, part), mark: on ? '#C7AD7F' : '#14243A', path: on ? CHECK : (part ? DASH : ''),
+        subs: items.map(({ sn, i }) => {
+          const so = !!sel[k + ':' + i];
+          return { name: sn, box: boxStyle(so, false), path: so ? CHECK : '', toggle: () => {
+            const n = Object.assign({}, sel);
+            if (so) { delete n[k + ':' + i]; delete n[k]; } else { n[k + ':' + i] = true; if (subs.every((_, j) => j === i || n[k + ':' + j])) n[k] = true; }
+            this.setState({ sel: n });
+          } };
+        }) };
+    }).filter((g) => g.show);
+    const ap = st.applied || {};
+    const chip = st.tab || 0;
+    const pass = (l) => {
+      const x = l.meta;
+      if (chip === 1 && x.r > 2) return false;
+      if (chip === 2 && x.r !== 3) return false;
+      if (chip === 3 && x.r < 4) return false;
+      if (ap.regions && ap.regions.length && ap.regions.indexOf(x.region) === -1) return false;
+      if (ap.cx && x.cx !== ap.cx) return false;
+      if (ap.tikili === 1 && x.tik !== 'new') return false;
+      if (ap.tikili === 2 && x.tik !== 'old') return false;
+      if (ap.otaq && ap.otaq <= 4 && x.r !== ap.otaq) return false;
+      if (ap.otaq === 5 && x.r < 5) return false;
+      if (ap.min && x.amount < num(ap.min)) return false;
+      if (ap.max && x.amount > num(ap.max)) return false;
+      return true;
+    };
+    const idQ = String(st.idQuery || '').replace(/\D/g, '');
+    const sortKey = st.sort || 'new';
+    const byId = (l) => !idQ || String(l.id).indexOf(idQ) !== -1;
+    let listings = view === 'fav' ? all.filter((l) => l.fav) : all.filter((l) => (idQ ? byId(l) : pass(l)));
+    const amt = (l) => l.meta.amount;
+    listings = listings.slice().sort((a, b) => (sortKey === 'asc' ? amt(a) - amt(b) : sortKey === 'desc' ? amt(b) - amt(a) : b.id - a.id)).sort((a, b) => (b.premium ? 1 : 0) - (a.premium ? 1 : 0)).sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
+    const sortBtn = (on) => 'height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid ' + (on ? '#C7AD7F' : '#2C4566') + '; background: ' + (on ? '#C7AD7F' : 'transparent') + '; color: ' + (on ? '#14243A' : '#FFFFFF') + '; font: inherit; font-size: 13px; font-weight: ' + (on ? '700' : '500') + '; cursor: pointer';
+    const sorts = [['new', t.sortNew], ['asc', t.sortAsc], ['desc', t.sortDesc]].map(([k, label]) => ({ label, on: sortKey === k, style: sortBtn(sortKey === k), pick: () => this.setState({ sort: k }) }));
+    const favCount = all.filter((l) => l.fav).length;
+    const n = listings.length;
+    const countText = L({ az: n + ' elan', ru: 'Объявлений: ' + n, en: n + (n === 1 ? ' listing' : ' listings') });
+    const tabStyle = (on) => 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; font-weight: 600; color: ' + (on ? '#14243A' : '#6E747D');
+
+    const cur = st.tab || 0;
+    const on = 'height: 38px; padding: 0 16px; border-radius: 19px; border: 1px solid #14243A; background: #14243A; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer';
+    const off = 'height: 38px; padding: 0 16px; border-radius: 19px; border: 1px solid #E5E3DE; background: #FFFFFF; color: #292D32; font: inherit; font-size: 14px; cursor: pointer';
+    const chipLabels = [t.all, L({ az: '1–2 otaq', ru: '1–2 комн.', en: '1–2 rooms' }), L({ az: '3 otaq', ru: '3 комн.', en: '3 rooms' }), L({ az: '4+ otaq', ru: '4+ комн.', en: '4+ rooms' })];
+    const tabs = chipLabels.map((label, i) => ({ label, style: i === cur ? on : off, pick: () => this.setState({ tab: i, otaq: 0, applied: Object.assign({}, st.applied || {}, { otaq: 0 }) }) }));
+
+    const msgs = st.msgs || [{ from: 'agent', key: 'greet', time: '10:02' }];
+    const now = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const sendText = (text) => {
+      const txt = String(text || '').trim(); if (!txt) return;
+      const next = msgs.concat([{ from: 'me', text: txt, time: now() }]);
+      this.setState({ msgs: next, draft: '', typing: true });
+      clearTimeout(this._replyTimer);
+      this._replyTimer = setTimeout(() => {
+        const cur = (this.state && this.state.msgs) || next;
+        this.setState({ msgs: cur.concat([{ from: 'agent', key: 'autoReply', time: now() }]), typing: false });
+      }, 1200);
+    };
+    const messages = msgs.map((m) => {
+      const me = m.from === 'me';
+      return { text: m.key ? t[m.key] : m.text, time: m.time,
+        wrap: 'display: flex; justify-content: ' + (me ? 'flex-end' : 'flex-start'),
+        bubble: 'max-width: 78%; padding: 9px 12px 7px; font-size: 15px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; ' + (me ? 'background: #14243A; color: #FFFFFF; border-radius: 16px 16px 4px 16px' : 'background: #FFFFFF; color: #292D32; border: 1px solid #E5E3DE; border-radius: 16px 16px 16px 4px'),
+        timeStyle: 'align-self: flex-end; font-size: 10px; color: ' + (me ? '#A7ADB6' : '#8A9099') };
+    });
+    const quick = [t.q1, t.q2, t.q3].map((label) => ({ label, send: () => sendText(label) }));
+    const isChat = view === 'chat';
+    const go = (v, extra) => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} this.setState(Object.assign({ view: v }, extra || {})); };
+    const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
+      const isOn = lang === code;
+      return { label, on: isOn, pick: () => { try { window.localStorage.setItem('ugur_lang', code); } catch (e) {} this.setState({ lang: code, open: null }); },
+        style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (isOn ? '#203752' : 'transparent') + '; color: ' + (isOn ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
+    });
+
+    const ownerMsg = L({
+      az: 'Salam! Evimi UĞURGROUP.AZ vasitəsilə satmaq istəyirəm.\nÜnvan:\nOtaq sayı:\nSahə (m²):\nQiymət:\nŞəkil və videoları göndərirəm.',
+      ru: 'Здравствуйте! Хочу продать дом через UĞURGROUP.AZ.\nАдрес:\nКомнат:\nПлощадь (м²):\nЦена:\nОтправляю фото и видео.',
+      en: 'Hello! I would like to sell my home through UĞURGROUP.AZ.\nAddress:\nRooms:\nArea (m²):\nPrice:\nSending photos and videos.'
+    });
+    const generalMsg = L({ az: 'Salam! UĞURGROUP.AZ saytından yazıram.', ru: 'Здравствуйте! Пишу с сайта UĞURGROUP.AZ.', en: 'Hello! I am writing from the UĞURGROUP.AZ website.' });
+
+    return {
+      t, fields, presets, min, max, tabs, listings, favCount, langs, countText, sorts,
+      idQuery: st.idQuery || '',
+      setIdQuery: (e) => this.setState({ idQuery: String(e.target.value).replace(/\D/g, '').slice(0, 6) }),
+      isAll: view === 'all', isChat, notChat: !isChat, messages, quick, typing: !!st.typing,
+      unread: isChat || st.seenChat ? 0 : 1,
+      draft: st.draft || '',
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      enterSend: (e) => { if (e.key === 'Enter') { e.preventDefault(); sendText(st.draft); } },
+      send: () => sendText(st.draft),
+      showChat: (e) => { if (e && e.preventDefault) e.preventDefault(); go('chat', { seenChat: true, open: null }); try { window.scrollTo(0, 0); } catch (x) {} },
+      tabChat: tabStyle(isChat), iconChat: isChat ? '#14243A' : '#6E747D',
+      empty: n === 0,
+      emptyText: view === 'fav' ? t.empty : t.noResults,
+      applySearch: () => this.setState({ open: null, tab: 0, applied: { erazi: st.erazi || 0, tikili: st.tikili || 0, otaq: st.otaq || 0, min, max } }),
+      heading: view === 'fav' ? t.saved : t.forSale,
+      price: { isOpen: priceOpen, value: priceValue, toggle: toggle('qiymet'), btnStyle: btn(priceOpen) },
+      setMin: (e) => this.setState({ min: fmt(e.target.value) }),
+      setMax: (e) => this.setState({ max: fmt(e.target.value) }),
+      closeAll: () => this.setState({ open: null }),
+      isFav: view === 'fav',
+      showSkyland: () => this.setState({ tab: 0, applied: Object.assign({}, st.applied || {}, { cx: 'skyland' }) }),
+      showSea: () => this.setState({ tab: 0, applied: Object.assign({}, st.applied || {}, { cx: 'seabreeze' }) }),
+      cxOn: !!(st.applied || {}).cx, cxSky: (st.applied || {}).cx === 'skyland', cxSea: (st.applied || {}).cx === 'seabreeze',
+      cxName: (st.applied || {}).cx ? CX[(st.applied || {}).cx].name : '',
+      cxLogo: (st.applied || {}).cx ? CX[(st.applied || {}).cx].logo : '',
+      clearCx: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ applied: Object.assign({}, st.applied || {}, { cx: '' }) }); },
+      priceChips, tikiliChips, otaqChips,
+      filterOpen: open === 'filter',
+      areaOpen: open === 'area', areaGroups, areaEmpty: areaGroups.length === 0, areaQ: st.areaQ || '',
+      setAreaQ: (e) => this.setState({ areaQ: e.target.value }),
+      openArea: () => this.setState({ open: 'area', closing: false }),
+      resetArea: () => this.setState({ sel: {}, areaQ: '' }),
+      areaValue: (() => {
+        const ar = regionsOf((st.applied || {}).sel || {});
+        if (!ar.length) return t.all;
+        if (ar.length === 1) return L(DIST[ar[0]]);
+        return ar.length + ' ' + t.selectedN;
+      })(),
+      sheetStyle: 'position: fixed; inset: 0; z-index: 95; background: #FFFFFF; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; animation: ' + (st.closing ? 'ugOut .26s ease-in forwards' : 'ugIn .36s cubic-bezier(.2,.8,.2,1)'),
+      closeSheet: () => { this.setState({ closing: true }); setTimeout(() => this.setState({ open: null, closing: false }), 250); },
+      showLabel: (() => {
+        const draft = { regions: regionsOf(sel), tikili: st.tikili || 0, otaq: st.otaq || 0, min: st.min || '', max: st.max || '' };
+        const save = ap; const n0 = all.filter((l) => {
+          const x = l.meta;
+          if (draft.regions.length && draft.regions.indexOf(x.region) === -1) return false;
+          if (draft.tikili === 1 && x.tik !== 'new') return false;
+          if (draft.tikili === 2 && x.tik !== 'old') return false;
+          if (draft.otaq && draft.otaq <= 4 && x.r !== draft.otaq) return false;
+          if (draft.otaq === 5 && x.r < 5) return false;
+          if (draft.min && x.amount < num(draft.min)) return false;
+          if (draft.max && x.amount > num(draft.max)) return false;
+          return true;
+        }).length;
+        return L({ az: n0 + ' elanı göstər', ru: 'Показать ' + n0, en: 'Show ' + n0 + ' listings' });
+      })(),
+      openFilter: () => this.setState({ open: 'filter', closing: false }),
+      closeFilter: () => this.setState({ open: null }),
+      filterCount: ((st.applied || {}).tikili ? 1 : 0) + ((st.applied || {}).otaq ? 1 : 0) + (((st.applied || {}).min || (st.applied || {}).max) ? 1 : 0),
+      resetFilters: () => this.setState({ tikili: 0, otaq: 0, min: '', max: '' }),
+      showResults: () => { this.setState({ closing: true, tab: 0, applied: { sel: Object.assign({}, sel), regions: regionsOf(sel), tikili: st.tikili || 0, otaq: st.otaq || 0, min: st.min || '', max: st.max || '' } }); setTimeout(() => this.setState({ open: null, closing: false }), 250); },
+      showAll: () => go('all'),
+      showFav: () => go('fav', { open: null }),
+      tabAll: tabStyle(view === 'all'), tabFav: tabStyle(view === 'fav'),
+      iconAll: view === 'all' ? '#14243A' : '#6E747D', iconFav: view === 'fav' ? '#14243A' : '#6E747D',
+      waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      generalLink: '#', // WhatsApp temporarily off: WA + encodeURIComponent(generalMsg)
+      ownerLink: '#' // WhatsApp temporarily off: WA + encodeURIComponent(ownerMsg)
+    };
+  }
+}
+
+DC.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
 </body>
 </html>

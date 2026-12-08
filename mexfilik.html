@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Məxfilik siyasəti — UĞURGROUP.AZ</title>
+<meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
+<meta name="theme-color" content="#14243A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* --- smooth UI --- */
+@keyframes ugPage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ugDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ugFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ugFade{from{opacity:0}to{opacity:1}}
+x-dc>div{animation:ugPage .5s cubic-bezier(.2,.8,.2,1) backwards}
+a,button,input,label,span[style*="border-radius"]{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .18s ease,opacity .22s ease}
+a:active,button:active{transform:scale(.97)}
+[role=listbox]{animation:ugDrop .22s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
+[role=dialog]{animation:ugFade .25s ease backwards}
+article,section{animation:ugFadeUp .45s cubic-bezier(.2,.8,.2,1) backwards}
+article{transition:transform .28s ease,box-shadow .28s ease}
+@media (hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,25,41,.10)}}
+input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+body{margin:0;background:#F5F4F0}
+@media (max-width: 760px){.hdr-nav{order:3;width:100%}}
+a{color:#14243A}a:hover{color:#203752}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%">
+
+<header style="background: #14243A; border-bottom: 1px solid #203752">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg>
+<span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF">UĞURGROUP.AZ</span>
+</a>
+<nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #C7AD7F; text-decoration: none">{{t.buy}}</a>
+<a href="index.html" style="color: #C7AD7F; text-decoration: none">{{t.sell}}</a>
+<a href="haqqimizda.html" style="color: #D8DCE3; text-decoration: none">{{t.about}}</a>
+</nav>
+<div role="group" aria-label="Dil" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2C4566; border-radius: 8px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.style}}">{{g.label}}</button></sc-for>
+</div>
+</div>
+</header>
+
+<main style="max-width: 820px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="index.html" aria-label="{{t.back}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E5E3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<h1 style="margin: 0; font-size: clamp(22px, 6vw, 32px); line-height: 1.2; overflow-wrap: anywhere; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.title}}</h1>
+<span style="font-size: 14px; color: #6E747D">{{t.updated}}</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.7">{{t.intro}}</p>
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="7">
+<section style="background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #14243A">{{sec.h}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #292D32; white-space: pre-line">{{sec.p}}</p>
+</section>
+</sc-for>
+</main>
+
+<footer style="background: #0D1929; color: #A7ADB6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<span style="font-family: Poppins, Inter, sans-serif; color: #FFFFFF; font-size: 19px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 6px">UĞURGROUP.AZ</span>
+<span>{{t.footer}}</span>
+<span>+994 99 *** 90 90</span>
+</div>
+</footer>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    let saved = null;
+    try { saved = window.localStorage.getItem('ugur_lang'); } catch (e) {}
+    const lang = st.lang || saved || 'az';
+    const D = {
+      buy: { az: 'Alış', ru: 'Купить', en: 'Buy' },
+      sell: { az: 'Evini sat', ru: 'Продать', en: 'Sell' },
+      about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
+      back: { az: 'Ana səhifəyə qayıt', ru: 'На главную', en: 'Back to home' },
+      title: { az: 'Məxfilik siyasəti', ru: 'Политика конфиденциальности', en: 'Privacy policy' },
+      updated: { az: 'Son yenilənmə: 8 dekabr 2026', ru: 'Последнее обновление: 8 декабря 2026', en: 'Last updated: 8 December 2026' },
+      intro: { az: 'Bu səhifə UĞURGROUP.AZ saytından istifadə edərkən hansı məlumatları topladığımızı və onlardan necə istifadə etdiyimizi izah edir.',
+               ru: 'На этой странице объясняется, какие данные мы получаем, когда вы пользуетесь сайтом UĞURGROUP.AZ, и как мы их используем.',
+               en: 'This page explains what information we receive when you use the UĞURGROUP.AZ website, and how we use it.' },
+      footer: { az: 'Daşınmaz əmlak agentliyi · Bakı', ru: 'Агентство недвижимости · Баку', en: 'Real estate agency · Baku' }
+    };
+    const t = {};
+    Object.keys(D).forEach((k) => { t[k] = D[k][lang]; });
+    const S = [
+      { h: { az: '1. Biz kimik', ru: '1. Кто мы', en: '1. Who we are' },
+        p: { az: 'UĞURGROUP.AZ — Bakıda fəaliyyət göstərən daşınmaz əmlak agentliyidir. Əlaqə: WhatsApp +994 99 *** 90 90, ugurgroup@gmail.com.',
+             ru: 'UĞURGROUP.AZ — агентство недвижимости в Баку. Контакты: WhatsApp +994 99 *** 90 90, ugurgroup@gmail.com.',
+             en: 'UĞURGROUP.AZ is a real estate agency in Baku. Contact: WhatsApp +994 99 *** 90 90, ugurgroup@gmail.com.' } },
+      { h: { az: '2. Hansı məlumatları alırıq', ru: '2. Какие данные мы получаем', en: '2. What information we receive' },
+        p: { az: '• Saytda qeydiyyat tələb olunmur.\n• WhatsApp ilə yazdıqda adınızı, nömrənizi və göndərdiyiniz mesajı görürük.\n• Evini satmaq istəyən sahiblər bizə evin ünvanını, qiymətini, şəkil və videolarını göndərir.\n• Seçilmiş elanlar və dil seçimi yalnız sizin cihazınızda saxlanılır, bizə ötürülmür.\n• Saytı yaxşılaşdırmaq üçün anonim statistika toplayırıq: elanlara baxış sayı və WhatsApp düyməsinə klik sayı.',
+             ru: '• Регистрация на сайте не нужна.\n• Когда вы пишете нам в WhatsApp, мы видим ваше имя, номер и ваше сообщение.\n• Владельцы, которые продают дом, присылают нам адрес, цену, фото и видео.\n• Избранное и выбранный язык хранятся только на вашем устройстве и нам не передаются.\n• Чтобы улучшать сайт, мы собираем анонимную статистику: сколько раз открыли объявление и нажали кнопку WhatsApp.',
+             en: '• No registration is needed to use the site.\n• When you message us on WhatsApp, we see your name, number and your message.\n• Owners selling a home send us its address, price, photos and videos.\n• Saved listings and your language choice stay on your device and are not sent to us.\n• To improve the site we collect anonymous statistics: listing views and WhatsApp button clicks.' } },
+      { h: { az: '3. Məlumatlardan necə istifadə edirik', ru: '3. Как мы используем данные', en: '3. How we use it' },
+        p: { az: 'Suallarınıza cavab vermək, baxış təşkil etmək, elanları hazırlamaq və dərc etmək üçün. Ev sahiblərinin əlaqə məlumatlarını saytda göstərmirik — bütün əlaqə UĞURGROUP.AZ vasitəsilə aparılır.',
+             ru: 'Чтобы отвечать на ваши вопросы, организовывать просмотры, готовить и публиковать объявления. Контакты владельцев на сайте не показываются: вся связь идёт через UĞURGROUP.AZ.',
+             en: 'To answer your questions, arrange viewings, and prepare and publish listings. We never show owners’ contact details on the site: all contact goes through UĞURGROUP.AZ.' } },
+      { h: { az: '4. Kimlə paylaşırıq', ru: '4. С кем мы делимся данными', en: '4. Who we share it with' },
+        p: { az: 'Məlumatlarınızı satmırıq. Onları yalnız sizin müraciətiniz üzrə işləyən maklerimizlə paylaşırıq. WhatsApp xidmətini Meta şirkəti öz məxfilik siyasətinə uyğun idarə edir.',
+             ru: 'Мы не продаём ваши данные. Их видят только наши маклеры, которые работают по вашему запросу. Сервисом WhatsApp управляет компания Meta по своей политике конфиденциальности.',
+             en: 'We do not sell your information. Only our agents working on your request can see it. WhatsApp is run by Meta under its own privacy policy.' } },
+      { h: { az: '5. Nə qədər saxlayırıq', ru: '5. Как долго мы храним данные', en: '5. How long we keep it' },
+        p: { az: 'Yazışmaları sövdələşmə üçün lazım olduğu müddətdə saxlayırıq. İstəyinizlə onları silirik.',
+             ru: 'Переписку мы храним, пока она нужна для сделки, и удаляем по вашей просьбе.',
+             en: 'We keep conversations as long as they are needed for the deal and delete them on request.' } },
+      { h: { az: '6. Sizin hüquqlarınız', ru: '6. Ваши права', en: '6. Your rights' },
+        p: { az: 'Haqqınızda hansı məlumatların saxlandığını soruşa, onları düzəltməyi və ya silməyi xahiş edə bilərsiniz. Bunun üçün WhatsApp və ya e-poçt ilə yazın.',
+             ru: 'Вы можете узнать, какие данные о вас у нас есть, попросить их исправить или удалить. Для этого напишите нам в WhatsApp или на почту.',
+             en: 'You can ask what information we hold about you and ask us to correct or delete it. Message us on WhatsApp or by email.' } },
+      { h: { az: '7. Dəyişikliklər', ru: '7. Изменения', en: '7. Changes' },
+        p: { az: 'Bu siyasət yenilənə bilər. Son yenilənmə tarixi səhifənin yuxarısında göstərilir.',
+             ru: 'Эта политика может обновляться. Дата последнего обновления указана вверху страницы.',
+             en: 'This policy may change. The date of the last update is shown at the top of this page.' } }
+    ];
+    const sections = S.map((x) => ({ h: x.h[lang], p: x.p[lang] }));
+    const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
+      const on = lang === code;
+      return { label, on, pick: () => { try { window.localStorage.setItem('ugur_lang', code); } catch (e) {} this.setState({ lang: code }); },
+        style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (on ? '#203752' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
+    });
+    return { t, sections, langs };
+  }
+}
+
+DC.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>
