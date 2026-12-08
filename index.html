@@ -421,6 +421,11 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 28px; height: 28px; position: relative; z-index: 1; background-clip: padding-box; border-radius: 50%; background: #EEF0F3; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">4</span>{{t.step3}}</span>
 </div>
 <p style="margin: 6px 0 0; padding: 4px 0 4px 16px; border-left: 2px solid #C7AD7F; font-size: 14px; line-height: 1.7; color: #6E747D"><span style="font-weight: 600; color: #14243A">{{t.feeTitle}}</span> {{t.feeNote}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: linear-gradient(135deg, #14243A 0%, #1F3A5F 100%)">
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #14243A; background: #C7AD7F; padding: 4px 8px; border-radius: 4px">PREMIUM</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{t.premTitle}}</span></span>
+<span style="font-size: 13.5px; line-height: 1.55; color: #C9D0DA">{{t.premText}}</span>
+<span style="display: flex; gap: 10px"><span style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E3DE"><span style="font-size: 20px; font-weight: 700; color: #14243A">5 AZN</span><span style="font-size: 13px; color: #6E747D">{{t.prem7}}</span></span><span style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E3DE"><span style="font-size: 20px; font-weight: 700; color: #14243A">10 AZN</span><span style="font-size: 13px; color: #6E747D">{{t.prem30}}</span></span></span>
+</div>
 </div>
 <a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; height: 56px; border-radius: 14px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
@@ -591,6 +596,11 @@ class Component extends DCLogic {
       apply: { az: 'Tətbiq et', ru: 'Применить', en: 'Apply' },
       complexes: { az: 'Yaşayış kompleksləri', ru: 'Жилые комплексы', en: 'Residential complexes' },
       more: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
+      premTitle: { az: 'Elanınızı önə çıxarın', ru: 'Выделите ваше объявление', en: 'Boost your listing' },
+      premText: { az: 'Premium elan siyahının ən yuxarısında, qızılı nişanla göstərilir — daha çox baxış, daha sürətli satış.', ru: 'Премиум-объявление показывается в самом верху списка с золотым значком — больше просмотров, быстрее продажа.', en: 'A Premium listing appears at the very top with a gold badge — more views, a faster sale.' },
+      prem7: { az: '7 gün', ru: '7 дней', en: '7 days' },
+      prem30: { az: '30 gün', ru: '30 дней', en: '30 days' },
+
       devCta: { az: 'Əməkdaşlıq — inşaat şirkətləri', ru: 'Сотрудничество — строительные компании', en: 'Partnership — developers' },
       devSheet: { az: 'Əməkdaşlıq', ru: 'Сотрудничество', en: 'Partnership' },
       devKicker: { az: 'İnşaat şirkətləri üçün', ru: 'Строительным компаниям', en: 'For developers' },
