@@ -10,8 +10,8 @@
     try { seen = !!sessionStorage.getItem('ug_splash'); sessionStorage.setItem('ug_splash', '1'); } catch (e) {}
     if (seen || reduce) { sp.parentNode.removeChild(sp); }
     else {
-      setTimeout(function () { sp.classList.add('out'); }, 1900);
-      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 2550);
+      setTimeout(function () { sp.classList.add('out'); }, 1550);
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 2150);
     }
   }
 
