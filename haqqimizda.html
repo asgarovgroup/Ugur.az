@@ -116,6 +116,18 @@ a{color:#14243A}a:hover{color:#203752}
 
 <main style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 56px">
 
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 600; color: #14243A; letter-spacing: -0.3px; border-left: 4px solid #C7AD7F; padding-left: 12px; line-height: 1.15">{{t.aboutTitle}}</h2>
+<div style="background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A3F46">{{t.co1}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A3F46">{{t.co2}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A3F46">{{t.co3}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A3F46">{{t.co4}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A3F46">{{t.co5}}</p>
+<p style="margin: 4px 0 0; padding-top: 16px; border-top: 1px solid #EFEDE8; font-size: 16px; line-height: 1.7; font-weight: 600; color: #14243A">{{t.co6}}</p>
+</div>
+</section>
+
 <section style="display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.howTitle}}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
@@ -202,6 +214,13 @@ class Component extends DCLogic {
       sell: { az: 'Evini sat', ru: 'Продать', en: 'Sell' },
       about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
       back: { az: 'Ana səhifəyə qayıt', ru: 'На главную', en: 'Back to home' },
+      aboutTitle: { az: 'Şirkət haqqında', ru: 'О компании', en: 'About the company' },
+      co1: { az: 'UĞURGROUP.AZ — Bakıda fəaliyyət göstərən daşınmaz əmlak agentliyidir. Biz yalnız alqı-satqı ilə məşğul oluruq və bütün diqqətimizi bir məqsədə yönəldirik: satıcıya evini sürətli, təhlükəsiz və ən yaxşı qiymətə satmağa, alıcıya isə həqiqətən uyğun ev tapmağa kömək etmək.', ru: 'UĞURGROUP.AZ — агентство недвижимости в Баку. Мы занимаемся только куплей-продажей и сосредоточены на одной цели: помочь продавцу продать дом быстро, безопасно и по лучшей цене, а покупателю — найти действительно подходящий дом.', en: 'UĞURGROUP.AZ is a real estate agency in Baku. We focus solely on buying and selling, with one goal: to help sellers sell quickly, safely and at the best price, and to help buyers find a home that truly fits them.' },
+      co2: { az: 'Saytımızdakı hər elanı komandamız özü hazırlayır: mənzil yerində görülür, foto və video çəkilir, bütün məlumatlar diqqətlə yoxlanılır. Buna görə alıcılar saytda gördüklərinə etibar edə bilər.', ru: 'Каждое объявление на сайте готовит наша команда: квартиру смотрим на месте, снимаем фото и видео, внимательно проверяем всю информацию. Поэтому покупатели могут доверять тому, что видят на сайте.', en: 'Every listing on our site is prepared by our team: we visit the property, shoot photos and video and carefully check every detail — so buyers can trust what they see.' },
+      co3: { az: 'Hər müştəriyə şəxsi makler təyin olunur. Makler baxışları təşkil edir, danışıqları aparır və sövdələşməni sənədləşməyə qədər müşayiət edir. Bütün suallar üçün tək əlaqə nöqtəsi — heç bir vasitəçi zənciri, heç bir qarışıqlıq.', ru: 'Каждому клиенту назначается личный маклер. Он организует показы, ведёт переговоры и сопровождает сделку до оформления документов. Один контакт по всем вопросам — без цепочки посредников и путаницы.', en: 'Every client gets a personal agent who arranges viewings, handles negotiations and guides the deal through to the paperwork. One point of contact for everything — no chain of middlemen, no confusion.' },
+      co4: { az: 'Şərtlərimiz açıq və şəffafdır: xidmət haqqı satış qiymətinin 2%-dir və yalnız əmlak satıldıqdan sonra ödənilir. Gizli ödənişlər və ilkin xərclər yoxdur.', ru: 'Наши условия открыты и прозрачны: комиссия — 2% от цены продажи, и оплачивается она только после продажи. Никаких скрытых платежей и расходов заранее.', en: 'Our terms are open and transparent: the fee is 2% of the sale price and is paid only after the property is sold. No hidden charges, no upfront costs.' },
+      co5: { az: 'Biz həmçinin Bakının yeni yaşayış kompleksləri ilə əməkdaşlıq edirik: tikinti şirkətlərinin mənzillərini alıcılara birbaşa təqdim edir, ipoteka və hissə-hissə ödəniş imkanlarını hesablamağa kömək edirik.', ru: 'Мы также сотрудничаем с новыми жилыми комплексами Баку: напрямую представляем покупателям квартиры застройщиков и помогаем рассчитать ипотеку и рассрочку.', en: 'We also partner with new residential complexes in Baku, presenting developers’ apartments directly to buyers and helping them work out mortgage and installment options.' },
+      co6: { az: 'Məqsədimiz — Bakıda ev alqı-satqısında ən etibarlı tərəfdaş olmaq. UĞURGROUP.AZ — sizin əmlak tərəfdaşınız.', ru: 'Наша цель — стать самым надёжным партнёром в купле-продаже жилья в Баку. UĞURGROUP.AZ — ваш партнёр в недвижимости.', en: 'Our goal is to be the most trusted partner for buying and selling homes in Baku. UĞURGROUP.AZ — your real estate partner.' },
       h1: { az: '— Bakıda etibarlı daşınmaz əmlak agentliyi', ru: '— надёжное агентство недвижимости в Баку', en: '— a trusted real estate agency in Baku' },
       lead: { az: 'Biz ev almaq və satmaq istəyənlər üçün prosesi sadə, təhlükəsiz və şəffaf edirik. Hər elanı özümüz yoxlayır, hər müştəri ilə şəxsən işləyirik.',
               ru: 'Мы делаем покупку и продажу жилья простой, безопасной и прозрачной. Каждое объявление проверяем сами и с каждым клиентом работаем лично.',
