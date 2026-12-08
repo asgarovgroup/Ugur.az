@@ -240,7 +240,7 @@ class Component extends DCLogic {
       { name: pick({ az: 'Ayxan Əsgərov', ru: 'Айхан Асгаров', en: 'Aykhan Asgarov' }), role },
       { name: pick({ az: 'Yusif Qəribov', ru: 'Юсиф Гарибов', en: 'Yusif Garibov' }), role }
     ];
-    const LANG_META = { az: ['flag-az.svg', 'Azərbaycan'], ru: ['flag-ru.svg', 'Русский'], en: ['flag-gb.svg', 'English'] };
+    const LANG_META = { az: ['flag-az.svg?v=2', 'Azərbaycan'], ru: ['flag-ru.svg', 'Русский'], en: ['flag-gb.svg', 'English'] };
     const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
       const on = lang === code;
       return { label, on, flag: LANG_META[code][0], name: LANG_META[code][1], pick: () => { try { window.localStorage.setItem('ugurgroup_lang', code); } catch (e) {} this.setState({ lang: code, langOpen: false }); },
