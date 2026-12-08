@@ -58,6 +58,7 @@ input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 body{margin:0;background:#F5F4F0}
 @media (max-width: 760px){.hdr-nav{order:3;width:100%}}
 a{color:#14243A}a:hover{color:#203752}
+@keyframes ugLangIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 </style>
 
 </head>
@@ -70,18 +71,22 @@ a{color:#14243A}a:hover{color:#203752}
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%; padding-bottom: 0">
 
-<header style="background: #14243A; border-bottom: 1px solid #203752">
-<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<header style="position: relative; z-index: 50; background: #14243A; border-bottom: 1px solid #203752">
+<div style="max-width: 1200px; margin: 0 auto; position: relative; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
 <svg width="35" height="40" viewBox="510 400 580 670" aria-hidden="true"><path d="M675 613 H925" stroke="#C7AD7F" stroke-width="18"></path><path d="M562 691 V1047 H1038 V691" fill="none" stroke="#C7AD7F" stroke-width="22"></path><polygon points="522,691 800,413 1078,691 997,691 800,494 603,691" fill="#F5F4F0"></polygon><polygon points="603,691 684,691 800,808 916,691 997,691 840,848 840,1014 760,1014 760,848" fill="#F5F4F0"></polygon></svg>
 <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: Poppins, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #FFFFFF; line-height: 1.1">UĞURGROUP.AZ</span><span style="font-family: Inter, system-ui, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: #C7AD7F; line-height: 1">{{t.agencySub}}</span></span>
 </a>
+<div class="lang-sw" style="position: absolute; top: 12px; right: 20px; z-index: 2">
+<button type="button" onClick="{{langToggle}}" aria-label="Dil / Язык / Language" aria-haspopup="menu" style="height: 34px; padding: 0 9px 0 6px; display: flex; align-items: center; gap: 6px; border: 1px solid #2C4566; border-radius: 17px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent"><img src="{{langCur.flag}}" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18)"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="{{langChev}}"><path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="#C7AD7F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div onClick="{{langClose}}" style="position: fixed; inset: 0; z-index: 9994; background: transparent"></div><div role="menu" style="position: absolute; top: 42px; right: 0; z-index: 9995; min-width: 176px; padding: 6px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28); animation: ugLangIn .22s cubic-bezier(.16,1,.3,1); transform-origin: top right">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="3"><button type="button" role="menuitemradio" onClick="{{g.pick}}" style="{{g.style}}"><img src="{{g.flag}}" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%; display: block; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(13, 25, 41, 0.1)"><span style="flex: 1; text-align: left">{{g.name}}</span><span style="{{g.mark}}">✓</span></button></sc-for>
+</div></sc-if>
+</div>
 <nav class="hdr-nav" aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px; font-weight: 500">
 <a href="#" aria-current="page" style="color: #FFFFFF; text-decoration: none; font-weight: 600; border-bottom: 2px solid #C7AD7F; padding-bottom: 4px">{{t.about}}</a>
 </nav>
-<div role="group" aria-label="Dil" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2C4566; border-radius: 8px">
-<sc-for list="{{langs}}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.style}}">{{g.label}}</button></sc-for>
-</div>
+
 </div>
 </header>
 <div style="position: sticky; top: calc(-44px + env(safe-area-inset-top)); z-index: 35; height: 0; display: flex; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; pointer-events: none"><a href="index.html" aria-label="{{t.back}}" style="pointer-events: auto; margin-top: 56px; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E5E3DE; box-shadow: 0 4px 14px rgba(13, 25, 41, 0.14); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a></div>
@@ -220,16 +225,23 @@ class Component extends DCLogic {
       { name: pick({ az: 'Ayxan Əsgərov', ru: 'Айхан Асгаров', en: 'Aykhan Asgarov' }), role },
       { name: pick({ az: 'Yusif Qəribov', ru: 'Юсиф Гарибов', en: 'Yusif Garibov' }), role }
     ];
+    const LANG_META = { az: ['flag-az.svg', 'Azərbaycan'], ru: ['flag-ru.svg', 'Русский'], en: ['flag-gb.svg', 'English'] };
     const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
       const on = lang === code;
-      return { label, on, pick: () => { try { window.localStorage.setItem('ugurgroup_lang', code); } catch (e) {} this.setState({ lang: code }); },
-        style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (on ? '#203752' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
+      return { label, on, flag: LANG_META[code][0], name: LANG_META[code][1], pick: () => { try { window.localStorage.setItem('ugurgroup_lang', code); } catch (e) {} this.setState({ lang: code, langOpen: false }); },
+        mark: 'width: 16px; color: #C7AD7F; font-weight: 700; opacity: ' + (on ? 1 : 0),
+        style: 'width: 100%; height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 10px; background: ' + (on ? '#F3F1EC' : 'transparent') + '; color: #14243A; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: ' + (on ? 600 : 500) + '; cursor: pointer; -webkit-tap-highlight-color: transparent' };
     });
+    const langCur = langs.find((g) => g.on) || langs[0];
+    const langOpen = !!st.langOpen;
+    const langToggle = () => this.setState({ langOpen: !(this.state || {}).langOpen });
+    const langClose = () => this.setState({ langOpen: false });
+    const langChev = 'display: block; transition: transform .25s cubic-bezier(.16,1,.3,1); transform: rotate(' + (langOpen ? 180 : 0) + 'deg)';
     return { goChat: () => { try { window.localStorage.setItem('ugur_view', 'chat'); } catch (e) {} },
       goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
       goMenu: () => { try { window.localStorage.setItem('ugur_menu', '1'); } catch (e) {} },
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
-      t, steps, why, founders, langs, waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      t, steps, why, founders, langs, langCur, langOpen, langToggle, langClose, langChev, waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
       wa: '#' /* WhatsApp temporarily off: 'https://wa.me/994553912020?text=' + encodeURIComponent(t.msg) */ };
   }
 }
