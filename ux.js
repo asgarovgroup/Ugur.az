@@ -15,6 +15,16 @@
     }
   }
 
+  // hero video: force muted autoplay (iOS)
+  var heroPlay = function () {
+    var v = document.querySelector('video[data-hero]');
+    if (!v || v.__ok) return; v.__ok = 1;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  };
+  heroPlay(); new MutationObserver(heroPlay).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('touchstart', function () { var v = document.querySelector('video[data-hero]'); if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, { passive: true, once: true });
+
   // page leave fade
   var nativeVT = !!window.CSSViewTransitionRule;
   document.addEventListener('click', function (e) {
