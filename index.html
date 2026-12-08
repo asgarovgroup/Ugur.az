@@ -314,14 +314,14 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </nav>
 </template>
-<script src="dc-lite.js?v=3"></script>
+<script src="dc-lite.js?v=4"></script>
 <script>
 
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
     let saved = null;
-    try { saved = window.localStorage.getItem('ugur_lang'); } catch (e) {}
+    try { saved = window.localStorage.getItem('ugurgroup_lang'); } catch (e) {}
     const lang = (['az', 'ru', 'en'].indexOf(st.lang) !== -1 && st.lang) || (['az', 'ru', 'en'].indexOf(saved) !== -1 && saved) || 'az';
     const L = (o) => o[lang];
     const WA = 'https://wa.me/994553912020?text=';
@@ -605,7 +605,7 @@ class Component extends DCLogic {
     const go = (v, extra) => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} this.setState(Object.assign({ view: v }, extra || {})); };
     const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
       const isOn = lang === code;
-      return { label, on: isOn, pick: () => { try { window.localStorage.setItem('ugur_lang', code); } catch (e) {} this.setState({ lang: code, open: null }); },
+      return { label, on: isOn, pick: () => { try { window.localStorage.setItem('ugurgroup_lang', code); } catch (e) {} this.setState({ lang: code, open: null }); },
         style: 'height: 32px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: ' + (isOn ? '#203752' : 'transparent') + '; color: ' + (isOn ? '#FFFFFF' : '#A7ADB6') + '; font-family: Poppins, Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer' };
     });
 
