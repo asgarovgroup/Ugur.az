@@ -111,6 +111,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div aria-hidden="true" style="width: 44px; height: 44px; margin-bottom: 0"></div>
 <h1 style="margin: 0; color: #FFFFFF; font-size: clamp(20px, 5.4vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -0.3px; max-width: 720px"><span style="color: #C7AD7F">Uğur Group</span> {{t.h1}}</h1>
 <p style="margin: 0; color: #C9D0DA; font-size: 15px; line-height: 1.6; max-width: 680px">{{t.lead}}</p>
+<div style="display: flex; gap: 8px; margin-top: 8px; max-width: 520px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="index.html" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #C7AD7F; border-radius: 10px; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
 </div>
 </section>
 
@@ -165,6 +166,18 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="width: 24px; height: 2px; background: #C7AD7F"></span>
 <span style="font-family: Montserrat, Inter, sans-serif; font-size: 16px; font-weight: 600; color: #14243A; padding-top: 6px; line-height: 1.25">{{f.name}}</span>
 <span style="font-size: 13px; color: #6E747D">{{f.role}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #14243A; letter-spacing: -0.2px; border-left: 3px solid #C7AD7F; padding-left: 10px">{{t.faqTitle}}</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 820px">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="7">
+<div style="background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
+<button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #14243A; text-align: left; cursor: pointer; line-height: 1.35">{{q.q}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{q.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 1.6; color: #4A5260">{{q.a}}</p></sc-if>
 </div>
 </sc-for>
 </div>
@@ -226,6 +239,7 @@ class Component extends DCLogic {
       howTitle: { az: 'Necə işləyirik', ru: 'Как мы работаем', en: 'How we work' },
       whyTitle: { az: 'Niyə Uğur Group', ru: 'Почему Uğur Group', en: 'Why Uğur Group' },
       foundersTitle: { az: 'Təsisçilər', ru: 'Основатели', en: 'Founders' },
+      faqTitle: { az: 'Tez-tez verilən suallar', ru: 'Частые вопросы', en: 'FAQ' },
       ctaTitle: { az: 'Sualınız var?', ru: 'Есть вопросы?', en: 'Have a question?' },
       waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
       cabinet: { az: 'Kabinet', ru: 'Кабинет', en: 'Dashboard' },
@@ -258,6 +272,32 @@ class Component extends DCLogic {
       { name: pick({ az: 'Ayxan Əsgərov', ru: 'Айхан Асгаров', en: 'Aykhan Asgarov' }), role },
       { name: pick({ az: 'Yusif Qəribov', ru: 'Юсиф Гарибов', en: 'Yusif Garibov' }), role }
     ];
+    const go = (what) => () => { try { window.sessionStorage.removeItem('ug_menu'); if (what) window.sessionStorage.setItem('ug_open', what); else window.sessionStorage.removeItem('ug_open'); } catch (e) {} };
+    const heroBtns = [
+      { label: pick({ az: 'Alış', ru: 'Покупка', en: 'Buy' }), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4', go: go('') },
+      { label: pick({ az: 'Satış', ru: 'Продажа', en: 'Sell' }), icon: 'M3 11 L12 4 L21 11 V20 H3 Z M9 20 V14 H15 V20', go: go('sell') },
+      { label: pick({ az: 'Şirkət əməkdaşlığı', ru: 'Для компаний', en: 'For developers' }), icon: 'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M2 21h20M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1', go: go('dev') }
+    ];
+    const FAQ = [
+      [{ az: 'Xidmətləriniz alıcı üçün ödənişlidir?', ru: 'Услуги для покупателя платные?', en: 'Do buyers pay for your services?' },
+       { az: 'Xeyr. Alıcı üçün xidmətlərimiz tamamilə ödənişsizdir — baxış, məsləhət və sövdələşmənin müşayiəti daxil.', ru: 'Нет. Для покупателя наши услуги полностью бесплатны — включая показы, консультации и сопровождение сделки.', en: 'No. Our services are completely free for buyers — viewings, advice and deal support included.' }],
+      [{ az: 'Evimi satmaq üçün nə etməliyəm?', ru: 'Что нужно, чтобы продать квартиру?', en: 'How do I sell my home?' },
+       { az: '«Evinizi satmaq istəyirsiniz?» formasını doldurun və ya bizə yazın. Rieltorumuz sizinlə əlaqə saxlayacaq, elanı hazırlayacaq və alıcılarla görüşləri təşkil edəcək. Xidmət haqqı 2%-dir və yalnız satışdan sonra ödənilir.', ru: 'Заполните форму «Хотите продать дом?» или напишите нам. Наш риелтор свяжется с вами, подготовит объявление и организует показы. Комиссия 2% — только после продажи.', en: 'Fill in the “Want to sell your home?” form or message us. Our agent will contact you, prepare the listing and arrange viewings. The fee is 2%, paid only after the sale.' }],
+      [{ az: 'Elanlar yoxlanılırmı?', ru: 'Объявления проверяются?', en: 'Are listings verified?' },
+       { az: 'Bəli. Hər elan komandamız tərəfindən hazırlanır, məlumatlar və sənədlər yoxlanılır.', ru: 'Да. Каждое объявление готовит наша команда, данные и документы проверяются.', en: 'Yes. Every listing is prepared by our team, and the details and documents are checked.' }],
+      [{ az: 'Baxışa necə yazılmaq olar?', ru: 'Как записаться на просмотр?', en: 'How do I book a viewing?' },
+       { az: 'Bəyəndiyiniz elanın nömrəsini bizə yazın — rieltor sizə uyğun vaxtda baxış təyin edəcək.', ru: 'Напишите нам номер понравившегося объявления — риелтор назначит просмотр в удобное время.', en: 'Send us the listing number — an agent will set up a viewing at a convenient time.' }],
+      [{ az: 'İpoteka və ya hissə-hissə ödəniş mümkündür?', ru: 'Возможна ипотека или рассрочка?', en: 'Is a mortgage or installment possible?' },
+       { az: 'Bəli. Elan səhifəsindəki kalkulyatorla aylıq ödənişi əvvəlcədən hesablaya bilərsiniz, rieltorumuz isə şərtlər barədə ətraflı məlumat verəcək.', ru: 'Да. Ежемесячный платёж можно заранее рассчитать калькулятором на странице объявления, а риелтор подробно расскажет об условиях.', en: 'Yes. Use the calculator on the listing page to estimate the monthly payment, and our agent will explain the terms.' }],
+      [{ az: 'Hansı ərazilərdə işləyirsiniz?', ru: 'В каких районах вы работаете?', en: 'Which areas do you cover?' },
+       { az: 'Bakının bütün rayonlarında və Abşeronda.', ru: 'Во всех районах Баку и на Абшероне.', en: 'All districts of Baku and the Absheron peninsula.' }],
+      [{ az: 'Sənədlərin yoxlanmasında kömək edirsiniz?', ru: 'Помогаете с проверкой документов?', en: 'Do you help check documents?' },
+       { az: 'Bəli. Komandamız sənədləri yoxlayır və sövdələşməni rəsmiləşdirilənə qədər müşayiət edir.', ru: 'Да. Наша команда проверяет документы и сопровождает сделку до оформления.', en: 'Yes. Our team checks the documents and supports the deal until it is completed.' }]
+    ];
+    const faqOpen = st.faqOpen === undefined ? -1 : st.faqOpen;
+    const faq = FAQ.map(([q, a], i) => ({ q: pick(q), a: pick(a), open: faqOpen === i,
+      chev: 'flex: none; transition: transform .2s; transform: rotate(' + (faqOpen === i ? 180 : 0) + 'deg)',
+      toggle: () => this.setState({ faqOpen: faqOpen === i ? -1 : i }) }));
     const LANG_META = { az: ['flag-az.svg?v=2', 'Azərbaycan'], ru: ['flag-ru.svg', 'Русский'], en: ['flag-gb.svg', 'English'] };
     const langs = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']].map(([code, label]) => {
       const on = lang === code;
@@ -274,7 +314,7 @@ class Component extends DCLogic {
       goFav: () => { try { window.localStorage.setItem('ugur_view', 'fav'); } catch (e) {} },
       goMenu: () => { try { window.localStorage.setItem('ugur_menu', '1'); } catch (e) {} },
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
-      t, steps, why, founders, langs, langCur, langOpen, langToggle, langClose, langChev, waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      t, steps, why, founders, faq, heroBtns, langs, langCur, langOpen, langToggle, langClose, langChev, waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
       wa: '#' /* WhatsApp temporarily off: 'https://wa.me/994553912020?text=' + encodeURIComponent(t.msg) */ };
   }
 }

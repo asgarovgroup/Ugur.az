@@ -572,6 +572,7 @@ class Component extends DCLogic {
     const KEEP = ['sel', 'tikili', 'otaq', 'min', 'max', 'ren', 'amin', 'amax', 'fmin', 'fmax', 'fl', 'seller', 'idQuery', 'sort', 'applied', 'tab', 'slice', 'erazi', 'view'];
     if (!this._fRest && typeof window !== 'undefined') {
       this._fRest = true;
+      try { const wo = window.sessionStorage.getItem('ug_open'); if (wo === 'sell' || wo === 'dev') { window.sessionStorage.removeItem('ug_open'); this.state = Object.assign({}, this.state || {}, { open: wo, closing: false }); } } catch (e) {}
       try { if (window.sessionStorage.getItem('ug_menu') === '1') { window.sessionStorage.removeItem('ug_menu'); this.state = Object.assign({}, this.state || {}, { open: 'menu', closing: false }); } } catch (e) {}
       try { if (window.__ugRestore) { const sv = JSON.parse(window.sessionStorage.getItem('ug_fstate') || 'null'); if (sv) this.state = Object.assign({}, this.state || {}, sv); } } catch (e) {}
     }
