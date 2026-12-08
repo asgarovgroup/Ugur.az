@@ -53,6 +53,8 @@ article,section{animation:ugFadeUp .45s cubic-bezier(.16,1,.3,1) backwards}
 article{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}
 @media (hover:hover){article:hover{box-shadow:0 14px 30px rgba(13,25,41,.10)}}
 input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
+.steps>span{position:relative;padding:11px 0;align-items:flex-start !important;line-height:28px}
+.steps>span:not(:last-child)::after{content:"";position:absolute;left:14px;top:39px;bottom:-11px;width:1px;background:#E5E3DE}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 html{scroll-behavior:smooth}
@@ -144,8 +146,8 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{areaOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.areaTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.areaTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.areaTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
 <div style="flex: 0 0 auto; padding: 12px 16px">
 <label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: #F5F4F0; border: 1px solid #E5E3DE">
@@ -176,8 +178,8 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{filterOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.filters}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -366,25 +368,25 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{sellOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.ownersTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.ownerCta}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.heroSell}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
-<div id="evini-sat" style="flex: 1 1 auto; overflow-y: auto; padding: 24px 20px 32px; -webkit-overflow-scrolling: touch">
-<div style="display: flex; flex-direction: column; gap: 28px">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px">
+<div id="evini-sat" style="flex: 1 1 auto; overflow-y: auto; padding: 32px 24px calc(48px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch">
+<div style="max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 22px">
 <span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.ownersKicker}}</span>
-<h2 style="margin: 0; font-size: 32px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.ownersTitle}}</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6E747D; max-width: 560px">{{t.ownersText}}</p>
+<h2 style="margin: -10px 0 0; font-size: 26px; line-height: 1.25; font-weight: 600; color: #14243A; letter-spacing: -0.2px">{{t.ownersTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #6E747D">{{t.ownersText}}</p>
 <button type="button" onClick="{{openOwner}}" style="max-width: 560px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #F9F8F5; border: 1px solid #EFEDE8; border-radius: 12px; font: inherit; text-align: left; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span style="flex: 1; font-size: 15px; font-weight: 700; color: #14243A">{{t.needTitle}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px; font-size: 14px; color: #292D32">
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.stepAgent}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step2}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">4</span>{{t.step3}}</span>
+<div class="steps" style="display: flex; flex-direction: column; padding-top: 8px; font-size: 15px; line-height: 1.45; color: #292D32">
+<span style="display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 28px; height: 28px; position: relative; z-index: 1; background-clip: padding-box; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">1</span>{{t.step1}}</span>
+<span style="display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 28px; height: 28px; position: relative; z-index: 1; background-clip: padding-box; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">2</span>{{t.stepAgent}}</span>
+<span style="display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 28px; height: 28px; position: relative; z-index: 1; background-clip: padding-box; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">3</span>{{t.step2}}</span>
+<span style="display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 28px; height: 28px; position: relative; z-index: 1; background-clip: padding-box; border-radius: 50%; background: #F5F4F0; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #14243A">4</span>{{t.step3}}</span>
 </div>
-<p style="margin: 4px 0 0; max-width: 560px; padding: 2px 0 2px 14px; border-left: 2px solid #C7AD7F; font-size: 14px; line-height: 1.6; color: #6E747D"><span style="font-weight: 600; color: #14243A">{{t.feeTitle}}</span> {{t.feeNote}}</p>
+<p style="margin: 6px 0 0; padding: 4px 0 4px 16px; border-left: 2px solid #C7AD7F; font-size: 14px; line-height: 1.7; color: #6E747D"><span style="font-weight: 600; color: #14243A">{{t.feeTitle}}</span> {{t.feeNote}}</p>
 </div>
-<a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; padding: 18px 28px; border-radius: 10px">
+<a href="#" onClick="{{openOwner}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; height: 56px; border-radius: 14px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waSend}}</a>
 </div>
 </div>
@@ -393,8 +395,8 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{ownerOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeOwner}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span><button type="button" onClick="{{owReset}}" style="display: block; margin: 8px auto 0; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #8A9099; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{t.reset}}</button></span>
+<button type="button" onClick="{{closeOwner}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span><button type="button" onClick="{{owReset}}" style="display: block; margin: 8px auto 0; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #8A9099; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{t.reset}}</button></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 24px; -webkit-overflow-scrolling: touch">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -435,8 +437,8 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{cxAllOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.allCx}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.allCx}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.allCx}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 8px 16px 16px; -webkit-overflow-scrolling: touch">
 <sc-for list="{{cxAll}}" as="c" hint-placeholder-count="2">
@@ -461,8 +463,8 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.tabMore}}" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 20px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none"><span aria-hidden="true" style="position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #DDDAD3"></span>
-<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: 0; background: transparent; color: #14243A; font-size: 28px; line-height: 1; cursor: pointer">×</button>
-<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 40px">{{t.tabMore}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
+<button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #F5F4F0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.tabMore}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
 <div style="flex: 1 1 auto; overflow-y: auto; padding: 4px 20px 32px; -webkit-overflow-scrolling: touch">
 <a href="haqqimizda.html" class="mrow" style="transition: background-color .25s ease, opacity .2s ease; border-radius: 8px; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid #EFEDE8; text-decoration: none; color: #14243A; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.5"></path></svg>{{t.menuAbout}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A7ADB6" stroke-width="2" aria-hidden="true" style="margin-left: auto"><path d="M9 6l6 6-6 6"></path></svg></a>
