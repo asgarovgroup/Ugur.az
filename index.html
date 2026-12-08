@@ -264,8 +264,7 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
 <section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: radial-gradient(120% 90% at 85% 0%, #22406A 0%, rgba(34, 64, 106, 0) 60%), linear-gradient(180deg, #0F1C2E 0%, #14243A 100%); border-top: 1px solid rgba(199, 173, 127, 0.28); box-shadow: inset 0 -1px 0 rgba(199, 173, 127, 0.18)">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #C7AD7F"><span style="width: 18px; height: 1px; background: #C7AD7F"></span>{{t.cxKicker}}</span>
-<h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #E3CFA4; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
+<div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #E3CFA4; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
 <a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
 </div>
 <div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 3px 3px 8px; margin: -3px -3px 0; -webkit-overflow-scrolling: touch">
@@ -698,14 +697,6 @@ class Component extends DCLogic {
           if (idx !== ((this.state || {}).cxIdx || 0)) this.setState({ cxIdx: idx }); });
       };
       try { document.addEventListener('scroll', onCx, { passive: true, capture: true }); } catch (e) {}
-      this._cxT = setInterval(() => {
-        const r = cxRow(); const s2 = this.state || {};
-        if (!r || document.hidden || s2.open || Date.now() - this._cxTouch < 7000) return;
-        const max = r.scrollWidth - r.clientWidth; if (max < 8) return;
-        const b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
-        const n = r.children.length; const cur = s2.cxIdx || 0;
-        cxGo(r.scrollLeft >= max - 4 ? 0 : (cur + 1) % n);
-      }, 4200);
     }
     if (!this._fabBound && typeof window !== 'undefined') {
       this._fabBound = true;
