@@ -76,7 +76,7 @@ input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 html{scroll-behavior:smooth}
 @keyframes ugIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes ugOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px)}}
-body{margin:0;background:#F5F4F0}
+body{margin:0;background:#EEF0F3}
 @media (max-width: 760px){.hdr-nav{order:3;width:100%}}
 a{color:#14243A}a:hover{color:#203752}
 @media (max-width: 760px){
@@ -112,7 +112,7 @@ a{color:#14243A}a:hover{color:#203752}
 <div id="app"></div>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #F5F4F0; width: 100%; padding-bottom: 0">
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #EEF0F3; width: 100%; padding-bottom: 0">
 
 <header style="position: relative; z-index: 50; background: #14243A; border-bottom: 1px solid #203752">
 <div style="max-width: 1200px; margin: 0 auto; position: relative; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
@@ -280,7 +280,7 @@ a{color:#14243A}a:hover{color:#203752}
 
 <main id="elanlar" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; scroll-margin-top: 0; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
-<section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: linear-gradient(180deg, #E4E7EC 0%, #EEF0F3 100%); border-top: 1px solid #C7AD7F; box-shadow: inset 0 -1px 0 #D5D9E0">
+<section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: linear-gradient(180deg, #E4E7EC 0%, #EEF0F3 100%); border-top: 1px solid #C7AD7F">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #14243A; letter-spacing: 0.2px">{{t.complexes}}</h2></div>
 <a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
@@ -331,7 +331,7 @@ a{color:#14243A}a:hover{color:#203752}
 <article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
 <div style="position: relative">
 <a href="{{l.href}}" onClick="{{l.open}}" style="display: block; text-decoration: none">
-<div class="el-ph" style="height: 180px; background: #E5E3DE; position: relative; display: flex; align-items: center; justify-content: center">
+<div class="el-ph" style="height: 180px; background: #E2E6EC; position: relative; display: flex; align-items: center; justify-content: center">
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
 <span class="el-badge" style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #292D32; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{l.id}}</span>
 <sc-if value="{{l.premium}}" hint-placeholder-val="{{ false }}">
