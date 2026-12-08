@@ -143,14 +143,14 @@ a{color:#14243A}a:hover{color:#203752}
 <section style="display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 600; color: #14243A; letter-spacing: -0.3px">{{t.whyTitle}}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<sc-for list="{{why}}" as="w" hint-placeholder-count="3">
-<div style="display: flex; gap: 16px; align-items: flex-start; padding: 4px 0">
-<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; background: #14243A; display: flex; align-items: center; justify-content: center">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<sc-for list="{{why}}" as="w" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 2px 0">
+<span style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; background: #14243A; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
 </span>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 17px; font-weight: 600; color: #14243A">{{w.title}}</span>
-<span style="font-size: 15px; line-height: 1.55; color: #6E747D">{{w.text}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15.5px; font-weight: 600; color: #14243A">{{w.title}}</span>
+<span style="font-size: 13.5px; line-height: 1.5; color: #6E747D">{{w.text}}</span>
 </div>
 </div>
 </sc-for>
@@ -215,16 +215,14 @@ class Component extends DCLogic {
       about: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
       back: { az: 'Ana səhifəyə qayıt', ru: 'На главную', en: 'Back to home' },
       aboutTitle: { az: 'Şirkət haqqında', ru: 'О компании', en: 'About the company' },
-      co1: { az: 'UĞURGROUP.AZ — Bakıda fəaliyyət göstərən daşınmaz əmlak agentliyidir. Biz yalnız alqı-satqı ilə məşğul oluruq və bütün diqqətimizi bir məqsədə yönəldirik: satıcıya evini sürətli, təhlükəsiz və ən yaxşı qiymətə satmağa, alıcıya isə həqiqətən uyğun ev tapmağa kömək etmək.', ru: 'UĞURGROUP.AZ — агентство недвижимости в Баку. Мы занимаемся только куплей-продажей и сосредоточены на одной цели: помочь продавцу продать дом быстро, безопасно и по лучшей цене, а покупателю — найти действительно подходящий дом.', en: 'UĞURGROUP.AZ is a real estate agency in Baku. We focus solely on buying and selling, with one goal: to help sellers sell quickly, safely and at the best price, and to help buyers find a home that truly fits them.' },
-      co2: { az: 'Saytımızdakı hər elanı komandamız özü hazırlayır: mənzil yerində görülür, foto və video çəkilir, bütün məlumatlar diqqətlə yoxlanılır. Buna görə alıcılar saytda gördüklərinə etibar edə bilər.', ru: 'Каждое объявление на сайте готовит наша команда: квартиру смотрим на месте, снимаем фото и видео, внимательно проверяем всю информацию. Поэтому покупатели могут доверять тому, что видят на сайте.', en: 'Every listing on our site is prepared by our team: we visit the property, shoot photos and video and carefully check every detail — so buyers can trust what they see.' },
-      co3: { az: 'Hər müştəri ilə peşəkar komandamız işləyir. Komanda baxışları təşkil edir, danışıqları aparır və sövdələşməni sənədləşməyə qədər müşayiət edir. Bütün suallar üçün tək əlaqə nöqtəsi — heç bir vasitəçi zənciri, heç bir qarışıqlıq.', ru: 'С каждым клиентом работает наша профессиональная команда. Она организует показы, ведёт переговоры и сопровождает сделку до оформления документов. Один контакт по всем вопросам — без цепочки посредников и путаницы.', en: 'Our professional team works with every client — arranging viewings, handling negotiations and guiding the deal through to the paperwork. One point of contact for everything — no chain of middlemen, no confusion.' },
+      co1: { az: 'UĞURGROUP.AZ — Bakıda fəaliyyət göstərən daşınmaz əmlak agentliyidir. Biz yalnız alqı-satqı ilə məşğul oluruq və bütün diqqətimizi bir məqsədə yönəldirik: satıcıya evini sürətli, təhlükəsiz və ən sərfəli qiymətə satmağa, alıcıya isə uyğun ev tapmağa kömək etmək.', ru: 'UĞURGROUP.AZ — агентство недвижимости в Баку. Мы занимаемся только куплей-продажей и сосредоточены на одной цели: помочь продавцу продать дом быстро, безопасно и по самой выгодной цене, а покупателю — найти подходящий дом.', en: 'UĞURGROUP.AZ is a real estate agency in Baku. We focus solely on buying and selling, with one goal: to help sellers sell quickly, safely and at the most favorable price, and to help buyers find the right home.' },
+      co2: { az: 'Saytımızdakı hər elan komandamız tərəfindən diqqətlə hazırlanır və bütün məlumatlar yoxlanılır. Buna görə alıcılar saytda gördüklərinə etibar edə bilər.', ru: 'Каждое объявление на сайте тщательно готовит наша команда, вся информация проверяется. Поэтому покупатели могут доверять тому, что видят на сайте.', en: 'Every listing on our site is carefully prepared by our team and all details are checked — so buyers can trust what they see.' },
+      co3: { az: 'Hər müştəri ilə peşəkar komandamız işləyir. Komanda baxışları təşkil edir, danışıqları aparır və sövdələşməni sənədləşməyə qədər müşayiət edir. Bütün suallarınız üçün bir əlaqə — UĞURGROUP.AZ.', ru: 'С каждым клиентом работает наша профессиональная команда. Она организует показы, ведёт переговоры и сопровождает сделку до оформления документов. По всем вопросам — один контакт: UĞURGROUP.AZ.', en: 'Our professional team works with every client — arranging viewings, handling negotiations and guiding the deal through to the paperwork. One contact for all your questions: UĞURGROUP.AZ.' },
       co4: { az: 'Şərtlərimiz açıq və şəffafdır: xidmət haqqı satış qiymətinin 2%-dir və yalnız əmlak satıldıqdan sonra ödənilir. Gizli ödənişlər və ilkin xərclər yoxdur.', ru: 'Наши условия открыты и прозрачны: комиссия — 2% от цены продажи, и оплачивается она только после продажи. Никаких скрытых платежей и расходов заранее.', en: 'Our terms are open and transparent: the fee is 2% of the sale price and is paid only after the property is sold. No hidden charges, no upfront costs.' },
       co5: { az: 'Biz həmçinin Bakının yeni yaşayış kompleksləri ilə əməkdaşlıq edirik: tikinti şirkətlərinin mənzillərini alıcılara birbaşa təqdim edir, ipoteka və hissə-hissə ödəniş imkanlarını hesablamağa kömək edirik.', ru: 'Мы также сотрудничаем с новыми жилыми комплексами Баку: напрямую представляем покупателям квартиры застройщиков и помогаем рассчитать ипотеку и рассрочку.', en: 'We also partner with new residential complexes in Baku, presenting developers’ apartments directly to buyers and helping them work out mortgage and installment options.' },
       co6: { az: 'Məqsədimiz — Bakıda ev alqı-satqısında ən etibarlı tərəfdaş olmaq. UĞURGROUP.AZ — sizin əmlak tərəfdaşınız.', ru: 'Наша цель — стать самым надёжным партнёром в купле-продаже жилья в Баку. UĞURGROUP.AZ — ваш партнёр в недвижимости.', en: 'Our goal is to be the most trusted partner for buying and selling homes in Baku. UĞURGROUP.AZ — your real estate partner.' },
       h1: { az: '— Bakıda etibarlı daşınmaz əmlak agentliyi', ru: '— надёжное агентство недвижимости в Баку', en: '— a trusted real estate agency in Baku' },
-      lead: { az: 'Biz ev almaq və satmaq istəyənlər üçün prosesi sadə, təhlükəsiz və şəffaf edirik. Hər elanı özümüz yoxlayır, hər müştəri ilə şəxsən işləyirik.',
-              ru: 'Мы делаем покупку и продажу жилья простой, безопасной и прозрачной. Каждое объявление проверяем сами и с каждым клиентом работаем лично.',
-              en: 'We make buying and selling a home simple, safe and transparent. We check every listing ourselves and work with every client personally.' },
+      lead: { az: 'Biz ev almaq və satmaq istəyənlər üçün prosesi sadə, təhlükəsiz və şəffaf edirik. Hər elanı özümüz yoxlayırıq, hər müştəri ilə şəxsən işləyirik.', ru: 'Мы делаем покупку и продажу жилья простой, безопасной и прозрачной. Каждое объявление проверяем сами и с каждым клиентом работаем лично.', en: 'We make buying and selling a home simple, safe and transparent. We check every listing ourselves and work with every client personally.' },
       howTitle: { az: 'Necə işləyirik', ru: 'Как мы работаем', en: 'How we work' },
       whyTitle: { az: 'Niyə UĞURGROUP.AZ', ru: 'Почему UĞURGROUP.AZ', en: 'Why UĞURGROUP.AZ' },
       foundersTitle: { az: 'Təsisçilər', ru: 'Основатели', en: 'Founders' },
@@ -250,9 +248,10 @@ class Component extends DCLogic {
       { n: '3', text: pick({ az: 'Rieltor baxışı təşkil edir və alqı-satqını sona qədər müşayiət edir.', ru: 'Риелтор организует просмотр и сопровождает сделку до конца.', en: 'Your agent arranges the viewing and guides the deal to the end.' }) }
     ];
     const why = [
-      { title: pick({ az: 'Yoxlanılmış elanlar', ru: 'Проверенные объявления', en: 'Verified listings' }), text: pick({ az: 'Hər evi özümüz görürük və çəkirik.', ru: 'Каждый дом мы видим и снимаем сами.', en: 'We visit and photograph every home ourselves.' }) },
-      { title: pick({ az: 'Şəxsi rieltor', ru: 'Личный риелтор', en: 'Personal agent' }), text: pick({ az: 'Bir sual üçün bir insan.', ru: 'Один человек по всем вопросам.', en: 'One person for all your questions.' }) },
-      { title: pick({ az: 'Şəffaf şərtlər', ru: 'Прозрачные условия', en: 'Transparent terms' }), text: pick({ az: 'Gizli ödənişlər yoxdur.', ru: 'Никаких скрытых платежей.', en: 'No hidden fees.' }) }
+      { title: pick({ az: 'Sürətli satış', ru: 'Быстрая продажа', en: 'Faster sales' }), text: pick({ az: 'Peşəkar təqdimat elanınızı daha çox alıcıya çatdırır.', ru: 'Профессиональная подача — больше покупателей увидят ваш дом.', en: 'Professional presentation puts your home in front of more buyers.' }) },
+      { title: pick({ az: 'Şəxsi rieltor', ru: 'Личный риелтор', en: 'Personal agent' }), text: pick({ az: 'Əvvəldən sona qədər yanınızda bir mütəxəssis.', ru: 'Один специалист рядом с вами от начала до конца.', en: 'One specialist by your side from start to finish.' }) },
+      { title: pick({ az: 'Şəffaf şərtlər', ru: 'Прозрачные условия', en: 'Transparent terms' }), text: pick({ az: '2% — yalnız satışdan sonra. Gizli ödəniş yoxdur.', ru: '2% — только после продажи. Без скрытых платежей.', en: '2% — only after the sale. No hidden fees.' }) },
+      { title: pick({ az: 'Rahat ödəniş', ru: 'Удобная оплата', en: 'Easy payment' }), text: pick({ az: 'İpoteka və hissə-hissə ödənişi əvvəlcədən hesablayın.', ru: 'Рассчитайте ипотеку и рассрочку заранее.', en: 'Plan your mortgage or installments in advance.' }) }
     ];
     const role = pick({ az: 'Təsisçi', ru: 'Основатель', en: 'Founder' });
     const founders = [
