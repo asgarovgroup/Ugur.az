@@ -114,7 +114,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </section>
 
-<main style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 56px; display: flex; flex-direction: column; gap: 36px">
+<main style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 28px; display: flex; flex-direction: column; gap: 36px">
 
 <section style="display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #14243A; letter-spacing: -0.2px; border-left: 4px solid #C7AD7F; padding-left: 12px; line-height: 1.15">{{t.aboutTitle}}</h2>
@@ -183,10 +183,9 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </section>
 
-<section style="background: #14243A; border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
-<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">{{t.ctaTitle}}</h2>
-<a href="{{wa}}" onClick="{{waOff}}" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #14243A; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 11px 18px; border-radius: 10px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>{{t.waWrite}}</a>
+<section style="background: #14243A; border-radius: 12px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; max-width: 520px; border-left: 3px solid #C7AD7F">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: #FFFFFF; line-height: 1.2">{{t.ctaTitle}}</span><span style="font-size: 12.5px; color: #A7ADB6; line-height: 1.3">{{t.ctaSub}}</span></span>
+<a href="{{wa}}" onClick="{{waOff}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 18px; background: #C7AD7F; color: #14243A; text-decoration: none; font-size: 13px; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"></path></svg>WhatsApp</a>
 </section>
 </main>
 
@@ -239,6 +238,7 @@ class Component extends DCLogic {
       whyTitle: { az: 'Niyə Uğur Group', ru: 'Почему Uğur Group', en: 'Why Uğur Group' },
       foundersTitle: { az: 'Təsisçilər', ru: 'Основатели', en: 'Founders' },
       faqTitle: { az: 'Tez-tez verilən suallar', ru: 'Частые вопросы', en: 'FAQ' },
+      ctaSub: { az: 'Bizə yazın — tez cavab veririk', ru: 'Напишите нам — быстро ответим', en: 'Message us — we reply fast' },
       ctaTitle: { az: 'Sualınız var?', ru: 'Есть вопросы?', en: 'Have a question?' },
       waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
       cabinet: { az: 'Kabinet', ru: 'Кабинет', en: 'Dashboard' },
