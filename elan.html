@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <style>html,body{background:#14243A;margin:0}video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Elan — UĞURGROUP.AZ</title>
-<meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
+<title>Elan — Uğur Group</title>
+<meta name="description" content="Uğur Group — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta name="theme-color" content="#14243A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="UĞURGROUP.AZ">
-<meta property="og:title" content="Elan — UĞURGROUP.AZ">
-<meta property="og:description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
+<meta property="og:site_name" content="Uğur Group">
+<meta property="og:title" content="Elan — Uğur Group">
+<meta property="og:description" content="Uğur Group — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta property="og:url" content="https://asgarovgroup.github.io/Ugur.az/elan.html">
 <meta property="og:image" content="https://asgarovgroup.github.io/Ugur.az/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://asgarovgroup.github.io/Ugur.az/og.png">
 <link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Uğurgroup.az">
-<meta name="application-name" content="Uğurgroup.az">
+<meta name="apple-mobile-web-app-title" content="Uğur Group">
+<meta name="application-name" content="Uğur Group">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -304,9 +304,9 @@ class Component extends DCLogic {
       place: { az: 'Xətai r.', ru: 'Хатаинский р-н', en: 'Khatai' },
       waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
       auto: { az: 'Mesaj avtomatik yazılır:', ru: 'Сообщение заполнится автоматически:', en: 'The message is filled in for you:' },
-      note: { az: 'Bütün suallar üçün yalnız UĞURGROUP.AZ ilə əlaqə saxlayın. Komandamız baxış vaxtını sizinlə razılaşdıracaq.',
-              ru: 'По всем вопросам обращайтесь только в UĞURGROUP.AZ. Наша команда согласует с вами время просмотра.',
-              en: 'Please contact UĞURGROUP.AZ only for all questions. Our agent will arrange a viewing time with you.' },
+      note: { az: 'Bütün suallar üçün yalnız Uğur Group ilə əlaqə saxlayın. Komandamız baxış vaxtını sizinlə razılaşdıracaq.',
+              ru: 'По всем вопросам обращайтесь только в Uğur Group. Наша команда согласует с вами время просмотра.',
+              en: 'Please contact Uğur Group only for all questions. Our agent will arrange a viewing time with you.' },
       agencySub: { az: 'Əmlak agentliyi', ru: 'Агентство недвижимости', en: 'Real estate agency' },
       tabAll: { az: 'Əmlak', ru: 'Недвижимость', en: 'Listings' },
       openPhotos: { az: 'Şəkillərə bax', ru: 'Смотреть фото', en: 'View photos' },
@@ -340,7 +340,7 @@ class Component extends DCLogic {
       photoWord: { az: 'foto', ru: 'фото', en: 'photos' },
       addFav: { az: 'Seçilmişlərə əlavə et', ru: 'Добавить в избранное', en: 'Save' },
       removeFav: { az: 'Seçilmişlərdən çıxar', ru: 'Убрать из избранного', en: 'Remove from saved' },
-      shareMsg: { az: 'Bu evə bax, UĞURGROUP.AZ:', ru: 'Посмотри этот дом на UĞURGROUP.AZ:', en: 'Check out this home on UĞURGROUP.AZ:' },
+      shareMsg: { az: 'Bu evə bax, Uğur Group:', ru: 'Посмотри этот дом на Uğur Group:', en: 'Check out this home on Uğur Group:' },
       tabFav: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
       tabMore: { az: 'Daha çox', ru: 'Ещё', en: 'More' },
       tabChat: { az: 'Söhbət', ru: 'Чат', en: 'Chat' },
@@ -543,7 +543,7 @@ class Component extends DCLogic {
       favCount: Object.keys(favs).filter((k) => favs[k]).length,
       navStarFill: Object.keys(favs).length ? '#C7AD7F' : 'none', navStarStroke: Object.keys(favs).length ? '#C7AD7F' : '#6E747D',
       shareLink: 'https://wa.me/?text=' + encodeURIComponent(shareText),
-      doShare: (e) => { try { if (navigator.share) { if (e && e.preventDefault) e.preventDefault(); navigator.share({ title: 'UĞURGROUP.AZ · №' + ID, text: D.shareMsg[lang], url: pageUrl }).catch(() => {}); } } catch (x) {} },
+      doShare: (e) => { try { if (navigator.share) { if (e && e.preventDefault) e.preventDefault(); navigator.share({ title: 'Uğur Group · №' + ID, text: D.shareMsg[lang], url: pageUrl }).catch(() => {}); } } catch (x) {} },
       waText: t.msg,
       waOff: (e) => { if (e && e.preventDefault) e.preventDefault(); },
       wa: '#' // WhatsApp temporarily off: 'https://wa.me/994553912020?text=' + encodeURIComponent(t.msg)
