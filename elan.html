@@ -2,7 +2,7 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Elan — UĞURGROUP.AZ</title>
 <meta name="description" content="UĞURGROUP.AZ — Bakı və Abşeronda daşınmaz əmlakın alqı-satqısı üzrə peşəkar agentlik.">
 <meta name="theme-color" content="#14243A">
@@ -15,13 +15,15 @@
 @keyframes ugDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes ugFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ugFade{from{opacity:0}to{opacity:1}}
-x-dc>div{animation:ugPage .5s cubic-bezier(.2,.8,.2,1) backwards}
-a,button,input,label,span[style*="border-radius"]{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .18s ease,opacity .22s ease}
-a:active,button:active{transform:scale(.97)}
-[role=listbox]{animation:ugDrop .22s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
-[role=dialog]{animation:ugFade .25s ease backwards}
-article,section{animation:ugFadeUp .45s cubic-bezier(.2,.8,.2,1) backwards}
-article{transition:transform .28s ease,box-shadow .28s ease}
+x-dc>div{animation:ugPage .32s cubic-bezier(.2,.8,.2,1) backwards}
+a,button,input,label,span[style*="border-radius"]{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .2s ease,transform .14s cubic-bezier(.2,.8,.2,1),opacity .18s ease;-webkit-tap-highlight-color:transparent}
+a:active,button:active{transform:scale(.96);transition-duration:.08s}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+[data-zoom]{touch-action:none}
+[role=listbox]{animation:ugDrop .18s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
+[role=dialog]{animation:ugFade .2s ease backwards}
+article,section{animation:ugFadeUp .3s cubic-bezier(.2,.8,.2,1) backwards}
+article{transition:transform .2s ease,box-shadow .2s ease}
 @media (hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,25,41,.10)}}
 input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -184,7 +186,7 @@ a{color:#14243A}a:hover{color:#203752}
 <button type="button" onClick="{{closeGallery}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C4566; background: transparent; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer">×</button>
 </div>
 <div style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center">
-<div style="{{fullStyle}}"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></div>
+<div data-zoom="1" style="{{fullStyle}}"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></div>
 <button type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <button type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 8px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
@@ -204,6 +206,7 @@ a{color:#14243A}a:hover{color:#203752}
 </nav>
 </template>
 <script src="dc-lite.js?v=4"></script>
+<script src="zoom.js?v=1"></script>
 <script>
 
 class Component extends DCLogic {
@@ -328,8 +331,8 @@ class Component extends DCLogic {
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
       mapLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Xətai rayonu, Bakı'),
       t, specs, langs, thumbs, strip, counter, similar: sim,
-      mainStyle: 'width: 100%; height: 420px; border-radius: 12px; border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center; background: ' + TINTS[idx],
-      fullStyle: 'width: 100%; max-width: 1100px; height: 100%; max-height: 720px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: ' + TINTS[idx],
+      mainStyle: 'width: 100%; height: 420px; border-radius: 12px; border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
+      fullStyle: 'width: 100%; max-width: 1100px; height: 100%; max-height: 720px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
       galleryOpen: !!st.gallery,
       openGallery: () => this.setState({ gallery: true }),
       closeGallery: () => this.setState({ gallery: false }),
