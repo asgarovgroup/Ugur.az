@@ -181,7 +181,7 @@ a{color:#14243A}a:hover{color:#203752}
 <sc-if value="{{notSold}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #14243A; border: 1px solid #C7AD7F; padding: 4px 8px; border-radius: 4px">{{t.newB}}</span></sc-if><sc-if value="{{sold}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #C7AD7F; background: #14243A; padding: 5px 10px; border-radius: 4px">{{t.soldBadge}}</span></sc-if>
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="font-size: 34px; font-weight: 700; color: #14243A; letter-spacing: -0.5px; {{priceStyle}}">{{price}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 34px; font-weight: 700; color: #14243A; letter-spacing: -0.5px; {{priceStyle}}">{{price}}</span><span style="font-size: 13px; font-weight: 500; color: #A8874A">{{perM2}}</span></span>
 <div style="display: flex; gap: 8px">
 <a href="{{shareLink}}" onClick="{{doShare}}" target="_blank" rel="noopener" aria-label="{{t.share}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5E3DE; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></a>
 <button type="button" onClick="{{toggleFav}}" aria-pressed="{{fav}}" aria-label="{{favLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid {{favBorder}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{starFill}}" stroke="{{starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg></button>
@@ -200,6 +200,22 @@ a{color:#14243A}a:hover{color:#203752}
 <span style="font-size: 13px; line-height: 1.5; color: #292D32; white-space: pre-line">{{waText}}</span>
 </div>
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #6E747D">{{t.note}}</p>
+
+<div id="kalkulyator" style="margin-top: 8px; padding-top: 22px; border-top: 1px solid #E5E3DE; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #14243A; border-left: 3px solid #C7AD7F; padding-left: 10px; line-height: 1.15">{{t.calcTitle}}</h2>
+<div role="tablist" style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #EEF0F3"><button type="button" onClick="{{calcIpo}}" style="{{tabIpo}}">{{t.calcIpo}}</button><button type="button" onClick="{{calcHis}}" style="{{tabHis}}">{{t.calcHis}}</button></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; border-radius: 12px; background: linear-gradient(135deg, #14243A 0%, #1F3A5F 100%)"><span style="font-size: 13px; color: #C9D0DA">{{t.calcMonthly}}</span><span style="font-size: 28px; font-weight: 700; color: #E3CFA4; letter-spacing: -0.3px">{{calcPay}}</span><span style="font-size: 12px; color: #A7ADB6">{{calcPaySub}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #6E747D">{{t.calcDown}}<span style="font-size: 15px; font-weight: 700; color: #14243A">{{calcDownTxt}}</span></span><input type="range" min="0" max="90" step="5" value="{{calcDown}}" onInput="{{setDown}}" onChange="{{setDown}}" style="width: 100%; accent-color: #C7AD7F; margin: 0"></div>
+<sc-if value="{{isIpo}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #6E747D">{{t.calcYears}}<span style="font-size: 15px; font-weight: 700; color: #14243A">{{calcYearsTxt}}</span></span><input type="range" min="1" max="30" step="1" value="{{calcYears}}" onInput="{{setYears}}" onChange="{{setYears}}" style="width: 100%; accent-color: #C7AD7F; margin: 0"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #6E747D">{{t.calcRate}}<span style="font-size: 15px; font-weight: 700; color: #14243A">{{calcRateTxt}}</span></span><input type="range" min="1" max="20" step="0.5" value="{{calcRate}}" onInput="{{setRate}}" onChange="{{setRate}}" style="width: 100%; accent-color: #C7AD7F; margin: 0"></div></sc-if>
+<sc-if value="{{isHis}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #6E747D">{{t.calcMonths}}<span style="font-size: 15px; font-weight: 700; color: #14243A">{{calcMonthsTxt}}</span></span><input type="range" min="3" max="60" step="3" value="{{calcMonths}}" onInput="{{setMonths}}" onChange="{{setMonths}}" style="width: 100%; accent-color: #C7AD7F; margin: 0"></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #6E747D">
+<span style="display: flex; justify-content: space-between">{{t.calcFirst}}<b style="color: #14243A">{{calcFirst}}</b></span>
+<span style="display: flex; justify-content: space-between">{{t.calcLoan}}<b style="color: #14243A">{{calcLoan}}</b></span>
+<sc-if value="{{isIpo}}" hint-placeholder-val="{{ true }}"><span style="display: flex; justify-content: space-between">{{t.calcTotal}}<b style="color: #14243A">{{calcTotal}}</b></span></sc-if>
+</div>
+<span style="font-size: 12px; line-height: 1.5; color: #8A9099">{{calcNote}}</span>
+</div>
 </sc-if>
 <sc-if value="{{sold}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid #C7AD7F; background: #EEF0F3; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
@@ -299,6 +315,17 @@ class Component extends DCLogic {
       nextPhoto: { az: 'Növbəti şəkil', ru: 'Следующее фото', en: 'Next photo' },
       close: { az: 'Bağla', ru: 'Закрыть', en: 'Close' },
       share: { az: 'Paylaş', ru: 'Поделиться', en: 'Share' },
+      calcTitle: { az: 'Ödəniş kalkulyatoru', ru: 'Калькулятор платежа', en: 'Payment calculator' },
+      calcIpo: { az: 'İpoteka', ru: 'Ипотека', en: 'Mortgage' },
+      calcHis: { az: 'Hissə-hissə', ru: 'Рассрочка', en: 'Installments' },
+      calcMonthly: { az: 'Aylıq ödəniş', ru: 'Ежемесячный платёж', en: 'Monthly payment' },
+      calcDown: { az: 'İlkin ödəniş', ru: 'Первый взнос', en: 'Down payment' },
+      calcYears: { az: 'Müddət', ru: 'Срок', en: 'Term' },
+      calcRate: { az: 'İllik faiz', ru: 'Годовая ставка', en: 'Annual rate' },
+      calcMonths: { az: 'Müddət', ru: 'Срок', en: 'Term' },
+      calcFirst: { az: 'İlkin ödəniş', ru: 'Первый взнос', en: 'Down payment' },
+      calcLoan: { az: 'Qalan məbləğ', ru: 'Остаток', en: 'Remaining amount' },
+      calcTotal: { az: 'Ümumi ödəniş', ru: 'Всего выплат', en: 'Total paid' },
       similar: { az: 'Oxşar evlər', ru: 'Похожие дома', en: 'Similar homes' },
       soldBadge: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
       soldTitle: { az: 'Bu ev artıq satılıb', ru: 'Этот дом уже продан', en: 'This home has been sold' },
@@ -382,6 +409,20 @@ class Component extends DCLogic {
       floor: { az: 'Mərtəbə', ru: 'Этаж', en: 'Floor' }, ren: { az: 'Təmir', ru: 'Ремонт', en: 'Renovation' },
       doc: { az: 'Sənəd', ru: 'Документ', en: 'Documents' }, bld: { az: 'Tikili', ru: 'Тип дома', en: 'Building' }
     };
+
+    // ---- calculator ----
+    const L = (o) => o[lang] || o.az;
+    const priceNum = parseInt(String(price).replace(/\D/g, ''), 10) || 0;
+    const areaNum = op && op.a ? op.a : 0;
+    const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' AZN';
+    const cTab = st.cTab || 'ipo';
+    const cDown = st.cDown != null ? st.cDown : (cTab === 'ipo' ? 20 : 30);
+    const cYears = st.cYears || 20, cRate = st.cRate || 8, cMonths = st.cMonths || 24;
+    const firstAmt = priceNum * cDown / 100, loanAmt = priceNum - firstAmt;
+    let pay = 0, total = 0;
+    if (cTab === 'ipo') { const r = cRate / 100 / 12, n = cYears * 12; pay = loanAmt > 0 ? (r > 0 ? loanAmt * r / (1 - Math.pow(1 + r, -n)) : loanAmt / n) : 0; total = firstAmt + pay * n; }
+    else { pay = loanAmt / cMonths; }
+    const numV = (e) => { const v = parseFloat(e && e.target ? e.target.value : e); return isNaN(v) ? 0 : v; };
     const specs = [
       { k: sp.rooms[lang], v: String(REC ? REC[2] : 3) },
       { k: sp.area[lang], v: (REC ? REC[3] : 120) + (lang === 'ru' ? ' м²' : ' m²') },
@@ -472,6 +513,19 @@ class Component extends DCLogic {
       goMenu: () => { try { window.localStorage.setItem('ugur_menu', '1'); } catch (e) {} },
       goAll: () => { try { window.localStorage.removeItem('ugur_view'); } catch (e) {} },
       mapLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAPQ[REC ? REC[9] : 'xatai']),
+      perM2: priceNum && areaNum ? '≈ ' + fmt(priceNum / areaNum).replace(' AZN', '') + ' AZN/m²' : '',
+      isIpo: cTab === 'ipo', isHis: cTab !== 'ipo',
+      calcIpo: () => this.setState({ cTab: 'ipo', cDown: null }), calcHis: () => this.setState({ cTab: 'his', cDown: null }),
+      tabIpo: 'flex: 1; height: 38px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .2s ease, color .2s ease; background: ' + (cTab === 'ipo' ? '#14243A' : 'transparent') + '; color: ' + (cTab === 'ipo' ? '#FFFFFF' : '#14243A'),
+      tabHis: 'flex: 1; height: 38px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .2s ease, color .2s ease; background: ' + (cTab !== 'ipo' ? '#14243A' : 'transparent') + '; color: ' + (cTab !== 'ipo' ? '#FFFFFF' : '#14243A'),
+      calcPay: fmt(pay), calcPaySub: cTab === 'ipo' ? cYears + ' ' + L({ az: 'il', ru: cYears === 1 ? 'год' : (cYears < 5 ? 'года' : 'лет'), en: cYears === 1 ? 'year' : 'years' }) + ' · ' + cRate + '%' : cMonths + ' ' + L({ az: 'ay', ru: 'мес.', en: 'months' }) + ' · 0%',
+      calcDown: cDown, calcDownTxt: cDown + '% · ' + fmt(firstAmt),
+      calcYears: cYears, calcYearsTxt: cYears + ' ' + L({ az: 'il', ru: 'лет', en: 'yrs' }),
+      calcRate: cRate, calcRateTxt: cRate + '%',
+      calcMonths: cMonths, calcMonthsTxt: cMonths + ' ' + L({ az: 'ay', ru: 'мес.', en: 'mo' }),
+      setDown: (e) => this.setState({ cDown: numV(e) }), setYears: (e) => this.setState({ cYears: numV(e) }), setRate: (e) => this.setState({ cRate: numV(e) }), setMonths: (e) => this.setState({ cMonths: numV(e) }),
+      calcFirst: fmt(firstAmt), calcLoan: fmt(loanAmt), calcTotal: fmt(total),
+      calcNote: cTab === 'ipo' ? L({ az: 'Hesablama təxminidir. Dəqiq şərtlər bankdan asılıdır.', ru: 'Расчёт примерный. Точные условия зависят от банка.', en: 'Estimate only. Exact terms depend on the bank.' }) : L({ az: 'Hesablama təxminidir. Hissə-hissə ödəniş şərtlərini satıcı ilə dəqiqləşdirin.', ru: 'Расчёт примерный. Условия рассрочки уточняйте у продавца.', en: 'Estimate only. Confirm installment terms with the seller.' }),
       t, specs, langs, langCur, langOpen, langToggle, langClose, langChev, thumbs, strip, counter, similar: sim,
       mainStyle: 'width: 100%; height: 420px; border-radius: 12px; border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
       fullStyle: 'width: 100%; max-width: 1100px; height: 100%; max-height: 720px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transform-origin: center; transition: background-color .2s ease; background: ' + TINTS[idx],
