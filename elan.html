@@ -189,7 +189,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">{{t.title}}</span>
-<sc-if value="{{isCx}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 13px; font-weight: 600"><sc-if value="{{isSea}}" hint-placeholder-val="{{ false }}"><img src="seabreeze.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if><sc-if value="{{isSky}}" hint-placeholder-val="{{ true }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{cxName}}</span></sc-if>
+<sc-if value="{{isCx}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 12px 4px 4px; border-radius: 16px; background: #14243A; border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 13px; font-weight: 600"><sc-if value="{{isSky}}" hint-placeholder-val="{{ true }}"><img src="skyland.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 50%"></sc-if>{{cxName}}</span></sc-if>
 <span style="font-size: 14px; color: #6E747D">{{t.place}}</span>
 </div>
 <sc-if value="{{notSold}}" hint-placeholder-val="{{ true }}">
@@ -358,13 +358,11 @@ class Component extends DCLogic {
     const DB = {
       1018: ['250.000 AZN', 'flat', 2, 85, false, 'skyland', false, 6, 18, 'xatai'],
       1020: ['400.000 AZN', 'flat', 3, 120, false, 'skyland', true, 11, 18, 'xatai'],
-      1023: ['700.000 AZN', 'flat', 4, 200, false, 'skyland', true, 18, 18, 'xatai'],
-      1025: ['350.000 AZN', 'flat', 2, 95, false, 'seabreeze', true, 1, 9, 'nardaran'],
-      1026: ['1.200.000 AZN', 'villa', 5, 400, false, 'seabreeze', true, 0, 2, 'nardaran']
+      1023: ['700.000 AZN', 'flat', 4, 200, false, 'skyland', true, 18, 18, 'xatai']
     };
     let urlId = 0;
     try { urlId = parseInt(new URLSearchParams(window.location.search).get('id'), 10) || 0; } catch (e) {}
-    const CXN = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] };
+    const CXN = { skyland: ['Skyland Baku', 'skyland.png'] };
     const pickId = DB[urlId] ? urlId : (op && op.id ? op.id : 1020);
     if (DB[pickId]) {
       const d = DB[pickId];
@@ -500,9 +498,8 @@ class Component extends DCLogic {
     const sim = [
       { id: 1018, price: '250.000 AZN', title: { az: '2 otaqlı · 85 m²', ru: '2-комн. · 85 м²', en: '2-room · 85 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
       { id: 1023, price: '700.000 AZN', title: { az: '4 otaqlı · 200 m²', ru: '4-комн. · 200 м²', en: '4-room · 200 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
-      { id: 1025, price: '350.000 AZN', title: { az: '2 otaqlı · 95 m²', ru: '2-комн. · 95 м²', en: '2-room · 95 m²' }, sub: { az: 'Sea Breeze · Nardaran', ru: 'Sea Breeze · Нардаран', en: 'Sea Breeze · Nardaran' } }
     ].map((m) => ({ id: m.id, price: m.price, title: m.title[lang], sub: m.sub[lang], href: EVF === 'elan.html' ? EVF + '?id=' + m.id : EVF,
-      open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'], 1025: ['flat', 2, 95, 'seabreeze'] }[m.id]; const cxs = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
+      open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'] }[m.id]; const cxs = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
     const shareText = D.shareMsg[lang] + ' ' + pageUrl;
 
     return {
