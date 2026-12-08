@@ -15,15 +15,13 @@
     }
   }
 
-  // hero video: force muted autoplay (iOS)
-  var heroPlay = function () {
-    var all = document.querySelectorAll('video[data-hero]'); var v = all[0];
-    if (!v || v.__ok) return; v.__ok = 1;
-    for (var i = 0; i < all.length; i++) { all[i].muted = true; all[i].defaultMuted = true; all[i].playsInline = true; all[i].setAttribute('playsinline', ''); }
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  };
-  heroPlay(); new MutationObserver(heroPlay).observe(document.body, { childList: true, subtree: true });
-  document.addEventListener('touchstart', function () { var a = document.querySelectorAll('video[data-hero]'); var v = a[0]; if (v && v.paused && (!a[1] || a[1].paused)) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, { passive: true, once: true });
+  // one shared DOM observer, at most once per frame
+  var __ugScans = [scanImgLater], __ugRaf = 0;
+  function scanImgLater() { if (typeof scanImg === 'function') scanImg(); }
+  new MutationObserver(function () {
+    if (__ugRaf) return;
+    __ugRaf = requestAnimationFrame(function () { __ugRaf = 0; for (var i = 0; i < __ugScans.length; i++) __ugScans[i](); });
+  }).observe(document.body, { childList: true, subtree: true });
 
   // page leave fade
   var nativeVT = !!window.CSSViewTransitionRule;
@@ -50,7 +48,7 @@
     img.addEventListener('error', function () { img.style.opacity = ''; }, { once: true });
   };
   var scanImg = function () { var a = document.images; for (var i = 0; i < a.length; i++) fadeImg(a[i]); };
-  scanImg(); new MutationObserver(scanImg).observe(document.body, { childList: true, subtree: true });
+  scanImg();
 
   // scroll reveal for cards (Web Animations API: does not touch attributes)
   if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
@@ -68,5 +66,5 @@
     for (var i = 0; i < els.length; i++) if (!done.has(els[i])) io.observe(els[i]);
   };
   scan();
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  __ugScans.push(scan);
 })();
