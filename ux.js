@@ -50,7 +50,7 @@
       if (!en.isIntersecting || done.has(en.target)) return;
       done.add(en.target); io.unobserve(en.target);
       if (Date.now() - start < 700) return; // first screen already animates via CSS
-      en.target.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
+      en.target.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: EASE });
     });
   }, { threshold: 0.01 });
   var scan = function () {

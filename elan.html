@@ -29,20 +29,21 @@
 header{view-transition-name:ug-hdr}
 nav[aria-label="Alt menyu"]{view-transition-name:ug-nav}
 img{transition:opacity .45s ease}
-@keyframes ugPage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ugPage{from{opacity:0}to{opacity:1}}
 @keyframes ugDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes ugFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ugFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes ugFade{from{opacity:0}to{opacity:1}}
 x-dc>div{animation:ugPage .42s cubic-bezier(.16,1,.3,1) backwards}
 a,button,input,label,span[style*="border-radius"]{transition:background-color .24s cubic-bezier(.16,1,.3,1),color .24s cubic-bezier(.16,1,.3,1),border-color .24s cubic-bezier(.16,1,.3,1),box-shadow .28s cubic-bezier(.16,1,.3,1),transform .22s cubic-bezier(.16,1,.3,1),opacity .24s ease;-webkit-tap-highlight-color:transparent}
-a:active,button:active{transform:scale(.96);transition-duration:.08s}
+a:active,button:active{opacity:.7;transition-duration:.12s}
+.mrow:active{background:#F5F4F0}
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 [data-zoom]{touch-action:none}
 [role=listbox]{animation:ugDrop .18s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top left}
 [role=dialog]{animation:ugFade .26s ease backwards}
 article,section{animation:ugFadeUp .45s cubic-bezier(.16,1,.3,1) backwards}
 article{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}
-@media (hover:hover){article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,25,41,.10)}}
+@media (hover:hover){article:hover{box-shadow:0 14px 30px rgba(13,25,41,.10)}}
 input:focus{box-shadow:0 0 0 3px rgba(199,173,127,.35)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
@@ -230,7 +231,7 @@ a{color:#14243A}a:hover{color:#203752}
 </template>
 <script src="dc-lite.js?v=4"></script>
 <script src="zoom.js?v=1"></script>
-<script src="ux.js?v=2"></script>
+<script src="ux.js?v=3"></script>
 <script>
 
 class Component extends DCLogic {
@@ -444,7 +445,7 @@ class Component extends DCLogic {
       prev: () => go(idx - 1), next: () => go(idx + 1),
       fav, favLabel: fav ? D.removeFav[lang] : D.addFav[lang],
       starFill: fav ? '#C7AD7F' : 'none', starStroke: fav ? '#C7AD7F' : '#14243A', favBorder: fav ? '#C7AD7F' : '#E5E3DE',
-      toggleFav: (e) => { try { e.currentTarget.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); } catch (x) {} const nf = Object.assign({}, favs); if (fav) delete nf[ID]; else nf[ID] = true; try { window.localStorage.setItem('ugur_favs', JSON.stringify(nf)); } catch (e) {} this.setState({ favTick: Date.now() }); },
+      toggleFav: (e) => { const nf = Object.assign({}, favs); if (fav) delete nf[ID]; else nf[ID] = true; try { window.localStorage.setItem('ugur_favs', JSON.stringify(nf)); } catch (e) {} this.setState({ favTick: Date.now() }); },
       shareLink: 'https://wa.me/?text=' + encodeURIComponent(shareText),
       doShare: (e) => { try { if (navigator.share) { if (e && e.preventDefault) e.preventDefault(); navigator.share({ title: 'UĞURGROUP.AZ · №' + ID, text: D.shareMsg[lang], url: pageUrl }).catch(() => {}); } } catch (x) {} },
       waText: t.msg,
