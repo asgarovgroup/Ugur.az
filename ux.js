@@ -37,6 +37,23 @@
     try { if (dir) sessionStorage.setItem('ug_dir', dir); } catch (x) {}
   }, true);
 
+
+  // Haqqımızda: come back to the same place after a sheet opened from here is closed
+  if (/haqqimizda\.html$/.test(location.pathname)) {
+    var hy = null;
+    try { hy = sessionStorage.getItem('ug_hy'); sessionStorage.removeItem('ug_hy'); } catch (e) {}
+    var hyGo = function (y) {
+      if (!(y > 0)) return;
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      var n = 0, stop = false;
+      window.addEventListener('touchstart', function () { stop = true; }, { passive: true, once: true });
+      var go = function () { if (stop) return; n++; try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } if (n < 12) setTimeout(go, 80); };
+      go();
+    };
+    if (hy) hyGo(+hy);
+    window.addEventListener('pageshow', function (ev) { if (!ev.persisted) return; var v = null; try { v = sessionStorage.getItem('ug_hy'); sessionStorage.removeItem('ug_hy'); } catch (e) {} if (v) hyGo(+v); });
+  }
+
   // keep the listing position when coming back from an ad
   var path = location.pathname, isHome = /(\/|index\.html)$/.test(path), isAd = /elan\.html$/.test(path);
   if (isHome) {

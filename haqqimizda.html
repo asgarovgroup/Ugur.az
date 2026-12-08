@@ -111,7 +111,6 @@ a{color:#14243A}a:hover{color:#203752}
 <div aria-hidden="true" style="width: 44px; height: 44px; margin-bottom: 0"></div>
 <h1 style="margin: 0; color: #FFFFFF; font-size: clamp(20px, 5.4vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -0.3px; max-width: 720px"><span style="color: #C7AD7F">Uğur Group</span> {{t.h1}}</h1>
 <p style="margin: 0; color: #C9D0DA; font-size: 15px; line-height: 1.6; max-width: 680px">{{t.lead}}</p>
-<div style="display: flex; gap: 8px; margin-top: 8px; max-width: 520px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="index.html" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #C7AD7F; border-radius: 10px; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
 </div>
 </section>
 
@@ -156,6 +155,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-for>
 </div>
+<div style="display: flex; gap: 8px; margin-top: 4px; max-width: 560px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="index.html" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #14243A; border-radius: 12px; background: #14243A; color: #FFFFFF; box-shadow: 0 6px 16px rgba(20, 36, 58, 0.16); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 16px">
@@ -213,7 +213,7 @@ a{color:#14243A}a:hover{color:#203752}
 </template>
 <script src="dc-lite.js?v=4"></script>
 <script src="zoom.js?v=1"></script>
-<script src="ux.js?v=13"></script>
+<script src="ux.js?v=14"></script>
 <script>
 
 class Component extends DCLogic {
@@ -272,7 +272,7 @@ class Component extends DCLogic {
       { name: pick({ az: 'Ayxan Əsgərov', ru: 'Айхан Асгаров', en: 'Aykhan Asgarov' }), role },
       { name: pick({ az: 'Yusif Qəribov', ru: 'Юсиф Гарибов', en: 'Yusif Garibov' }), role }
     ];
-    const go = (what) => () => { try { window.sessionStorage.removeItem('ug_menu'); if (what) window.sessionStorage.setItem('ug_open', what); else window.sessionStorage.removeItem('ug_open'); } catch (e) {} };
+    const go = (what) => () => { try { window.sessionStorage.removeItem('ug_menu'); if (what) { window.sessionStorage.setItem('ug_open', what); window.sessionStorage.setItem('ug_ret', '1'); window.sessionStorage.setItem('ug_hy', String(window.scrollY || 0)); } else window.sessionStorage.removeItem('ug_open'); } catch (e) {} };
     const heroBtns = [
       { label: pick({ az: 'Alış', ru: 'Покупка', en: 'Buy' }), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4', go: go('') },
       { label: pick({ az: 'Satış', ru: 'Продажа', en: 'Sell' }), icon: 'M3 11 L12 4 L21 11 V20 H3 Z M9 20 V14 H15 V20', go: go('sell') },
