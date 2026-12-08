@@ -23,6 +23,20 @@
     __ugRaf = requestAnimationFrame(function () { __ugRaf = 0; for (var i = 0; i < __ugScans.length; i++) __ugScans[i](); });
   }).observe(document.body, { childList: true, subtree: true });
 
+  // slide direction for page transitions (like an app): forward = in from the right, back = out to the right
+  window.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    var href = a.getAttribute('href') || '';
+    if (/^(#|mailto:|tel:|https?:)/i.test(href)) return;
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var to = (href.split(/[?#]/)[0].split('/').pop() || 'index.html');
+    if (!/\.html$/.test(to)) return;
+    var dir = to === 'index.html' && here !== 'index.html' ? 'back' : (/qayıt/i.test(a.getAttribute('aria-label') || '') ? 'back' : (to !== here || to === 'elan.html' ? 'fwd' : ''));
+    try { if (dir) sessionStorage.setItem('ug_dir', dir); } catch (x) {}
+  }, true);
+
   // keep the listing position when coming back from an ad
   var path = location.pathname, isHome = /(\/|index\.html)$/.test(path), isAd = /elan\.html$/.test(path);
   if (isHome) {

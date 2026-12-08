@@ -28,13 +28,28 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>header{padding-top:env(safe-area-inset-top)}nav[aria-label="Alt menyu"]{padding-bottom:env(safe-area-inset-bottom)}body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#14243A;z-index:9990;pointer-events:none}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"UĞURGROUP.AZ","url":"https://asgarovgroup.github.io/Ugur.az/","logo":"https://asgarovgroup.github.io/Ugur.az/og.png","image":"https://asgarovgroup.github.io/Ugur.az/og.png","email":"ugurgroup@gmail.com","areaServed":["Bakı","Abşeron"],"address":{"@type":"PostalAddress","addressLocality":"Bakı","addressCountry":"AZ"},"sameAs":["https://instagram.com/ugurgroup.az"]}</script>
+<style>
+::view-transition-image-pair(root){isolation:auto}
+html.vt-fwd::view-transition-old(root),html.vt-fwd::view-transition-new(root),html.vt-back::view-transition-old(root),html.vt-back::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.24,1);animation-fill-mode:both;mix-blend-mode:normal}
+html.vt-fwd::view-transition-old(root){animation-name:ugOutL;z-index:1}
+html.vt-fwd::view-transition-new(root){animation-name:ugInR;z-index:2}
+html.vt-back::view-transition-old(root){animation-name:ugOutR;z-index:2}
+html.vt-back::view-transition-new(root){animation-name:ugInL;z-index:1}
+@keyframes ugInR{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ugOutL{from{transform:none;filter:brightness(1)}to{transform:translateX(-30%);filter:brightness(.82)}}
+@keyframes ugOutR{from{transform:none}to{transform:translateX(100%)}}
+@keyframes ugInL{from{transform:translateX(-30%);filter:brightness(.82)}to{transform:none;filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){html.vt-fwd::view-transition-old(root),html.vt-fwd::view-transition-new(root),html.vt-back::view-transition-old(root),html.vt-back::view-transition-new(root){animation:none}}
+</style>
+<script>(function(){var h=document.documentElement,first=1;function set(back){var d='';try{d=sessionStorage.getItem('ug_dir')||'';sessionStorage.removeItem('ug_dir')}catch(e){}if(!d&&back)d='back';h.classList.remove('vt-fwd','vt-back');if(d)h.classList.add('vt-'+d)}
+var trav=function(){try{return window.navigation&&navigation.activation&&navigation.activation.navigationType==='traverse'}catch(e){return false}};
+set(trav());addEventListener('pagereveal',function(){if(first){first=0;return}set(true)});})();</script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 /* --- smooth UI --- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
-header{view-transition-name:ug-hdr}
 nav[aria-label="Alt menyu"]{view-transition-name:ug-nav}
 img{transition:opacity .45s ease}
 @keyframes ugPage{from{opacity:0}to{opacity:1}}
@@ -484,7 +499,7 @@ a{color:#14243A}a:hover{color:#203752}
 </template>
 <script src="dc-lite.js?v=4"></script>
 <script src="zoom.js?v=1"></script>
-<script src="ux.js?v=11"></script>
+<script src="ux.js?v=12"></script>
 <script>
 
 class Component extends DCLogic {
