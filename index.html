@@ -541,6 +541,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <div style="display: flex; flex-direction: column; gap: 22px">
 <span style="color: #C7AD7F; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase">{{t.devKicker}}</span>
 <h2 style="margin: -10px 0 0; font-size: 26px; line-height: 1.25; font-weight: 600; color: #14243A; letter-spacing: -0.2px">{{t.devTitle}}</h2>
+<p style="margin: -12px 0 0; font-size: 15px; line-height: 1.55; color: #8A9099">{{t.devLead}}</p>
 <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; color: #292D32">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8A9099">{{t.devGetTitle}}</span>
 <span style="display: flex; align-items: flex-start; gap: 12px"><span style="flex: 0 0 auto; margin-top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #14243A; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{{t.devGet1}}</span>
@@ -720,9 +721,10 @@ class Component extends DCLogic {
       premBest: { az: 'Ən çox seçilən', ru: 'Чаще выбирают', en: 'Most popular' },
       premChosen: { az: 'Seçildi ✓ Seçiminiz WhatsApp mesajına əlavə olunacaq.', ru: 'Выбрано ✓ Ваш выбор будет добавлен в сообщение WhatsApp.', en: 'Selected ✓ Your choice will be added to the WhatsApp message.' },
 
-      devCta: { az: 'Əməkdaşlıq — inşaat şirkətləri', ru: 'Сотрудничество — строительные компании', en: 'Partnership — developers' },
+      devCta: { az: 'Əməkdaşlıq — yaşayış kompleksləri', ru: 'Сотрудничество — жилые комплексы', en: 'Partnership — residential complexes' },
       devSheet: { az: 'Əməkdaşlıq', ru: 'Сотрудничество', en: 'Partnership' },
-      devKicker: { az: 'İnşaat şirkətləri üçün', ru: 'Строительным компаниям', en: 'For developers' },
+      devKicker: { az: 'Yaşayış kompleksləri üçün', ru: 'Для жилых комплексов', en: 'For residential complexes' },
+      devLead: { az: 'Tikilməkdə olan və ya artıq hazır yaşayış kompleksinin satışında sizə kömək edirik.', ru: 'Помогаем с продажей жилого комплекса, который строится или уже готов.', en: 'We help sell residential complexes, whether under construction or already completed.' },
       devTitle: { az: 'Yaşayış kompleksinizi Uğur Group-da təqdim edin', ru: 'Представьте ваш жилой комплекс на Uğur Group', en: 'Present your residential complex on Uğur Group' },
       devGetTitle: { az: 'Nə əldə edirsiniz', ru: 'Что вы получаете', en: 'What you get' },
       devGet1: { az: '«Yaşayış kompleksləri» bölməsində şirkətinizin loqosu ilə xüsusi kompleks kartı', ru: 'Отдельная карточка комплекса с логотипом вашей компании в разделе «Жилые комплексы»', en: 'A dedicated complex card with your company logo in the “Residential complexes” section' },
