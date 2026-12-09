@@ -410,13 +410,7 @@ class Component extends DCLogic {
     };
     const fmt = (v) => { const d = String(v || '').replace(/\D/g, '').replace(/^0+/, ''); return d.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
 
-    const seed = [
-      { id: 1026, views: 980, wa: 27, price: '1.200.000', kind: 'villa', rooms: '5', area: '400', floor: '2', tikili: 'new', district: 'sabunchu', premium: true, ren: true, kupca: true, published: true, sold: false, photos: 8, video: '', desc: { az: 'Sabunçu rayonunda villa.', ru: '', en: '' } },
-      { id: 1025, views: 640, wa: 15, price: '350.000', kind: 'flat', rooms: '2', area: '95', floor: '6 / 12', tikili: 'new', district: 'sabunchu', premium: false, ren: true, kupca: true, published: true, sold: false, photos: 6, video: '', desc: { az: 'Yeni tikilidə mənzil.', ru: '', en: '' } },
-      { id: 1023, views: 1240, wa: 38, price: '700.000', kind: 'flat', rooms: '4', area: '200', floor: '18 / 22', tikili: 'new', district: 'xatai', premium: true, ren: true, kupca: true, published: true, sold: false, photos: 6, video: '', desc: { az: 'Skyland Baku.', ru: '', en: '' } },
-      { id: 1020, views: 1785, wa: 52, price: '400.000', kind: 'flat', rooms: '3', area: '120', floor: '14 / 25', tikili: 'new', district: 'xatai', premium: false, ren: true, kupca: true, published: true, sold: false, photos: 14, video: 'https://youtu.be/', desc: { az: 'Skyland Baku. Nərimanov rayonunda, yeni tikilidə təmirli 3 otaqlı mənzil.', ru: '', en: '' } },
-      { id: 1018, views: 520, wa: 11, price: '250.000', kind: 'flat', rooms: '2', area: '85', floor: '9 / 16', tikili: 'new', district: 'xatai', premium: false, ren: true, kupca: true, published: true, sold: false, photos: 5, video: '', desc: { az: 'Skyland Baku.', ru: '', en: '' } }
-    ];
+    const seed = [];
     const FB = window.UGFB || null;
     if (FB && !this._fbInit) {
       this._fbInit = true;
@@ -425,8 +419,11 @@ class Component extends DCLogic {
         FB.load().then((d) => {
           const cur = this.state || {};
           const patch = { user: u.email, view: (cur.view && cur.view !== 'login') ? cur.view : 'list', busy: false, password: '' };
-          if (d && Array.isArray(d.items)) patch.items = d.items;
-          if (d && Array.isArray(d.ads)) patch.ads = d.ads;
+          const demoIds = [1026, 1025, 1023, 1020, 1018], demoAds = ['Skyland Baku', 'Elan №1023', 'Elan №1026'];
+          const wipe = {};
+          if (d && Array.isArray(d.items)) { const demo = d.items.length && d.items.every((x) => demoIds.indexOf(x.id) !== -1); patch.items = demo ? [] : d.items; if (demo) wipe.items = []; }
+          if (d && Array.isArray(d.ads)) { const demo = d.ads.length && d.ads.every((x) => demoAds.indexOf(x.name) !== -1); patch.ads = demo ? [] : d.ads; if (demo) wipe.ads = []; }
+          if (wipe.items || wipe.ads) FB.save(wipe).catch(() => {});
           this.setState(patch);
         }).catch(() => this.setState({ user: u.email, view: 'list', busy: false }));
       });
@@ -546,11 +543,8 @@ class Component extends DCLogic {
     let adsList = st.ads;
     if (!adsList) {
       try { adsList = JSON.parse(window.localStorage.getItem('ug_ads') || 'null'); } catch (e) {}
-      if (!adsList) adsList = [
-        { id: 1, type: 'banner', name: 'Skyland Baku', start: iso(new Date(today.getTime() - 3 * DAY)), days: 30, paused: false },
-        { id: 2, type: 'premium', name: 'Elan №1023', start: iso(new Date(today.getTime() - 2 * DAY)), days: 7, paused: false },
-        { id: 3, type: 'premium', name: 'Elan №1026', start: iso(new Date(today.getTime() - 40 * DAY)), days: 30, paused: false }
-      ];
+      if (adsList && adsList.length && adsList.every((x) => ['Skyland Baku', 'Elan №1023', 'Elan №1026'].indexOf(x.name) !== -1)) adsList = null;
+      if (!adsList) adsList = [];
     }
     const saveAds = (list, extra) => { try { window.localStorage.setItem('ug_ads', JSON.stringify(list)); } catch (e) {} this.setState(Object.assign({ ads: list }, extra || {})); persist({ ads: list }); };
     let activeCount = 0;
@@ -627,7 +621,7 @@ class Component extends DCLogic {
         if (!f.price) { this.setState({ formError: true }); return; }
         let next;
         if (st.editing) next = items.map((x) => (x.id === st.editing ? Object.assign({}, f, { id: x.id }) : x));
-        else next = [Object.assign({}, f, { id: Math.max.apply(null, items.map((x) => x.id).concat([1024])) + 1 })].concat(items);
+        else next = [Object.assign({}, f, { id: Math.max.apply(null, items.map((x) => x.id).concat([1000])) + 1 })].concat(items);
         putItems(next, { view: 'list', f: null, editing: null, toast: t.savedMsg });
       }
     };
