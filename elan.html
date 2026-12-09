@@ -138,7 +138,7 @@ body{background:#14243A!important}
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
 <div style="grid-column: 1 / span 4; position: relative; overflow: hidden; border-radius: 12px">
-<button type="button" onClick="{{openGallery}}" onTouchStart="{{swS}}" onTouchMove="{{swM}}" onTouchEnd="{{swE}}" onTouchCancel="{{swE}}" aria-label="{{t.openPhotos}}" style="{{mainStyle}}"><sc-if value="{{noImg}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></sc-if></button>
+<button type="button" onClick="{{openGallery}}" onTouchStart="{{swS}}" onTouchMove="{{swM}}" onTouchEnd="{{swE}}" onTouchCancel="{{swE}}" aria-label="{{t.openPhotos}}" style="{{mainStyle}}"><sc-if value="{{noImg}}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; align-items: center; gap: 10px"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg><span style="font-size: 14px; font-weight: 500; letter-spacing: .4px; color: #A7ADB6">{{t.photoSoon}}</span></span></sc-if></button>
 <button class="ph-nav" type="button" onClick="{{prev}}" aria-label="{{t.prevPhoto}}" style="position: absolute; left: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <button class="ph-nav" type="button" onClick="{{next}}" aria-label="{{t.nextPhoto}}" style="position: absolute; right: 14px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 25, 41, 0.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 <span style="position: absolute; bottom: 14px; right: 14px; background: #FFFFFF; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">{{counter}}</span>
@@ -253,7 +253,7 @@ body{background:#14243A!important}
 <sc-for list="{{similar}}" as="m" hint-placeholder-count="3">
 <a href="{{m.href}}" onClick="{{m.open}}" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden; text-decoration: none; color: #292D32">
 <div style="height: 120px; background: #14243A; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{m.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{m.img}}" alt="" loading="lazy" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{m.noImg}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: #E2E6EB; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg></span></sc-if>
+<sc-if value="{{m.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{m.img}}" alt="" loading="lazy" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{m.noImg}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; inset: 0; background: linear-gradient(145deg, #1E3556 0%, #14243A 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-bottom: 30px; box-sizing: border-box"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg><span style="font-size: 11px; font-weight: 500; letter-spacing: .4px; color: #A7ADB6">{{t.photoSoon}}</span></span></sc-if>
 <span style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{m.id}}</span>
 </div>
 <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px">
@@ -348,6 +348,7 @@ class Component extends DCLogic {
       calcTotal: { az: 'Ümumi ödəniş', ru: 'Всего выплат', en: 'Total paid' },
       similar: { az: 'Oxşar evlər', ru: 'Похожие дома', en: 'Similar homes' },
       soldBadge: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
+      photoSoon: { az: 'Şəkil tezliklə', ru: 'Фото скоро', en: 'Photo coming soon' },
       sold: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
       soldTitle: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
       soldText: { az: 'Elan arxivdədir. Oxşar evlərə baxa bilərsiniz.', ru: 'Объявление в архиве. Посмотрите похожие дома.', en: 'This listing is archived. Take a look at similar homes.' },
@@ -474,11 +475,11 @@ class Component extends DCLogic {
     const langToggle = () => this.setState({ langOpen: !(this.state || {}).langOpen });
     const langClose = () => this.setState({ langOpen: false });
     const langChev = 'display: block; transition: transform .25s cubic-bezier(.16,1,.3,1); transform: rotate(' + (langOpen ? 180 : 0) + 'deg)';
-    const TINTS = ['#B9C4D6', '#C9B99A', '#A9B8C9', '#BFAF92', '#B3BFCF', '#C4B597', '#ADBACB', '#C7B89C', '#B6C1D2', '#C2B394', '#AFBCCD', '#C9BB9F', '#B1BED0', '#C0B092'];
+    const TINTS = Array.from({ length: 8 }, (_, k) => 'linear-gradient(145deg, ' + ['#1E3556', '#22395C', '#1B3150', '#203A5E'][k % 4] + ' 0%, #14243A 100%)');
     const IMGN = {1018: 1, 1020: 2, 1023: 3, 1027: 4, 1028: 5, 1029: 6, 1030: 7, 1031: 8, 1032: 9, 1033: 10, 1034: 11, 1035: 12, 1036: 13, 1037: 14, 1038: 15};
     const PH0 = (IMGN[ID] || 1) - 1;
     const PHOTOS = Array.from({ length: 15 }, (_, k) => 'img/sk_' + String(((PH0 + k) % 15) + 1).padStart(2, '0') + '.webp');
-    const HASIMG = [1027, 1031, 1035, 1037, 1038].indexOf(ID) === -1;
+    const HASIMG = false;
     const bg = (i) => HASIMG ? 'url(' + PHOTOS[i] + ') center / cover no-repeat #14243A' : TINTS[i % TINTS.length];
     const N = HASIMG ? PHOTOS.length : TINTS.length;
     const idx = ((st.photo || 0) % N + N) % N;
@@ -536,7 +537,7 @@ class Component extends DCLogic {
     const sim = [
       { id: 1018, price: '250.000 AZN', title: { az: '2 otaqlı · 85 m²', ru: '2-комн. · 85 м²', en: '2-room · 85 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
       { id: 1023, price: '700.000 AZN', title: { az: '4 otaqlı · 200 m²', ru: '4-комн. · 200 м²', en: '4-room · 200 m²' }, sub: { az: 'Yeni tikili · Xətai r.', ru: 'Новостройка · Хатаинский р-н', en: 'New build · Khatai' } },
-    ].map((m) => ({ hasImg: [1027, 1031, 1035, 1037, 1038].indexOf(m.id) === -1, noImg: [1027, 1031, 1035, 1037, 1038].indexOf(m.id) !== -1, img: 'img/sk_' + String(IMGN[m.id] || 1).padStart(2, '0') + '.webp', id: m.id, price: m.price, title: m.title[lang], sub: m.sub[lang], href: EVF === 'elan.html' ? EVF + '?id=' + m.id : EVF,
+    ].map((m) => ({ hasImg: false, noImg: true, img: 'img/sk_' + String(IMGN[m.id] || 1).padStart(2, '0') + '.webp', id: m.id, price: m.price, title: m.title[lang], sub: m.sub[lang], href: EVF === 'elan.html' ? EVF + '?id=' + m.id : EVF,
       open: () => { const p = { 1018: ['flat', 2, 85, 'skyland'], 1023: ['flat', 4, 200, 'skyland'] }[m.id]; const cxs = { skyland: ['Skyland Baku', 'skyland.png'], seabreeze: ['Sea Breeze', 'seabreeze.png'] }[p[3]]; try { window.localStorage.setItem('ugur_open', JSON.stringify({ id: m.id, price: m.price, kind: p[0], r: p[1], a: p[2], sold: false, cx: p[3], cxName: cxs[0], cxLogo: cxs[1] })); } catch (e) {} this.setState({ fav: null, photo: 0, ref: m.id }); try { window.scrollTo(0, 0); } catch (e) {} } }));
     const shareText = D.shareMsg[lang] + ' ' + pageUrl;
 
