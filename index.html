@@ -415,9 +415,9 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 </div>
 <a href="{{l.href}}" onClick="{{l.open}}" style="display: flex; flex-direction: column; text-decoration: none; color: #292D32">
 <div class="el-body" style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px">
-<span class="el-price" style="font-size: 20px; font-weight: 700; color: #14243A">{{l.price}}</span>
+<span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span class="el-price" style="font-size: 20px; font-weight: 700; color: #14243A">{{l.price}}</span><span class="el-ppm" style="font-size: 12px; font-weight: 600; color: #8A6D3B">{{l.ppm}}</span></span>
 <span class="el-title" style="font-size: 15px; font-weight: 500">{{l.title}}</span>
-<span class="el-sub" style="font-size: 13px; color: #6E747D">{{l.sub}}</span>
+<span class="el-sub" style="font-size: 13px; color: #6E747D">{{l.sub}}</span><span class="el-facts" style="display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; font-size: 12px; color: #4A5260"><sc-if value="{{l.hasFl}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"></path></svg>{{l.fl}}</span></sc-if><span style="display: inline-flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="6" rx="1.5"></rect><path d="M17 7h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-7v3"></path><rect x="10" y="15" width="4" height="6" rx="1"></rect></svg>{{l.renLabel}}</span></span>
 </div>
 </a>
 <div class="el-foot" style="padding: 0 18px 18px">
@@ -1028,6 +1028,7 @@ class Component extends DCLogic {
       const msg = L({ az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }) + id + ' — ' + title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + id;
       return {
         href: EVF === 'elan.html' ? EVF + '?id=' + id : EVF,
+        ppm: '≈ ' + Math.round(num(price) / (a || 1)).toLocaleString('de-DE') + ' AZN/m²', fl: floor ? floor + '/' + floors : '', hasFl: !!floor, renLabel: ren ? L({ az: 'Təmirli', ru: 'С ремонтом', en: 'Renovated' }) : L({ az: 'Təmirsiz', ru: 'Без ремонта', en: 'Not renovated' }), flWord: L({ az: 'mərtəbə', ru: 'этаж', en: 'floor' }),
         noImg: true, hasImg: false, img: 'img/sk_' + String(({1018: 1, 1020: 2, 1023: 3, 1027: 4, 1028: 5, 1029: 6, 1030: 7, 1031: 8, 1032: 9, 1033: 10, 1034: 11, 1035: 12, 1036: 13, 1037: 14, 1038: 15})[id] || 1).padStart(2, '0') + '.webp', id, price, title, sub, premium: premium && !sold, sold: !!sold, notSold: !sold, isCx: !!cx, isSky: cx === 'skyland', isSea: cx === 'seabreeze', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '', meta, fav: !!favs[id],
         favLabel: favs[id] ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et',
         starFill: favs[id] ? '#C7AD7F' : 'none', starStroke: favs[id] ? '#C7AD7F' : '#14243A',
