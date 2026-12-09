@@ -98,7 +98,8 @@ body{margin:0;background:#EEF0F3}
 #axtaris>div{gap:16px!important}
 
 body{background:#14243A!important}
-.dark-page{background:#14243A!important}
+.dark-page{background:#14243A!important;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.dark-page>footer{margin-top:auto}
 .dark-page .cx-band{background:linear-gradient(180deg,#1A2E4A 0%,#14243A 100%)!important;border-top-color:rgba(199,173,127,.55)!important;border-bottom-color:rgba(199,173,127,.55)!important}
 .dark-page .cx-band h2{color:#C7AD7F!important}
 .dark-page .cx-band>div:first-child>a{color:#FFFFFF!important}
@@ -454,7 +455,7 @@ body:has(.ug-sub) nav[aria-label="Alt menyu"]{z-index:40!important}
 </sc-if>
 
 <footer style="background: #0D1929; color: #A7ADB6">
-<div style="max-width: 1200px; margin: 0 auto; padding: 22px 24px calc(96px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 22px 24px calc(80px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 4px; font-size: 13px">
 <span style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><svg width="23.1" height="24.7" viewBox="300 236 424 454" aria-hidden="true"><g fill="none" stroke="#C7AD7F" stroke-linejoin="miter"><polyline points="353,446 353,681.5 671,681.5 671,446" stroke-width="7.68"></polyline><polyline points="365,446 365,668.5 659,668.5 659,446" stroke-width="7.68"></polyline><polyline points="311,446 512,245 713,446" stroke-width="10.8"></polyline><line x1="307" y1="446" x2="438" y2="446" stroke-width="10.8"></line><line x1="586" y1="446" x2="717" y2="446" stroke-width="10.8"></line><line x1="441" y1="388.5" x2="583" y2="388.5" stroke-width="9.6"></line><line x1="430" y1="401" x2="594" y2="401" stroke-width="7.2"></line></g><g fill="#FFFFFF" stroke="#C7AD7F" stroke-width="10.8" stroke-linejoin="miter"><polygon points="328,446 512,262 696,446 639.5,446 512,318.5 384.5,446"></polygon><polygon points="377.5,446 435.5,446 512,522.5 588.5,446 646.5,446 537.5,555 537.5,668.5 486.5,668.5 486.5,555"></polygon></g></svg><span style="font-family: Montserrat, Inter, sans-serif; font-size: 15.3px; font-weight: 600; letter-spacing: 1.5px; color: #FFFFFF; line-height: 1.1; white-space: nowrap">UĞUR GROUP</span></span>
 <span>{{t.footer}}</span>
 <a href="{{generalLink}}" onClick="{{waOff}}" style="color: #A7ADB6; text-decoration: none">+994 99 *** 90 90</a>
