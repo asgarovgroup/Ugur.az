@@ -256,104 +256,104 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.areaTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
-<div style="flex: 0 0 auto; padding: 12px 16px">
-<label class="srch" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: #EEF0F3; border: 1px solid #E5E3DE">
+<div style="flex: 0 0 auto; padding: 10px 16px">
+<label class="srch" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 10px; background: #EEF0F3; border: 1px solid #E5E3DE">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
 <input type="text" placeholder="{{t.areaSearch}}" value="{{areaQ}}" onInput="{{setAreaQ}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #14243A; font: inherit; font-size: 15px"></label>
 </div>
-<div style="flex: 1 1 auto; overflow-y: auto; padding: 0 16px 16px; -webkit-overflow-scrolling: touch">
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; -webkit-overflow-scrolling: touch">
 <sc-for list="{{areaGroups}}" as="g" hint-placeholder-count="3">
-<div style="border-bottom: 1px solid #EFEDE8; padding: 6px 0">
-<div style="display: flex; align-items: center; min-height: 52px">
-<button type="button" onClick="{{g.toggle}}" aria-label="{{g.name}}" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-start; border: 0; background: transparent; padding: 0; cursor: pointer"><span style="{{g.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{g.mark}}" stroke-width="3" aria-hidden="true"><path d="{{g.path}}"></path></svg></span></button>
-<button type="button" onClick="{{g.expand}}" aria-expanded="{{g.open}}" style="flex: 1; min-width: 0; height: 52px; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; cursor: pointer">
-<span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 700; color: #14243A">{{g.name}}</span>
+<div style="{{g.card}}">
+<div style="display: flex; align-items: center; min-height: 46px; padding: 0 12px">
+<button type="button" onClick="{{g.toggle}}" aria-label="{{g.name}}" style="flex: none; width: 38px; height: 44px; display: flex; align-items: center; justify-content: flex-start; border: 0; background: transparent; padding: 0; cursor: pointer"><span style="{{g.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{g.mark}}" stroke-width="3" aria-hidden="true"><path d="{{g.path}}"></path></svg></span></button>
+<button type="button" onClick="{{g.expand}}" aria-expanded="{{g.open}}" style="flex: 1; min-width: 0; height: 46px; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; cursor: pointer">
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 700; color: #14243A">{{g.name}}</span>
 <sc-if value="{{g.hasCount}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #C7AD7F">{{g.countLabel}}</span></sc-if>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{g.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
-<sc-if value="{{g.open}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 0 6px 18px">
+<sc-if value="{{g.open}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 12px 8px 22px; border-top: 1px solid rgba(255,255,255,.06)">
 <sc-for list="{{g.subs}}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{c.toggle}}" style="width: 100%; min-height: 46px; display: flex; align-items: center; gap: 14px; border: 0; background: transparent; padding: 0 0 0 4px; text-align: left; font: inherit; cursor: pointer">
+<button type="button" onClick="{{c.toggle}}" style="width: 100%; min-height: 42px; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0 0 0 4px; text-align: left; font: inherit; cursor: pointer">
 <span style="{{c.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14243B" stroke-width="3" aria-hidden="true"><path d="{{c.path}}"></path></svg></span>
-<span style="font-size: 15px; color: #292D32">{{c.name}}</span></button>
+<span style="font-size: 14.5px; color: #292D32">{{c.name}}</span></button>
 </sc-for>
 </div></sc-if>
 </div>
 </sc-for>
 <sc-if value="{{areaEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px 0; text-align: center; color: #6E747D; font-size: 14px">{{t.noArea}}</div></sc-if>
 </div>
-<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
-<button type="button" onClick="{{resetArea}}" style="flex: 1; height: 52px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
-<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700">{{showLabel}}</a>
+<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 10px 16px 12px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<button type="button" onClick="{{resetArea}}" style="flex: 1; height: 46px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
+<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700">{{showLabel}}</a>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{filterOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{t.filters}}" class="dk" style="{{sheetStyle}}">
-<div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
+<div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 10px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
 </div>
-<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 26px">
-<div role="group" aria-label="{{t.sortTitle}}" style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.sortTitle}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{sorts}}" as="so" hint-placeholder-count="3"><button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}">{{so.label}}</button></sc-for></div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 16px">
+<div role="group" aria-label="{{t.sortTitle}}" style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.sortTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{sorts}}" as="so" hint-placeholder-count="3"><button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{so.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.tikili}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{tikiliChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.tikili}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{tikiliChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.rooms}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{otaqChips}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.rooms}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{otaqChips}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.price}}</span>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.price}}</span>
 <div style="display: flex; gap: 10px">
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
-<input type="text" inputmode="numeric" placeholder="0" value="{{min}}" onChange="{{setMin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.max}}
-<input type="text" inputmode="numeric" placeholder="{{t.noLimit}}" value="{{max}}" onChange="{{setMax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="0" value="{{min}}" onChange="{{setMin}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.max}}
+<input type="text" inputmode="numeric" placeholder="{{t.noLimit}}" value="{{max}}" onChange="{{setMax}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{priceChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{priceChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.renTitle}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{renChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.renTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{renChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.areaM2}}</span>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.areaM2}}</span>
 <div style="display: flex; gap: 10px">
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
-<input type="text" inputmode="numeric" placeholder="—" value="{{amin}}" onChange="{{setAmin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.maks}}
-<input type="text" inputmode="numeric" placeholder="—" value="{{amax}}" onChange="{{setAmax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{amin}}" onChange="{{setAmin}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.maks}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{amax}}" onChange="{{setAmax}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.floorTitle}}</span>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.floorTitle}}</span>
 <div style="display: flex; gap: 10px">
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.min}}
-<input type="text" inputmode="numeric" placeholder="—" value="{{fmin}}" onChange="{{setFmin}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
-<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E747D">{{t.maks}}
-<input type="text" inputmode="numeric" placeholder="—" value="{{fmax}}" onChange="{{setFmax}}" style="height: 48px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.min}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{fmin}}" onChange="{{setFmin}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6E747D">{{t.maks}}
+<input type="text" inputmode="numeric" placeholder="—" value="{{fmax}}" onChange="{{setFmax}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 15px; outline: 0"></label>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{floorChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{floorChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.seller}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{sellerChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.seller}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{sellerChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 700; color: #14243A">{{t.byNumber}}</span>
-<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 10px; background: #EEF0F3; border: 1px solid #E5E3DE">
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.byNumber}}</span>
+<label style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 10px; background: #EEF0F3; border: 1px solid #E5E3DE">
 <span style="font-size: 15px; font-weight: 600; color: #8A9099">№</span>
 <input type="text" inputmode="numeric" aria-label="{{t.byNumber}}" placeholder="{{t.byNumber}}" value="{{idQuery}}" onChange="{{setIdQuery}}" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15px; color: #292D32; background: transparent"></label>
 </div>
 </div>
-<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
-<button type="button" onClick="{{resetFilters}}" style="flex: 1; height: 52px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
-<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700">{{showLabel}}</a>
+<div style="flex: 0 0 auto; display: flex; gap: 10px; padding: 10px 16px 12px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
+<button type="button" onClick="{{resetFilters}}" style="flex: 1; height: 46px; border: 1px solid #14243A; border-radius: 12px; background: #FFFFFF; color: #14243A; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.reset}}</button>
+<a href="#elanlar" onClick="{{showResults}}" style="flex: 1.4; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700">{{showLabel}}</a>
 </div>
 </div>
 </sc-if>
@@ -515,12 +515,12 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <div style="background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #14243B; background: #C7AD7F; padding: 5px 9px; border-radius: 5px">PREMIUM</span></div>
 <span style="font-size: 14px; line-height: 1.55; color: #4A5260">{{t.adPrD}}</span>
-<span style="font-size: 14px; font-weight: 700; color: #8A6D3B">{{t.adPrP}}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #8A6D3B">{{t.adPrP}}<span style="font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #14243B; background: #C7AD7F; padding: 2px 7px; border-radius: 6px; line-height: 1.3">30 {{t.dayW}} · {{t.premBest}}</span></span>
 <a href="#" onClick="{{adPremToggle}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">{{t.adPrBtn}}</a>
 <sc-if value="{{adPremOpen}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px; padding: 14px; border-radius: 12px; background: #EEF0F3">
 <div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E747D">{{t.adPrCode}}<button type="button" onClick="{{adHelpToggle}}" aria-label="{{t.adHelpQ}}" style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 4px; border: 1px solid rgba(199,173,127,.45); border-radius: 13px; background: transparent; color: #C7AD7F; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer"><span style="width: 18px; height: 18px; border-radius: 50%; background: #C7AD7F; color: #14243B; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">?</span>{{t.adHelpQ}}</button></span><sc-if value="{{adHelpOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 10px; border: 1px solid rgba(199,173,127,.35); background: rgba(199,173,127,.08)"><div style="display: flex; gap: 10px; justify-content: center"><div style="display: flex; flex-direction: column; gap: 5px; align-items: center"><div aria-hidden="true" style="flex: 0 0 auto; width: 96px; height: 109px; box-sizing: border-box; border-radius: 8px; overflow: hidden; background: #14243B; border: 1px solid rgba(255,255,255,.12)"><div style="height: 44px; background: linear-gradient(135deg, #1F3A5F, #14243B)"></div><div style="padding: 6px 7px 7px; display: flex; flex-direction: column; gap: 4px"><span style="display: block; width: 52px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.75)"></span><span style="display: block; width: 70px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3)"></span><span style="align-self: flex-start; font-size: 9px; font-weight: 700; color: #C7AD7F; padding: 1px 4px; border: 1.5px solid #C7AD7F; border-radius: 4px">№1020</span></div></div><span style="font-size: 11px; color: #8A9099; text-align: center">{{t.adHelpCard}}</span></div><div style="display: flex; flex-direction: column; gap: 5px; align-items: center"><div aria-hidden="true" style="width: 96px; height: 109px; box-sizing: border-box; border-radius: 8px; overflow: hidden; background: #14243B; border: 1px solid rgba(255,255,255,.12)"><div style="height: 46px; background: linear-gradient(135deg, #1F3A5F, #14243B); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path></svg></div><div style="padding: 6px 7px; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; align-items: center; justify-content: space-between"><span style="display: block; width: 44px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.75)"></span><span style="font-size: 8.5px; font-weight: 700; color: #C7AD7F; padding: 1px 3px; border: 1.5px solid #C7AD7F; border-radius: 4px">№1020</span></span><span style="display: block; width: 76px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3)"></span><span style="display: block; width: 60px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2)"></span><span style="display: block; width: 68px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2)"></span></div></div><span style="font-size: 11px; color: #8A9099; text-align: center">{{t.adHelpPage}}</span></div></div><span style="font-size: 13px; line-height: 1.5; color: #C9D0DA">{{t.adHelpText}}</span></div></sc-if><label style="display: block"><span style="display: flex; align-items: center; height: 46px; border: 1px solid #E5E3DE; border-radius: 10px; background: #FFFFFF; padding: 0 12px; gap: 6px"><b style="color: #8A9099; font-weight: 600">№</b><input type="text" inputmode="numeric" value="{{adPremCode}}" onInput="{{setAdPremCode}}" placeholder="1020" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #14243A"></span></label></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{adPremDays}}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px"><sc-for list="{{adPremDays}}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}"><sc-if value="{{d.best}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #14243B; background: #C7AD7F; padding: 2px 7px; border-radius: 6px; line-height: 1.3">{{t.premBest}}</span></sc-if>{{d.label}}</button></sc-for></div>
 <span style="font-size: 13px; line-height: 1.45; color: #14243A">{{adPremInfo}}</span>
 <a data-wa="1" href="{{adPremWa}}" onClick="{{waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 10px; background: #14243A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; opacity: .55"><svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"></path></svg>{{t.adPrBuy}}</a>
 </div>
@@ -598,7 +598,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <span style="font-size: 14px; font-weight: 700; color: #14243A">{{t.owPrice}}</span>
 <input type="text" inputmode="numeric" placeholder="—" value="{{owPrice}}" onChange="{{setOwPrice}}" style="height: 42px; box-sizing: border-box; width: 100%; border: 1px solid #E5E3DE; border-radius: 10px; background: #EEF0F3; color: #14243A; padding: 0 14px; font: inherit; font-size: 16px; outline: 0">
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid rgba(199,173,127,.35); background: rgba(199,173,127,.06)"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 10px; font-weight: 800; letter-spacing: .8px; color: #14243B; background: #C7AD7F; padding: 3px 7px; border-radius: 4px">PREMIUM</span><span style="font-size: 12px; color: #8A9099">({{t.owOpt}})</span></span><span style="font-size: 12.5px; line-height: 1.45; color: #8A9099">{{t.premText}}</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{owPremChips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; height: 36px; padding: 0 14px; font-size: 13.5px">{{c.label}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid rgba(199,173,127,.35); background: rgba(199,173,127,.06)"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 10px; font-weight: 800; letter-spacing: .8px; color: #14243B; background: #C7AD7F; padding: 3px 7px; border-radius: 4px">PREMIUM</span><span style="font-size: 12px; color: #8A9099">({{t.owOpt}})</span></span><span style="font-size: 12.5px; line-height: 1.45; color: #8A9099">{{t.premText}}</span><div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px"><sc-for list="{{owPremChips}}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}; position: relative; height: 36px; padding: 0 14px; font-size: 13.5px"><sc-if value="{{c.best}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #14243B; background: #C7AD7F; padding: 2px 7px; border-radius: 6px; line-height: 1.3">{{t.premBest}}</span></sc-if>{{c.label}}</button></sc-for></div></div>
 </div>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 12px; border-top: 1px solid #EFEDE8; background: #FFFFFF; box-shadow: 0 -8px 20px rgba(13, 25, 41, 0.05)">
 <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6E747D"><svg width="15" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>{{t.owHint}}</span>
@@ -716,6 +716,7 @@ class Component extends DCLogic {
       premText: { az: 'Premium elan siyahının ən yuxarısında, qızılı nişanla göstərilir — daha çox baxış, daha sürətli satış.', ru: 'Премиум-объявление показывается в самом верху списка с золотым значком — больше просмотров, быстрее продажа.', en: 'A Premium listing appears at the very top with a gold badge — more views, a faster sale.' },
       prem7: { az: '7 gün', ru: '7 дней', en: '7 days' },
       prem30: { az: '30 gün', ru: '30 дней', en: '30 days' },
+      dayW: { az: 'gün', ru: 'дней', en: 'days' },
       premBest: { az: 'Ən çox seçilən', ru: 'Чаще выбирают', en: 'Most popular' },
       premChosen: { az: 'Seçildi ✓ Seçiminiz WhatsApp mesajına əlavə olunacaq.', ru: 'Выбрано ✓ Ваш выбор будет добавлен в сообщение WhatsApp.', en: 'Selected ✓ Your choice will be added to the WhatsApp message.' },
 
@@ -1108,9 +1109,10 @@ class Component extends DCLogic {
       const cnt = on ? subs.length : subs.filter((_, i) => sel[k + ':' + i]).length;
       const isOpen = (!!q && items.length > 0) || !!(st.areaOpen || {})[k];
       return { show: nameHit || items.length > 0, name, toggle: toggleG, box: boxStyle(on, part), mark: on ? '#14243B' : '#C7AD7F', path: on ? CHECK : (part ? DASH : ''),
+        card: 'border-radius: 12px; border: 1px solid ' + (isOpen && subs.length ? 'rgba(199,173,127,.55)' : 'rgba(255,255,255,.07)') + '; background: ' + (isOpen && subs.length ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.035)') + '; transition: background .2s, border-color .2s',
         open: isOpen && subs.length > 0, hasCount: cnt > 0 && subs.length > 0, countLabel: (on ? L({ az: 'Hamısı', ru: 'Все', en: 'All' }) : cnt + ' ' + L({ az: 'seçilib', ru: 'выбрано', en: 'selected' })),
         chev: 'flex: none; transition: transform .2s; transform: rotate(' + (isOpen ? 180 : 0) + 'deg); opacity: ' + (subs.length ? 1 : 0),
-        expand: () => { if (!subs.length) return toggleG(); const ao = Object.assign({}, st.areaOpen || {}); ao[k] = !ao[k]; this.setState({ areaOpen: ao }); },
+        expand: () => { if (!subs.length) return toggleG(); const cur = !!(st.areaOpen || {})[k]; this.setState({ areaOpen: cur ? {} : { [k]: true } }); },
         subs: items.map(({ sn, i }) => {
           const so = !!sel[k + ':' + i];
           return { name: sn, box: boxStyle(so, false), path: so ? CHECK : '', toggle: () => {
@@ -1310,7 +1312,7 @@ class Component extends DCLogic {
       adPremOpen: !!st.adPremOpen, adPremCode: st.adPremCode || '',
       adPremToggle: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ adPremOpen: !st.adPremOpen }); },
       setAdPremCode: (e) => this.setState({ adPremCode: String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 6) }),
-      adPremDays: [[7, 5], [30, 10]].map(([d, p]) => { const on = (st.adPremD || 30) === d; return { on, label: d + ' ' + L({ az: 'gün', ru: 'дн.', en: 'days' }) + ' — ' + p + ' AZN', pick: () => this.setState({ adPremD: d }), style: 'height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid ' + (on ? '#C7AD7F' : '#E5E3DE') + '; background: #FFFFFF; color: #14243A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: ' + (on ? '0 0 0 1px #C7AD7F' : 'none') }; }),
+      adPremDays: [[7, 5], [30, 10]].map(([d, p]) => { const on = (st.adPremD || 30) === d; return { on, best: d === 30, label: d + ' ' + L({ az: 'gün', ru: 'дн.', en: 'days' }) + ' — ' + p + ' AZN', pick: () => this.setState({ adPremD: d }), style: 'position: relative; height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid ' + (on ? '#C7AD7F' : '#E5E3DE') + '; background: #FFFFFF; color: #14243A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: ' + (on ? '0 0 0 1px #C7AD7F' : 'none') }; }),
       adPremInfo: (() => { const d = st.adPremD || 30; const pr = d === 7 ? 5 : 10; const c = st.adPremCode; return c ? L({ az: '№' + c + ' elanı üçün Premium · ' + d + ' gün — ' + pr + ' AZN', ru: 'Premium для объявления №' + c + ' · ' + d + ' дн. — ' + pr + ' AZN', en: 'Premium for listing №' + c + ' · ' + d + ' days — ' + pr + ' AZN' }) : L({ az: 'Elan nömrəsini yazın və müddəti seçin.', ru: 'Введите номер объявления и выберите срок.', en: 'Enter the listing number and choose the period.' }); })(),
       adPremWa: '#' /* 'https://wa.me/<NUMBER>?text=' + encodeURIComponent('Salam! №' + code + ' elanı üçün Premium almaq istəyirəm (' + days + ' gün).') */,
       openAds: (e) => { if (e && e.preventDefault) e.preventDefault(); this._fromMenu = true; this.setState({ open: 'ads', closing: false }); },
@@ -1318,7 +1320,7 @@ class Component extends DCLogic {
       ownerOpen: open === 'owner',
       sellOpen: open === 'sell',
       adHelpOpen: !!st.adHelp, adHelpToggle: () => this.setState({ adHelp: !(this.state || {}).adHelp }),
-      owPremChips: [[7, L({ az: '7 gün — 5 AZN', ru: '7 дней — 5 AZN', en: '7 days — 5 AZN' })], [30, L({ az: '30 gün — 10 AZN', ru: '30 дней — 10 AZN', en: '30 days — 10 AZN' })]].map(([v, label]) => { const on = (st.prem || 0) === v; return { label, on, style: chipStyle(on), pick: () => this.setState({ prem: on ? 0 : v }) }; }),
+      owPremChips: [[7, L({ az: '7 gün — 5 AZN', ru: '7 дней — 5 AZN', en: '7 days — 5 AZN' })], [30, L({ az: '30 gün — 10 AZN', ru: '30 дней — 10 AZN', en: '30 days — 10 AZN' })]].map(([v, label]) => { const on = (st.prem || 0) === v; return { label, on, best: v === 30, style: chipStyle(on), pick: () => this.setState({ prem: on ? 0 : v }) }; }),
       premOn: !!st.prem, prem7On: st.prem === 7, prem30On: st.prem === 30,
       prem7Style: 'position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease; border: 2px solid ' + (st.prem === 7 ? '#C7AD7F' : 'transparent'), prem30Style: 'position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 9px; background: #FFFFFF; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease; border: 2px solid ' + (st.prem === 30 ? '#C7AD7F' : 'transparent'),
       premPick7: () => this.setState({ prem: st.prem === 7 ? 0 : 7 }), premPick30: () => this.setState({ prem: st.prem === 30 ? 0 : 30 }),
