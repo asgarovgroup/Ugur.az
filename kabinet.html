@@ -136,7 +136,7 @@ input,textarea,button{font:inherit}
 <main style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="display: flex; align-items: center; gap: 16px">
-<a href="index.html" aria-label="{{t.backHome}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E5E3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a>
+
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-size: 28px; font-weight: 600; color: #14243A">{{t.listings}}</h1>
 <span style="font-size: 14px; color: #6E747D">{{statsText}}</span>
@@ -608,7 +608,7 @@ class Component extends DCLogic {
       setPassword: (e) => this.setState({ password: e.target.value, loginError: '' }),
       login: tryLogin,
       enterLogin: (e) => { if (e.key === 'Enter') { e.preventDefault(); tryLogin(); } },
-      logout: () => { if (FB) FB.logout(); this.setState({ view: 'login', toast: null, password: '' }); },
+      logout: () => { const go = () => { try { window.location.href = 'index.html#daha'; } catch (e) {} }; if (FB) FB.logout().then(go, go); else { this.setState({ view: 'login', toast: null, password: '' }); go(); } },
       toast: st.toast || '',
       newListing: () => this.setState({ view: 'form', editing: null, f: blank, formError: false, descLang: 'az', toast: null }),
       formTitle: st.editing ? t.editTitle + ' · №' + st.editing : t.newTitle,
