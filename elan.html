@@ -91,12 +91,13 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 .dk [style*="#E5E3DE"],.dk [style*="#EFEDE8"],.dk [style*="#E8E6E1"],.dk [style*="#D9DCE1"]{border-color:#2C4566!important}
 .dk svg[stroke="#14243A"],.dk svg [stroke="#14243A"]{stroke:#FFFFFF!important}
 .dk svg[fill="#14243A"]{fill:#FFFFFF!important}
+.dk [style*="color: #8A6D3B"],.dk [style*="color: #A8874A"]{color:#C7AD7F!important}
 .dk input,.dk textarea,.dk select{background:#0F1D30!important;color:#FFFFFF!important;border-color:#2C4566!important}
 .dk input::placeholder{color:#6E7C90!important}
 .dk a[style*="background: #14243A"],.dk button[style*="background: #14243A"]{background:#C7AD7F!important;color:#14243A!important;border-color:#C7AD7F!important}
 .dk a[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk button[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk a[style*="background: #14243A"] svg[stroke="#14243A"],.dk button[style*="background: #14243A"] svg[stroke="#14243A"]{stroke:#14243A!important}
 .dk a[style*="background: #14243A"] *,.dk button[style*="background: #14243A"] *{color:#14243A!important}
-.dk a[style*="background: #14243A"]:has(svg[fill="#25D366"]),.dk button[style*="background: #14243A"]:has(svg[fill="#25D366"]){background:#FFFFFF!important;border-color:#FFFFFF!important;color:#14243A!important}
+.dk [data-wa][style*="background: #14243A"],.dk a[style*="background: #14243A"]:has(svg[fill="#25D366"]),.dk button[style*="background: #14243A"]:has(svg[fill="#25D366"]){background:#FFFFFF!important;border-color:#FFFFFF!important;color:#14243A!important}
 body{background:#14243A!important}
 </style>
 
@@ -212,7 +213,7 @@ body{background:#14243A!important}
 <span style="font-size: 14px; color: #6E747D">{{t.place}}</span>
 </div>
 <sc-if value="{{notSold}}" hint-placeholder-val="{{ true }}">
-<a href="{{wa}}" onClick="{{waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; background: #14243A; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600">
+<a data-wa="1" href="{{wa}}" onClick="{{waOff}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; background: #14243A; color: #FFFFFF; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"></path></svg>{{t.waWrite}}</a>
 <div style="background: #EEF0F3; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; color: #6E747D">{{t.auto}}</span>
