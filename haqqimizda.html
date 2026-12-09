@@ -99,6 +99,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"]::before{content:"";positi
 .dk a[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk button[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk a[style*="background: #14243A"] svg[stroke="#14243A"],.dk button[style*="background: #14243A"] svg[stroke="#14243A"]{stroke:#14243A!important}
 .dk a[style*="background: #14243A"] *,.dk button[style*="background: #14243A"] *{color:#14243A!important}
 .dk [data-wa][style*="background: #14243A"],.dk a[style*="background: #14243A"]:has(svg[fill="#25D366"]),.dk button[style*="background: #14243A"]:has(svg[fill="#25D366"]){background:#FFFFFF!important;border-color:#FFFFFF!important;color:#14243A!important}
+.dk [style*="color: #3A3F46"]{color:#C9D0DA!important}
 </style>
 
 </head>
@@ -109,7 +110,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"]::before{content:"";positi
 <div id="app"></div>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #EEF0F3; width: 100%; padding-bottom: 0">
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #14243A; width: 100%; padding-bottom: 0">
 
 <header style="position: relative; z-index: 50; background: #14243A; border-bottom: 1px solid #203752">
 <div style="max-width: 1200px; margin: 0 auto; position: relative; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
@@ -136,7 +137,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"]::before{content:"";positi
 </div>
 </section>
 
-<main style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 28px; display: flex; flex-direction: column; gap: 36px">
+<main class="dk" style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 28px; display: flex; flex-direction: column; gap: 36px">
 
 <section style="display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600; color: #14243A; letter-spacing: -0.2px; border-left: 4px solid #C7AD7F; padding-left: 12px; line-height: 1.15">{{t.aboutTitle}}</h2>
@@ -177,7 +178,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"]::before{content:"";positi
 </div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 8px; margin-top: 4px; max-width: 560px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="{{b.href}}" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid #14243A; border-radius: 12px; background: #14243A; color: #FFFFFF; box-shadow: 0 6px 16px rgba(20, 36, 58, 0.16); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
+<div style="display: flex; gap: 8px; margin-top: 4px; max-width: 560px"><sc-for list="{{heroBtns}}" as="b" hint-placeholder-count="3"><a href="{{b.href}}" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: 1px solid rgba(199, 173, 127, 0.45); border-radius: 12px; background: #1B2F4B; color: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</a></sc-for></div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 16px">
