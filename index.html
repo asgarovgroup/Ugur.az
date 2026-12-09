@@ -134,6 +134,26 @@ a{color:#14243A}a:hover{color:#203752}
 @keyframes ugKen{from{scale:1}to{scale:1.05}}
 @media (prefers-reduced-motion: reduce){[data-hero-track] img{animation:none!important}}
 @keyframes ugSubIn{from{transform:translateY(100%)}to{transform:none}}
+nav[aria-label="Alt menyu"]{background:#14243A!important;border-top:1px solid #203752!important;box-shadow:0 -4px 16px rgba(0,0,0,.25)!important}
+nav[aria-label="Alt menyu"] a{color:#7F8BA0!important}
+nav[aria-label="Alt menyu"] a svg{stroke:#7F8BA0!important}
+nav[aria-label="Alt menyu"] a[style*="color: #14243A"]{color:#C7AD7F!important}
+nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!important}
+.dk{background:#14243A!important;color:#FFFFFF!important}
+.dk>div:first-child{border-bottom-color:#203752!important}
+.dk>div:first-child>span{color:#FFFFFF!important}
+.dk>div:first-child>button{background:#203752!important}
+.dk [style*="color: #14243A"],.dk [style*="color: #292D32"],.dk [style*="color: #1F2A37"],.dk [style*="color: #0D1929"]{color:#FFFFFF!important}
+.dk [style*="color: #6E747D"],.dk [style*="color: #4A5260"],.dk [style*="color: #8A9099"],.dk [style*="color: #5B6370"],.dk [style*="color: #A7ADB6"]{color:#A7ADB6!important}
+.dk [style*="background: #FFFFFF"],.dk [style*="background: #fff"],.dk [style*="background: #EEF0F3"],.dk [style*="background: #F3F1EC"],.dk [style*="background: #F5F4F0"],.dk [style*="background: #F7F6F2"],.dk [style*="background: #FAFAF8"],.dk [style*="background: #E4E7EC"],.dk [style*="background: #F9F8F5"],.dk [style*="background: #EEEDE8"],.dk [style*="background: #E2E6EC"]{background:#1B2F4C!important}
+.dk [style*="#E5E3DE"],.dk [style*="#EFEDE8"],.dk [style*="#E8E6E1"],.dk [style*="#D9DCE1"]{border-color:#2C4566!important}
+.dk svg[stroke="#14243A"],.dk svg [stroke="#14243A"]{stroke:#FFFFFF!important}
+.dk svg[fill="#14243A"]{fill:#FFFFFF!important}
+.dk input,.dk textarea,.dk select{background:#0F1D30!important;color:#FFFFFF!important;border-color:#2C4566!important}
+.dk input::placeholder{color:#6E7C90!important}
+.dk a[style*="background: #14243A"],.dk button[style*="background: #14243A"]{background:#C7AD7F!important;color:#14243A!important;border-color:#C7AD7F!important}
+.dk a[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk button[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk a[style*="background: #14243A"] svg[stroke="#14243A"],.dk button[style*="background: #14243A"] svg[stroke="#14243A"]{stroke:#14243A!important}
+.dk a[style*="background: #14243A"] *,.dk button[style*="background: #14243A"] *{color:#14243A!important}
 </style>
 
 </head>
@@ -217,7 +237,7 @@ a{color:#14243A}a:hover{color:#203752}
 </button>
 </form>
 <sc-if value="{{areaOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.areaTitle}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.areaTitle}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.areaTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
@@ -249,7 +269,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-if>
 <sc-if value="{{filterOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.filters}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.filters}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.filters}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
@@ -443,7 +463,7 @@ a{color:#14243A}a:hover{color:#203752}
 <button type="button" data-fab="1" onClick="{{openFilter}}" aria-label="{{t.filters}}" aria-hidden="{{fabHidden}}" tabindex="{{fabTab}}" style="{{fabStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>{{t.filters}}<sc-if value="{{filterCount}}" hint-placeholder-val="{{ 0 }}"><span style="min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C7AD7F; color: #14243A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{filterCount}}</span></sc-if></button>
 <sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="{{backdropStyle}}"></div></sc-if>
 <sc-if value="{{sellOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.ownersTitle}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.ownersTitle}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.heroSell}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
@@ -476,7 +496,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-if>
 <sc-if value="{{adsOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.adsMenu}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.adsMenu}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.adsTab}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
@@ -509,7 +529,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-if>
 <sc-if value="{{devOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.devTitle}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.devTitle}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.devSheet}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
@@ -545,7 +565,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-if>
 <sc-if value="{{ownerOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.needTitle}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeOwner}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.needTitle}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span><button type="button" onClick="{{owReset}}" style="display: block; margin: 8px auto 0; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #8A9099; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{t.reset}}</button></span>
@@ -588,7 +608,7 @@ a{color:#14243A}a:hover{color:#203752}
 </div>
 </sc-if>
 <sc-if value="{{cxAllOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.allCx}}" style="{{sheetStyle}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.allCx}}" class="dk" style="{{sheetStyle}}">
 <div onTouchStart="{{shS}}" onTouchMove="{{shM}}" onTouchEnd="{{shE}}" onTouchCancel="{{shE}}" style="position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid #EFEDE8; touch-action: none">
 <button type="button" onClick="{{closeSheet}}" aria-label="{{t.close}}" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <span style="flex: 1; text-align: center; font-size: 18px; font-weight: 600; color: #14243A; padding-right: 36px">{{t.allCx}}<span style="display: block; width: 28px; height: 2px; margin: 6px auto 0; border-radius: 1px; background: #C7AD7F"></span></span>
