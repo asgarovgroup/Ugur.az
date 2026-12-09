@@ -100,7 +100,7 @@ body{margin:0;background:#EEF0F3}
 body{background:#14243A!important}
 .dark-page{background:#14243A!important}
 .dark-page .cx-band{background:linear-gradient(180deg,#1A2E4A 0%,#14243A 100%)!important;border-top-color:rgba(199,173,127,.55)!important;border-bottom-color:rgba(199,173,127,.55)!important}
-.dark-page .cx-band h2{color:#FFFFFF!important}
+.dark-page .cx-band h2{color:#C7AD7F!important}
 .dark-page .cx-band>div:first-child>a{color:#FFFFFF!important}
 .dark-page .cx-row>div:last-child{background:rgba(255,255,255,.04)!important;border-color:#2C4566!important}
 .dark-page .cx-row>div:last-child>span[style*="color: #14243A"]{color:#FFFFFF!important}
@@ -170,6 +170,7 @@ nav[aria-label="Alt menyu"]{background:linear-gradient(180deg,#172A44,#122238)!i
 @media (max-width: 760px){.el-star{top:calc(100% + 6px)!important;right:6px!important;width:28px!important;height:28px!important}.el-star svg{width:17px!important;height:17px!important}}
 .srch input{outline:none!important;box-shadow:none!important}.srch:focus-within{border-color:#C7AD7F!important}
 body:has(.menu-dark) nav[aria-label="Alt menyu"]{z-index:9990!important}
+nav[aria-label="Alt menyu"]::after{content:"";position:absolute;left:0;right:0;top:100%;height:140px;background:#122238;pointer-events:none}
 body:has(.ug-sub) nav[aria-label="Alt menyu"]{z-index:40!important}
 </style>
 
@@ -368,7 +369,7 @@ body:has(.ug-sub) nav[aria-label="Alt menyu"]{z-index:40!important}
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
 <section aria-label="{{t.complexes}}" class="cx-band" style="display: flex; flex-direction: column; gap: 16px; margin: -40px -24px 4px; padding: 30px 24px 22px; background: linear-gradient(180deg, #E4E7EC 0%, #EEF0F3 100%); border-top: 1px solid #C7AD7F; border-bottom: 1px solid #C7AD7F">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
-<div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #14243A; letter-spacing: 0.2px; border-left: 4px solid #C7AD7F; padding-left: 12px; line-height: 1.1">{{t.complexes}}</h2></div>
+<div style="display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 23px; font-weight: 600; color: #C7AD7F; letter-spacing: 0.2px; border-left: 4px solid #C7AD7F; padding-left: 12px; line-height: 1.1">{{t.complexes}}</h2></div>
 <a href="#" onClick="{{openCxAll}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 500; color: #14243A; text-decoration: none; border-bottom: 1px solid #C7AD7F; padding-bottom: 2px; margin-bottom: 3px">{{t.more}}</a>
 </div>
 <div class="cx-row" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 20px 26px; margin: -6px -20px -18px; scroll-padding: 0 20px; -webkit-overflow-scrolling: touch">
@@ -446,7 +447,7 @@ body:has(.ug-sub) nav[aria-label="Alt menyu"]{z-index:40!important}
 </sc-for>
 </div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFFFFF; border: 1px dashed #E5E3DE; border-radius: 12px; padding: 48px 24px; text-align: center; font-size: 15px; color: #6E747D">{{emptyText}}</div>
+<div style="background: #243D60; border: 1px dashed rgba(199, 173, 127, 0.6); border-radius: 14px; padding: 48px 24px; margin-bottom: 36px; text-align: center; font-size: 15px; line-height: 1.5; color: #C9D0DA">{{emptyText}}</div>
 </sc-if>
 </main>
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
@@ -466,7 +467,7 @@ body:has(.ug-sub) nav[aria-label="Alt menyu"]{z-index:40!important}
 </footer>
 </div>
 <sc-if value="{{favToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="{{favToastStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#C7AD7F" stroke="#C7AD7F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>{{favToast}}</div></sc-if>
-<nav aria-label="Alt menyu" style="font-family: Montserrat, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
+<nav aria-label="Alt menyu" style="font-family: Montserrat, Inter, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: #FFFFFF; border-top: 1px solid #E5E3DE; box-shadow: 0 -4px 16px rgba(13, 25, 41, 0.06)">
 <div style="position: relative; max-width: 480px; margin: 0 auto; height: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
 <span aria-hidden="true" style="{{tabInd}}"></span>
 <a href="#elanlar" onClick="{{showAll}}" style="{{tabAll}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{iconAll}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>{{t.tabAll}}</a>
