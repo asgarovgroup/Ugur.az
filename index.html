@@ -1102,7 +1102,11 @@ class Component extends DCLogic {
     const skel = (x) => lat(x).replace(/[əea]/g, 'a').replace(/q/g, 'g').replace(/x/g, 'h').replace(/\s+/g, ' ').trim();
     const q = skel(st.areaQ);
     const hit = (txt) => !q || skel(txt).indexOf(q) !== -1;
-    const areaGroups = AREAS.map(([k, subs]) => {
+    const AZA = 'abcçdeəfgğhxıijkqlmnoöprsştuüvyz';
+    const azKey = (x) => { const str = String(x || '').toLocaleLowerCase('az'); const m = str.match(/^\d+/); return [m ? parseInt(m[0], 10) : -1, Array.from(str).map((c) => { const i = AZA.indexOf(c); return i === -1 ? (c.charCodeAt(0) < 128 ? c.charCodeAt(0) / 1000 : 40 + c.charCodeAt(0) / 100000) : i + 1; })]; };
+    const azCmp = (x, y) => { const p = azKey(x), r = azKey(y); if (p[0] !== r[0]) return p[0] - r[0]; for (let i = 0; i < Math.min(p[1].length, r[1].length); i++) if (p[1][i] !== r[1][i]) return p[1][i] - r[1][i]; return p[1].length - r[1].length; };
+    const nameCmp = (x, y) => (lang === 'az' ? azCmp(x, y) : String(x).localeCompare(String(y), lang));
+    const areaGroups = AREAS.slice().sort((u, v) => nameCmp(L(DIST[u[0]]), L(DIST[v[0]]))).map(([k, subs]) => {
       const name = L(DIST[k]) + rSuffix;
       const nameHit = hit(name) || hit(L(DIST[k])) || hit(DIST[k].ru) || hit(DIST[k].en);
       const any = subs.some((_, i) => sel[k + ':' + i]);
@@ -1115,7 +1119,7 @@ class Component extends DCLogic {
         else { n[k] = true; subs.forEach((_, i) => { n[k + ':' + i] = true; }); }
         this.setState({ sel: n });
       };
-      const items = subs.map((sn, i) => ({ sn, i })).filter(({ sn }) => nameHit || hit(sn));
+      const items = subs.map((sn, i) => ({ sn, i })).filter(({ sn }) => nameHit || hit(sn)).sort((u, v) => azCmp(u.sn, v.sn));
       const cnt = on ? subs.length : subs.filter((_, i) => sel[k + ':' + i]).length;
       const isOpen = (!!q && items.length > 0) || !!(st.areaOpen || {})[k];
       return { show: nameHit || items.length > 0, name, toggle: toggleG, box: boxStyle(on, part), mark: on ? '#14243B' : '#C7AD7F', path: on ? CHECK : (part ? DASH : ''),
