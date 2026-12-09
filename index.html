@@ -395,8 +395,8 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 12px; overflow: hidden">
 <div style="position: relative">
 <a href="{{l.href}}" onClick="{{l.open}}" style="display: block; text-decoration: none">
-<div class="el-ph" style="height: 180px; background: #E2E6EC; position: relative; display: flex; align-items: center; justify-content: center">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A9099" stroke-width="1.3" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3 Z"></path><path d="M9 20 V14 H15 V20"></path></svg>
+<div class="el-ph" style="height: 180px; background: #14243A; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<img src="{{l.img}}" alt="" loading="lazy" decoding="async" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <span class="el-badge" style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #292D32; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{l.id}}</span>
 <sc-if value="{{l.premium}}" hint-placeholder-val="{{ false }}">
 <span class="el-prem" style="position: absolute; top: 12px; left: 12px; background: #FFFFFF; color: #14243A; border: 1px solid #C7AD7F; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px">{{t.premium}}</span>
@@ -405,9 +405,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <span class="el-cx" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 14px; background: rgba(20, 36, 58, 0.88); border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 11px; font-weight: 600; white-space: nowrap"><sc-if value="{{l.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 50%"></sc-if>{{l.cxName}}</span>
 </sc-if>
 <sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(20, 36, 58, 0.45); display: flex; align-items: center; justify-content: center">
-<span class="el-stamp" style="background: #14243A; color: #C7AD7F; border: 1px solid #C7AD7F; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 8px 18px; border-radius: 6px; transform: rotate(-6deg)">{{t.sold}}</span>
-</div>
+<div style="position: absolute; inset: 0; background: rgba(13, 25, 41, 0.38); overflow: hidden; pointer-events: none"><span aria-hidden="true" style="position: absolute; top: 22px; left: -46px; width: 180px; transform: rotate(-45deg); background: #14243A; border-top: 1px solid #C7AD7F; border-bottom: 1px solid #C7AD7F; color: #C7AD7F; text-align: center; font-family: Montserrat, Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; padding: 5px 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); z-index: 3">{{t.sold}}</span></div>
 </sc-if>
 </div>
 </a>
@@ -428,7 +426,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"></path></svg>{{t.waWrite}}</a>
 </sc-if>
 <sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
-<span class="el-sold" style="display: flex; align-items: center; justify-content: center; text-align: center; height: 44px; border-radius: 8px; background: #EEF0F3; color: #6E747D; font-size: 14px; font-weight: 600">{{t.soldNote}}</span>
+<span class="el-sold" style="display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; height: 44px; padding: 0 8px; line-height: 1.2; border-radius: 8px; border: 1px solid #C7AD7F; color: #14243A; font-size: 12px; font-weight: 600"><svg width="16" height="16" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg>{{t.soldNote}}</span>
 </sc-if>
 </div>
 </article>
@@ -810,7 +808,7 @@ class Component extends DCLogic {
       saved: { az: 'Seçilmişlər', ru: 'Избранное', en: 'Saved' },
       premium: { az: 'Premium', ru: 'Премиум', en: 'Premium' },
       sold: { az: 'Satıldı', ru: 'Продано', en: 'Sold' },
-      soldNote: { az: 'Bu ev artıq satılıb', ru: 'Этот дом уже продан', en: 'This home has been sold' },
+      soldNote: { az: 'Uğur Group vasitəsilə satılıb', ru: 'Продано через Uğur Group', en: 'Sold via Uğur Group' },
       waWrite: { az: 'WhatsApp ilə yaz', ru: 'Написать в WhatsApp', en: 'Message on WhatsApp' },
       empty: { az: 'Hələ seçilmiş elan yoxdur. Bəyəndiyiniz evlərdə ulduza toxunun.', ru: 'В избранном пока пусто. Нажмите на звезду у понравившегося дома.', en: 'No saved homes yet. Tap the star on the homes you like.' },
       ownersKicker: { az: 'Ev sahibləri üçün', ru: 'Владельцам', en: 'For owners' },
@@ -1029,7 +1027,7 @@ class Component extends DCLogic {
       const msg = L({ az: 'Salam! Bu elanla maraqlanıram: №', ru: 'Здравствуйте! Меня интересует объявление №', en: 'Hello! I am interested in listing №' }) + id + ' — ' + title + ', ' + price + '\nhttps://ugurgroup.az/elan/' + id;
       return {
         href: EVF === 'elan.html' ? EVF + '?id=' + id : EVF,
-        id, price, title, sub, premium: premium && !sold, sold: !!sold, notSold: !sold, isCx: !!cx, isSky: cx === 'skyland', isSea: cx === 'seabreeze', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '', meta, fav: !!favs[id],
+        img: 'img/sk_' + String(({1018: 1, 1020: 2, 1023: 3, 1027: 4, 1028: 5, 1029: 6, 1030: 7, 1031: 8, 1032: 9, 1033: 10, 1034: 11, 1035: 12, 1036: 13, 1037: 14, 1038: 15})[id] || 1).padStart(2, '0') + '.webp', id, price, title, sub, premium: premium && !sold, sold: !!sold, notSold: !sold, isCx: !!cx, isSky: cx === 'skyland', isSea: cx === 'seabreeze', cxName: cx ? CX[cx].name : '', cxLogo: cx ? CX[cx].logo : '', meta, fav: !!favs[id],
         favLabel: favs[id] ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et',
         starFill: favs[id] ? '#C7AD7F' : 'none', starStroke: favs[id] ? '#C7AD7F' : '#14243A',
         toggleFav: (e) => { const was = !!favs[id], LG = lang; const nf = Object.assign({}, favs); if (nf[id]) delete nf[id]; else nf[id] = true; try { window.localStorage.setItem('ugur_favs', JSON.stringify(nf)); } catch (x) {} const msg = was ? { az: 'Seçilmişlərdən çıxarıldı', ru: 'Удалено из избранного', en: 'Removed from saved' }[LG] : { az: 'Seçilmişlərə əlavə olundu', ru: 'Добавлено в избранное', en: 'Added to saved' }[LG]; clearTimeout(this._ft); clearTimeout(this._ft2); this._ft = setTimeout(() => this.setState({ favToastOut: true }), 1000); this._ft2 = setTimeout(() => this.setState({ favToast: '', favToastOut: false }), 1170); this.setState({ favs: nf, favTick: Date.now(), favToast: msg, favToastOut: false }); },
