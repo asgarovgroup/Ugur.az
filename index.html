@@ -1051,23 +1051,7 @@ class Component extends DCLogic {
       return L({ az: r + ' otaqlı · ' + a + ' m²', ru: r + '-комн. · ' + a + ' м²', en: r + '-room · ' + a + ' m²' });
     };
     const distOf = (d, isRayon) => L(DIST[d]) + (isRayon && distList.indexOf(d) !== -1 ? L({ az: ' r.', ru: ' р-н', en: '' }) : '');
-    const raw = [
-      [1018, '250.000 AZN', 'flat', 2, 85, 'new', 'xatai', false, false, 'skyland', false, 6, 18],
-      [1020, '400.000 AZN', 'flat', 3, 120, 'new', 'xatai', false, false, 'skyland', true, 11, 18],
-      [1023, '700.000 AZN', 'flat', 4, 200, 'new', 'xatai', true, false, 'skyland', true, 18, 18],
-      [1027, '160.000 AZN', 'flat', 1, 52, 'new', 'xatai', false, false, 'skyland', true, 4, 18],
-      [1028, '230.000 AZN', 'flat', 2, 74, 'new', 'xatai', false, false, 'skyland', true, 9, 18],
-      [1029, '275.000 AZN', 'flat', 2, 96, 'new', 'xatai', false, false, 'skyland', false, 14, 18],
-      [1030, '340.000 AZN', 'flat', 3, 110, 'new', 'xatai', true, false, 'skyland', true, 7, 18],
-      [1031, '395.000 AZN', 'flat', 3, 128, 'new', 'xatai', false, false, 'skyland', true, 16, 18],
-      [1032, '385.000 AZN', 'flat', 3, 135, 'new', 'xatai', false, false, 'skyland', false, 3, 18],
-      [1033, '520.000 AZN', 'flat', 4, 168, 'new', 'xatai', false, false, 'skyland', true, 12, 18],
-      [1034, '135.000 AZN', 'flat', 1, 48, 'new', 'xatai', false, false, 'skyland', false, 2, 18],
-      [1035, '275.000 AZN', 'flat', 2, 88, 'new', 'xatai', false, false, 'skyland', true, 11, 18],
-      [1036, '565.000 AZN', 'flat', 4, 182, 'new', 'xatai', true, false, 'skyland', true, 17, 18],
-      [1037, '365.000 AZN', 'flat', 3, 118, 'new', 'xatai', false, false, 'skyland', true, 5, 18],
-      [1038, '745.000 AZN', 'flat', 5, 240, 'new', 'xatai', false, false, 'skyland', true, 18, 18]
-    ];
+    const raw = [];
     const EVF = 'elan.html';
     const CX = { skyland: { name: 'Skyland Baku', logo: 'skyland.png' } };
     const REGION = { mardakan: 'xazar', novxani: 'absheron', nardaran: 'sabunchu' };
@@ -1277,7 +1261,7 @@ class Component extends DCLogic {
       showChat: (e) => { if (e && e.preventDefault) e.preventDefault(); go('chat', { seenChat: true, open: null }); try { window.scrollTo(0, 0); } catch (x) {} },
       tabChat: tabStyle(isChat), iconChat: isChat ? '#14243A' : '#6E747D',
       empty: n === 0,
-      emptyText: view === 'fav' ? t.empty : t.noResults,
+      emptyText: view === 'fav' ? t.empty : raw.length === 0 ? L({ az: 'Yeni elanlar tezliklə əlavə olunacaq.', ru: 'Новые объявления скоро появятся.', en: 'New listings are coming soon.' }) : t.noResults,
       applySearch: () => this.setState({ open: null, tab: 0, applied: { erazi: st.erazi || 0, tikili: st.tikili || 0, otaq: st.otaq || 0, min, max } }),
       heading: view === 'fav' ? t.saved : t.forSale,
       price: { isOpen: priceOpen, value: priceValue, toggle: toggle('qiymet'), btnStyle: btn(priceOpen) },
