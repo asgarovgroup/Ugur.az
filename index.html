@@ -405,7 +405,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <span class="el-cx" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 14px; background: rgba(20, 36, 58, 0.88); border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 11px; font-weight: 600; white-space: nowrap"><sc-if value="{{l.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 50%"></sc-if>{{l.cxName}}</span>
 </sc-if>
 <sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(13, 25, 41, 0.38); overflow: hidden; pointer-events: none"><span aria-hidden="true" style="position: absolute; top: 22px; left: -46px; width: 180px; transform: rotate(-45deg); background: #14243A; border-top: 1px solid #C7AD7F; border-bottom: 1px solid #C7AD7F; color: #C7AD7F; text-align: center; font-family: Montserrat, Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; padding: 5px 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); z-index: 3">{{t.sold}}</span></div>
+<div style="position: absolute; inset: 0; background: rgba(13, 25, 41, 0.38); display: flex; align-items: center; justify-content: center; pointer-events: none"><span style="background: #FFFFFE; color: #14243B; font-family: Montserrat, Inter, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 8px 20px; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3)">{{t.sold}}</span></div>
 </sc-if>
 </div>
 </a>
@@ -426,7 +426,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"></path></svg>{{t.waWrite}}</a>
 </sc-if>
 <sc-if value="{{l.sold}}" hint-placeholder-val="{{ false }}">
-<span class="el-sold" style="display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; height: 44px; padding: 0 8px; line-height: 1.2; border-radius: 8px; border: 1px solid #C7AD7F; color: #14243A; font-size: 12px; font-weight: 600"><svg width="16" height="16" style="flex: none" viewBox="0 0 24 24" fill="none" stroke="#C7AD7F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg>{{t.soldNote}}</span>
+<span class="el-sold" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #EEF0F3; color: #6E747D; font-size: 14px; font-weight: 600">{{t.sold}}</span>
 </sc-if>
 </div>
 </article>
