@@ -73,10 +73,30 @@ main{animation:ugFade .4s cubic-bezier(.16,1,.3,1) backwards}
 main article{transition:opacity .25s ease,box-shadow .3s ease}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
-body{margin:0;background:#EEF0F3}
+body{margin:0;background:#14243A}
 a{color:#14243A}a:hover{color:#203752}
 input,textarea,button{font:inherit}
 @keyframes ugLangIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.dk{background:#14243A!important;color:#FFFFFF!important}
+.dk [style*="color: #14243A"],.dk [style*="color: #292D32"],.dk [style*="color: #1F2A37"],.dk [style*="color: #0D1929"]{color:#FFFFFF!important}
+.dk [style*="color: #6E747D"],.dk [style*="color: #4A5260"],.dk [style*="color: #8A9099"],.dk [style*="color: #5B6370"],.dk [style*="color: #A7ADB6"]{color:#A7ADB6!important}
+.dk [style*="background: #FFFFFF"],.dk [style*="background: #fff"],.dk [style*="background: #EEF0F3"],.dk [style*="background: #F3F1EC"],.dk [style*="background: #F5F4F0"],.dk [style*="background: #F7F6F2"],.dk [style*="background: #FAFAF8"],.dk [style*="background: #E4E7EC"],.dk [style*="background: #F9F8F5"],.dk [style*="background: #EEEDE8"],.dk [style*="background: #E2E6EC"]{background:#1B2F4C!important}
+.dk [style*="#E5E3DE"],.dk [style*="#EFEDE8"],.dk [style*="#E8E6E1"],.dk [style*="#D9DCE1"]{border-color:#2C4566!important}
+.dk svg[stroke="#14243A"],.dk svg [stroke="#14243A"]{stroke:#FFFFFF!important}
+.dk svg[fill="#14243A"]{fill:#FFFFFF!important}
+.dk [style*="color: #8A6D3B"],.dk [style*="color: #A8874A"]{color:#C7AD7F!important}
+.dk input,.dk textarea,.dk select{background:#0F1D30!important;color:#FFFFFF!important;border-color:#2C4566!important}
+.dk label.srch input,.dk label span input{background:transparent!important;border:0!important}
+.dk input::placeholder{color:#6E7C90!important}
+.dk a[style*="background: #14243A"],.dk button[style*="background: #14243A"]{background:#C7AD7F!important;color:#14243A!important;border-color:#C7AD7F!important}
+.dk a[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk button[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk a[style*="background: #14243A"] svg[stroke="#14243A"],.dk button[style*="background: #14243A"] svg[stroke="#14243A"]{stroke:#14243A!important}
+.dk a[style*="background: #14243A"] *,.dk button[style*="background: #14243A"] *{color:#14243A!important}
+.dk [data-wa][style*="background: #14243A"],.dk a[style*="background: #14243A"]:has(svg[fill="#25D366"]),.dk button[style*="background: #14243A"]:has(svg[fill="#25D366"]){background:#FFFFFF!important;border-color:#FFFFFF!important;color:#14243A!important}
+.dk [style*="color: #3A3F46"]{color:#C9D0DA!important}
+.dk [style*="background: #E5E3DE"]{background:#203752!important}
+.dk [style*="background: #FBFAF7"]{background:#1B2F4B!important}
+.dk [style*="background: #F1F1EF"]{background:#203752!important}
+.dk label[style*="height: 42px"] > input{background:transparent!important;border:0!important}
 </style>
 
 </head>
@@ -87,7 +107,7 @@ input,textarea,button{font:inherit}
 <div id="app"></div>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #EEF0F3; width: 100%; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #292D32; background: #14243A; width: 100%; min-height: 100vh">
 
 <header style="position: relative; z-index: 50; background: #14243A; border-bottom: 1px solid #203752">
 <div style="max-width: 1200px; margin: 0 auto; padding: 16px 16px 16px 20px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px">
@@ -111,7 +131,7 @@ input,textarea,button{font:inherit}
 </header>
 
 <sc-if value="{{showLogin}}" hint-placeholder-val="{{ true }}">
-<main style="padding: 32px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<main class="dk" style="padding: 32px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 24px">
 <div style="width: 100%; max-width: 420px"><a href="index.html" aria-label="{{t.backHome}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E5E3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a></div>
 <form style="width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #E5E3DE; border-radius: 16px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -133,7 +153,7 @@ input,textarea,button{font:inherit}
 </sc-if>
 
 <sc-if value="{{showList}}" hint-placeholder-val="{{ false }}">
-<main style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 24px">
+<main class="dk" style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="display: flex; align-items: center; gap: 16px">
 
@@ -236,7 +256,7 @@ input,textarea,button{font:inherit}
 </sc-if>
 
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
-<main style="max-width: 860px; margin: 0 auto; padding: 32px 24px 96px; display: flex; flex-direction: column; gap: 20px">
+<main class="dk" style="max-width: 860px; margin: 0 auto; padding: 32px 24px 96px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 14px">
 <button type="button" onClick="{{cancel}}" aria-label="{{t.cancel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5E3DE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
 <h1 style="margin: 0; font-size: 26px; font-weight: 600; color: #14243A">{{formTitle}}</h1>
