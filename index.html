@@ -91,6 +91,7 @@ html{scroll-behavior:smooth}
 @keyframes ugIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes ugOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px)}}
 body{margin:0;background:#EEF0F3}
+
 .hero-cta{flex-direction:row!important;width:100%!important;gap:8px!important;align-self:stretch!important}
 .hero-cta>a{flex:1 1 0!important;min-width:0!important;font-size:12.5px!important;padding:10px 10px!important;line-height:1.25!important;gap:6px!important;justify-content:space-between!important}
 #axtaris{padding-bottom:22px!important}
@@ -161,6 +162,10 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 .dk a[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk button[style*="background: #14243A"] svg[stroke="#FFFFFF"],.dk a[style*="background: #14243A"] svg[stroke="#14243A"],.dk button[style*="background: #14243A"] svg[stroke="#14243A"]{stroke:#14243A!important}
 .dk a[style*="background: #14243A"] *,.dk button[style*="background: #14243A"] *{color:#14243A!important}
 .dk [data-wa][style*="background: #14243A"],.dk a[style*="background: #14243A"]:has(svg[fill="#25D366"]),.dk button[style*="background: #14243A"]:has(svg[fill="#25D366"]){background:#FFFFFF!important;border-color:#FFFFFF!important;color:#14243A!important}
+.el-star{top:calc(100% + 12px)!important;bottom:auto!important;right:12px!important;width:30px!important;height:30px!important;background:transparent!important;box-shadow:none!important}
+.el-star svg{width:19px!important;height:19px!important}
+.el-price{padding-right:30px}
+@media (max-width: 760px){.el-star{top:calc(100% + 6px)!important;right:6px!important;width:28px!important;height:28px!important}.el-star svg{width:17px!important;height:17px!important}}
 </style>
 
 </head>
@@ -402,9 +407,8 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <a href="{{l.href}}" onClick="{{l.open}}" style="display: block; text-decoration: none">
 <div class="el-ph" style="height: 180px; background: #14243A; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <sc-if value="{{l.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{l.img}}" alt="" loading="lazy" decoding="async" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><sc-if value="{{l.noImg}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; inset: 0; background: linear-gradient(145deg, #1E3556 0%, #14243A 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-bottom: 30px; box-sizing: border-box"></span></sc-if>
-<span class="el-badge" style="position: absolute; top: 12px; right: 12px; background: #FFFFFF; color: #292D32; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px">№{{l.id}}</span>
 <sc-if value="{{l.premium}}" hint-placeholder-val="{{ false }}">
-<span class="el-prem" style="position: absolute; top: 12px; left: 12px; background: #FFFFFF; color: #14243A; border: 1px solid #C7AD7F; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px">{{t.premium}}</span>
+<span class="el-prem" style="position: absolute; top: 12px; left: 12px; background: #C7AD7F; color: #14243A; border: 1px solid #C7AD7F; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px">{{t.premium}}</span>
 </sc-if>
 <sc-if value="{{l.isCx}}" hint-placeholder-val="{{ false }}">
 <span class="el-cx" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 14px; background: rgba(20, 36, 58, 0.88); border: 1px solid #C7AD7F; color: #FFFFFF; font-size: 11px; font-weight: 600; white-space: nowrap"><sc-if value="{{l.isSky}}" hint-placeholder-val="{{ false }}"><img src="skyland.png" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 50%"></sc-if>{{l.cxName}}</span>
@@ -422,7 +426,7 @@ nav[aria-label="Alt menyu"] a[style*="color: #14243A"] svg{stroke:#C7AD7F!import
 <div class="el-body" style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px">
 <span class="el-price" style="font-size: 20px; font-weight: 700; color: #14243A">{{l.price}}</span>
 <span class="el-title" style="font-size: 15px; font-weight: 500">{{l.title}}</span>
-<span class="el-sub" style="font-size: 13px; color: #6E747D">{{l.sub}}</span>
+<span class="el-sub" style="font-size: 13px; color: #6E747D">{{l.sub}}</span><span class="el-num" style="font-size: 11.5px; color: #8A9099; letter-spacing: .2px">№{{l.id}}</span>
 </div>
 </a>
 </article>
